@@ -292,6 +292,18 @@ export async function fetchReminders(): Promise<Reminder[]> {
   return data || []
 }
 
+function triggerRemindersCronBackground() {
+  try {
+    supabase.rpc('cron_send_reminders').then(({ error }) => {
+      if (error) {
+        console.warn('triggerRemindersCronBackground warn:', error.message)
+      }
+    }).catch(err => {
+      console.warn('triggerRemindersCronBackground err:', err)
+    })
+  } catch (_) {}
+}
+
 export async function createReminder(reminder: Partial<Reminder>, mentions?: string[]) {
   const env = typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') || 'barcarena' : 'barcarena'
   const { data: userData } = await supabase.auth.getUser()
@@ -320,6 +332,7 @@ export async function createReminder(reminder: Partial<Reminder>, mentions?: str
     }
   }
 
+  triggerRemindersCronBackground()
   return data
 }
 
@@ -358,6 +371,7 @@ export async function updateReminder(id: string, updates: Partial<Reminder>, men
     }
   }
 
+  triggerRemindersCronBackground()
   return data
 }
 

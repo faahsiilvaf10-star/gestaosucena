@@ -173,7 +173,7 @@ export const sendWhatsappMediaOnServer = createServerFn({ method: "POST" })
       instanceId: string;
       phone: string;
       caption: string;
-      base64Media: string;
+      base64Media?: string;
       fileName?: string;
       imageUrl?: string;
     }) => data,
@@ -200,10 +200,26 @@ export const sendWhatsappMediaOnServer = createServerFn({ method: "POST" })
         endpoint = `${baseUrl}/message/send-image?instanceId=${data.instanceId}`;
       }
 
-      // Base64 gerado pelo canvas vem como "data:image/png;base64,iVBORw0KGgo..."
-      let pureBase64 = data.base64Media;
+      let pureBase64 = data.base64Media || "";
+      let base64Uri = data.base64Media || "";
+
+      // Se não veio base64 mas veio imageUrl, baixa no servidor Node.js sem bloqueio de CORS
+      if (!pureBase64 && data.imageUrl) {
+        try {
+          const imgFetch = await fetch(data.imageUrl, { signal: AbortSignal.timeout(8000) });
+          if (imgFetch.ok) {
+            const arrBuf = await imgFetch.arrayBuffer();
+            pureBase64 = Buffer.from(arrBuf).toString("base64");
+            const contentType = imgFetch.headers.get("content-type") || "image/jpeg";
+            base64Uri = `data:${contentType};base64,${pureBase64}`;
+          }
+        } catch (fetchErr) {
+          console.warn("[WhatsApp API] Não foi possível carregar imageUrl no servidor para base64:", fetchErr);
+        }
+      }
+
       let mime = "image/png";
-      if (pureBase64.includes("image/jpeg")) mime = "image/jpeg";
+      if (pureBase64.includes("image/jpeg") || base64Uri.includes("image/jpeg")) mime = "image/jpeg";
       else if (data.fileName?.endsWith(".jpg") || data.fileName?.endsWith(".jpeg"))
         mime = "image/jpeg";
 
@@ -211,14 +227,17 @@ export const sendWhatsappMediaOnServer = createServerFn({ method: "POST" })
         pureBase64 = pureBase64.split("base64,")[1];
       }
 
+      // Para a W-API, prioriza a URL pública se disponível (evita payloads pesados de base64 e timeouts)
+      const primaryImage = (data.imageUrl && data.imageUrl.startsWith("http")) ? data.imageUrl : base64Uri;
+
       // Format payload depending on API
       // W-API accepts image, imageUrl or mediaUrl
       const payload = isWApiApp
         ? {
             phone: data.phone,
             number: data.phone,
-            image: data.base64Media, // full base64 data URI
-            media: data.base64Media,
+            image: primaryImage,
+            media: primaryImage,
             imageUrl: data.imageUrl || undefined,
             mediaUrl: data.imageUrl || undefined,
             caption: data.caption,
@@ -228,10 +247,10 @@ export const sendWhatsappMediaOnServer = createServerFn({ method: "POST" })
             phone: data.phone,
             mediatype: "image",
             mimetype: mime,
-            fileName: data.fileName || "documento.png",
+            fileName: data.fileName || "recibo-epi.jpg",
             caption: data.caption,
             message: data.caption,
-            media: pureBase64,
+            media: data.imageUrl || pureBase64,
             base64: pureBase64,
           };
 
@@ -241,7 +260,34 @@ export const sendWhatsappMediaOnServer = createServerFn({ method: "POST" })
         apikey: data.token,
       };
 
-      const res = await executeWhatsappHttp(endpoint, headers, payload);
+      let res = await executeWhatsappHttp(endpoint, headers, payload);
+
+      // Se falhou e tínhamos base64 alternativo ao imageUrl (ou vice-versa), tenta a alternativa
+      if (!res.ok && isWApiApp) {
+        if (primaryImage === data.imageUrl && base64Uri) {
+          console.warn(`[WhatsApp API] Tentativa com imageUrl falhou (${res.status}), tentando fallback para base64 direto...`);
+          const altPayload = {
+            ...payload,
+            image: base64Uri,
+            media: base64Uri,
+          };
+          const altRes = await executeWhatsappHttp(endpoint, headers, altPayload);
+          if (altRes.ok) {
+            res = altRes;
+          }
+        } else if (primaryImage === base64Uri && data.imageUrl && data.imageUrl.startsWith("http")) {
+          console.warn(`[WhatsApp API] Tentativa com base64 falhou (${res.status}), tentando fallback para imageUrl direto...`);
+          const altPayload = {
+            ...payload,
+            image: data.imageUrl,
+            media: data.imageUrl,
+          };
+          const altRes = await executeWhatsappHttp(endpoint, headers, altPayload);
+          if (altRes.ok) {
+            res = altRes;
+          }
+        }
+      }
 
       if (!res.ok) {
         throw new Error(`W-API error (${res.status}): ${res.text}`);

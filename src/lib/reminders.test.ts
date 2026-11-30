@@ -5,6 +5,7 @@ const mockState = vi.hoisted(() => ({
   mentionsDeleteMock: vi.fn(),
   mentionsInsertMock: vi.fn(),
   getUserMock: vi.fn(),
+  rpcMock: vi.fn().mockResolvedValue({ data: null, error: null }),
 }))
 
 vi.mock('./supabase', () => ({
@@ -12,6 +13,7 @@ vi.mock('./supabase', () => ({
     auth: {
       getUser: mockState.getUserMock,
     },
+    rpc: mockState.rpcMock,
     from: (table: string) => {
       if (table === 'reminders') {
         return {
@@ -66,6 +68,7 @@ import {
   type Reminder,
   type UserProfile,
 } from './api-reminders'
+import { sanitizeJsonObject } from './settings'
 
 describe('Lembretes - Responsáveis, Todos (Grupo) e Persistência de Menções', () => {
   const users: UserProfile[] = [
@@ -370,5 +373,30 @@ describe('getLocalDayOfWeek e filterDashboardRemindersForToday', () => {
       'rem-rec-today',
       'rem-creator',
     ])
+  })
+
+  it('createReminder e updateReminder disparam cron_send_reminders no background', async () => {
+    await createReminder({ title: 'Novo Lembrete' }, ['u-alex'])
+    expect(mockState.rpcMock).toHaveBeenCalledWith('cron_send_reminders')
+
+    mockState.rpcMock.mockClear()
+    await updateReminder('rem-1', { title: 'Lembrete Editado' }, ['u-jose'])
+    expect(mockState.rpcMock).toHaveBeenCalledWith('cron_send_reminders')
+  })
+
+  it('sanitizeJsonObject recupera JSON duplamente encodado e objetos corrompidos com chaves numericas', () => {
+    const doubleEncoded = JSON.stringify(JSON.stringify({ url: 'https://api.w-api.app', instanceId: 'inst-123' }))
+    const healed = sanitizeJsonObject(doubleEncoded, { url: '', instanceId: '' })
+    expect(healed.url).toBe('https://api.w-api.app')
+    expect(healed.instanceId).toBe('inst-123')
+
+    const rawStr = JSON.stringify({ url: 'https://test.com', instanceId: 'inst-456' })
+    const corruptedCharMap: Record<string, string> = {}
+    for (let i = 0; i < rawStr.length; i++) {
+      corruptedCharMap[String(i)] = rawStr[i]
+    }
+    const healedCharMap = sanitizeJsonObject(corruptedCharMap, { url: '', instanceId: '' })
+    expect(healedCharMap.url).toBe('https://test.com')
+    expect(healedCharMap.instanceId).toBe('inst-456')
   })
 })

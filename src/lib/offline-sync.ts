@@ -97,6 +97,7 @@ const directWhatsappSendMedia = async (
   caption: string,
   base64Media: string,
   fileName: string,
+  imageUrl?: string,
 ) => {
   let baseUrl = settings.url.trim();
   if (baseUrl.endsWith("/")) baseUrl = baseUrl.slice(0, -1);
@@ -107,10 +108,10 @@ const directWhatsappSendMedia = async (
   let isWApiApp = false;
   if (baseUrl.includes("api.w-api.app")) {
     isWApiApp = true;
-    endpoint = `${baseUrl}/messages/send-image?instanceId=${settings.instanceId}`;
+    endpoint = `${baseUrl}/message/send-image?instanceId=${settings.instanceId}`;
   }
 
-  let pureBase64 = base64Media;
+  let pureBase64 = base64Media || "";
   let mime = "image/png";
   if (
     pureBase64.includes("image/jpeg") ||
@@ -120,12 +121,16 @@ const directWhatsappSendMedia = async (
     mime = "image/jpeg";
   if (pureBase64.includes("base64,")) pureBase64 = pureBase64.split("base64,")[1];
 
+  const primaryImage = (imageUrl && imageUrl.startsWith("http")) ? imageUrl : base64Media;
+
   const payload = isWApiApp
     ? {
         phone,
         number: phone,
-        image: base64Media,
-        media: base64Media,
+        image: primaryImage,
+        media: primaryImage,
+        imageUrl: imageUrl || undefined,
+        mediaUrl: imageUrl || undefined,
         caption,
       }
     : {
@@ -133,10 +138,10 @@ const directWhatsappSendMedia = async (
         phone,
         mediatype: "image",
         mimetype: mime,
-        fileName: fileName || "documento.png",
+        fileName: fileName || "recibo-epi.jpg",
         caption,
         message: caption,
-        media: pureBase64,
+        media: imageUrl || pureBase64,
         base64: pureBase64,
       };
 
@@ -228,6 +233,7 @@ export const processSyncQueue = async () => {
                   caption: task.data.message,
                   base64Media: task.data.base64Media,
                   fileName: task.data.fileName,
+                  imageUrl: task.data.imageUrl,
                 },
               };
               const res = await sendWhatsappMediaOnServer(payload as any);
@@ -240,6 +246,7 @@ export const processSyncQueue = async () => {
                 task.data.message,
                 task.data.base64Media,
                 task.data.fileName,
+                task.data.imageUrl,
               );
             }
           } else {
@@ -379,6 +386,7 @@ export const queueWhatsappMedia = async (
   caption: string,
   base64Media: string,
   fileName: string,
+  imageUrl?: string,
 ) => {
   const cleanPhone = (phone || "").trim();
   const taskData = {
@@ -387,6 +395,7 @@ export const queueWhatsappMedia = async (
     message: caption,
     base64Media,
     fileName,
+    imageUrl,
     isMedia: true,
   };
   if (!cleanPhone) {
@@ -406,6 +415,7 @@ export const queueWhatsappMedia = async (
           caption: caption,
           base64Media,
           fileName,
+          imageUrl,
         },
       };
       const res = await sendWhatsappMediaOnServer(payload as any);
@@ -414,7 +424,7 @@ export const queueWhatsappMedia = async (
     } catch (error) {
       console.warn("Server media fetch failed online, fallback to direct fetch:", error);
       try {
-        await directWhatsappSendMedia(settings, cleanPhone, caption, base64Media, fileName);
+        await directWhatsappSendMedia(settings, cleanPhone, caption, base64Media, fileName, imageUrl);
         return { success: true, offline: false };
       } catch (fallbackError) {
         console.warn("Direct media fallback also failed, enfileirando:", fallbackError);

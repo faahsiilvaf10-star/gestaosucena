@@ -28,12 +28,15 @@ export function useCreateEpiRequisition() {
           // Convert base64 to Blob (browser-compatible, no Buffer needed)
           const res = await fetch(receipt_image_base64)
           const blob = await res.blob()
-          const fileName = `receipt_${Date.now()}_${Math.random().toString(36).substring(7)}.png`
+          const isJpeg = receipt_image_base64.includes('image/jpeg')
+          const ext = isJpeg ? 'jpg' : 'png'
+          const mime = isJpeg ? 'image/jpeg' : 'image/png'
+          const fileName = `receipt_${Date.now()}_${Math.random().toString(36).substring(7)}.${ext}`
           
           const { data: uploadData, error: uploadError } = await supabase.storage
             .from('epi-requisitions')
             .upload(fileName, blob, {
-              contentType: 'image/png',
+              contentType: mime,
               cacheControl: '3600',
               upsert: false
             })
