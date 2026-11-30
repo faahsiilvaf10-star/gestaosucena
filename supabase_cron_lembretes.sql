@@ -1,20 +1,16 @@
 -- =============================================================================
--- FIX: Lembrete pontual não repetir após a data + correção definitiva do envio WhatsApp
+-- FIX: Lembrete WhatsApp - Envio obrigatório para o grupo + horário exato e responsáveis
 -- =============================================================================
--- Causa raiz 1 (Repetição diária no comunicado/modal e reenvio diário):
---   Para lembretes não recorrentes (is_recurring = false), cron_send_reminders()
---   verificava `r.due_date::date <= v_current_date` e `last_notified_at::date = v_current_date`.
---   Como "Visto" marca apenas a notificação como lida sem concluir a tarefa, no dia
---   seguinte à data agendada o cron criava uma NOVA linha em reminder_notifications e
---   disparava o comunicado novamente todos os dias.
---   Correção: lembrete não recorrente dispara SOMENTE quando `r.due_date::date = v_current_date`.
---
--- Causa raiz 2 (Não envio ao WhatsApp):
---   1) A migration 20261125120000 não havia sido aplicada ao banco em produção, mantendo
---      endpoint primário `/messages/send-text` (HTTP 404 na W-API) e payload de grupo sem
---      o campo `'phone'` (HTTP 400: "O número de telefone ou ID do grupo é obrigatório.").
---   2) Deduplicação de telefones individuais agora normaliza com DDI 55 antes de adicionar
---      ao array e inclui creator_id, assigned_user_id e reminder_mentions.
+-- 1. Resiliência de configurações: desembrulha v_settings e v_civil_groups se armazenados
+--    como strings JSON ou JSONB duplamente codificados.
+-- 2. Horário Exato: formata r.due_time com HH24:MI e substitui {hora}, {horario} e {hora_exata}.
+--    Se o template não contiver a variável, anexa explicitamente '⏰ Horário: HH:MM'.
+-- 3. Responsáveis no Grupo: resolve os nomes de todos os responsáveis (atribuído + mencionados)
+--    e substitui {responsaveis} ou anexa '👥 Responsáveis: Nome 1, Nome 2...'.
+-- 4. Envio Garantido ao Grupo: se o grupo estiver configurado (v_group_id), o lembrete
+--    é SEMPRE enviado ao grupo, mesmo quando usuários específicos são selecionados.
+--    Adicionalmente, se for direcionado a usuários específicos, envia também aos telefones
+--    individuais configurados.
 -- =============================================================================
 
 CREATE EXTENSION IF NOT EXISTS "pg_net";
@@ -66,6 +62,8 @@ DECLARE
   v_payload jsonb;
   v_message text;
   v_data_str text;
+  v_time_str text;
+  v_responsaveis_str text;
   v_creator_name text;
   v_creator_phone text;
   v_assigned_phone text;
@@ -74,6 +72,15 @@ DECLARE
 BEGIN
   -- 1. Carregar configurações globais do WhatsApp
   SELECT value INTO v_settings FROM global_settings WHERE key = 'whatsapp_settings';
+
+  -- Desembrulhar string JSONB se necessário
+  WHILE jsonb_typeof(v_settings) = 'string' LOOP
+    BEGIN
+      v_settings := (v_settings#>>'{}')::jsonb;
+    EXCEPTION WHEN OTHERS THEN
+      EXIT;
+    END;
+  END LOOP;
 
   IF v_settings IS NULL
      OR NULLIF(trim(v_settings->>'url'), '') IS NULL
@@ -88,6 +95,13 @@ BEGIN
   END IF;
 
   SELECT value INTO v_civil_groups FROM global_settings WHERE key = 'whatsapp_groups_hydro-civil';
+  WHILE jsonb_typeof(v_civil_groups) = 'string' LOOP
+    BEGIN
+      v_civil_groups := (v_civil_groups#>>'{}')::jsonb;
+    EXCEPTION WHEN OTHERS THEN
+      EXIT;
+    END;
+  END LOOP;
 
   -- 2. Horário atual (Fuso Pará/Brasília UTC-3)
   v_current_ts := now() AT TIME ZONE 'America/Belem';
@@ -95,7 +109,7 @@ BEGIN
   v_current_time := to_char(v_current_ts, 'HH24:MI');
   v_current_dow := EXTRACT(DOW FROM v_current_ts)::integer;
 
-  -- 3. Preparar endpoint W-API (/message/send-text singular verificado com HTTP 200) ou Evolution
+  -- 3. Preparar endpoint W-API (/message/send-text singular) ou Evolution
   v_base_url := trim(trailing '/' from (v_settings->>'url'));
 
   IF v_base_url LIKE '%painel.w-api.app%' THEN
@@ -125,11 +139,7 @@ BEGIN
       v_is_target_day boolean := false;
       v_is_advance_day boolean := false;
       v_is_all_flag boolean := false;
-      v_is_group_reminder boolean := false;
       v_group_id text;
-      v_mention_count integer := 0;
-      v_total_users integer := 0;
-      v_all_users_count integer := 0;
       v_phones text[] := '{}';
       v_raw_phone text;
       v_norm_phone text;
@@ -234,15 +244,62 @@ BEGIN
         );
       END IF;
 
+      v_time_str := COALESCE(to_char(r.due_time, 'HH24:MI'), '06:00');
+
       v_message := replace(v_message, '{titulo}', COALESCE(r.title, ''));
       v_message := replace(v_message, '{descricao}', COALESCE(r.description, ''));
       v_message := replace(v_message, '{data}', v_data_str);
-      v_message := replace(v_message, '{hora}', COALESCE(to_char(r.due_time, 'HH24:MI'), '-'));
+      v_message := replace(v_message, '{hora}', v_time_str);
+      v_message := replace(v_message, '{horario}', v_time_str);
+      v_message := replace(v_message, '{hora_exata}', v_time_str);
+
+      -- Se o template não tem placeholder de horário, garantir que o horário do lembrete apareça
+      IF r.due_time IS NOT NULL AND position(v_time_str in v_message) = 0 THEN
+        v_message := v_message || chr(10) || '⏰ Horário: ' || v_time_str;
+      END IF;
+
+      v_is_all_flag := COALESCE((r.recurrence_config->>'isAll')::boolean, false)
+        OR EXISTS (
+          SELECT 1 FROM reminder_mentions
+          WHERE reminder_id = r.id AND user_id::text = 'ALL'
+        );
+
+      -- Resolver nomes dos responsáveis
+      IF v_is_all_flag THEN
+        v_responsaveis_str := 'Todos';
+      ELSE
+        SELECT string_agg(DISTINCT nome, ', ')
+        INTO v_responsaveis_str
+        FROM (
+          SELECT COALESCE(
+            NULLIF(trim(u.raw_user_meta_data->>'name'), ''),
+            NULLIF(trim(u.raw_user_meta_data->>'nome'), ''),
+            NULLIF(trim(u.raw_user_meta_data->>'full_name'), ''),
+            'Usuário'
+          ) AS nome
+          FROM (
+            SELECT r.assigned_user_id AS uid WHERE r.assigned_user_id IS NOT NULL AND r.assigned_user_id != 'ALL'
+            UNION
+            SELECT rm.user_id::text AS uid FROM reminder_mentions rm WHERE rm.reminder_id = r.id AND rm.user_id::text != 'ALL'
+          ) target_users
+          JOIN auth.users u ON u.id::text = target_users.uid
+        ) sub;
+
+        IF v_responsaveis_str IS NULL OR trim(v_responsaveis_str) = '' THEN
+          v_responsaveis_str := v_creator_name;
+        END IF;
+      END IF;
+
+      IF position('{responsaveis}' in v_message) > 0 THEN
+        v_message := replace(v_message, '{responsaveis}', v_responsaveis_str);
+      ELSE
+        v_message := v_message || chr(10) || '👥 Responsáveis: ' || v_responsaveis_str;
+      END IF;
 
       IF position('{criador}' in v_message) > 0 THEN
         v_message := replace(v_message, '{criador}', v_creator_name);
       ELSE
-        v_message := v_message || E'\n\n👤 Criado por: ' || v_creator_name;
+        v_message := v_message || chr(10) || '👤 Criado por: ' || v_creator_name;
       END IF;
 
       -- Resolver grupo do ambiente do lembrete
@@ -258,40 +315,8 @@ BEGIN
         );
       END IF;
 
-      -- Detectar se é lembrete para Todos (grupo) ou para usuários específicos (privado)
-      SELECT COUNT(*) INTO v_mention_count
-      FROM reminder_mentions
-      WHERE reminder_id = r.id;
-
-      SELECT COUNT(*) INTO v_total_users
-      FROM auth.users;
-
-      SELECT COUNT(*) INTO v_all_users_count
-      FROM auth.users
-      WHERE NULLIF(trim(COALESCE(
-        raw_user_meta_data->>'whatsapp',
-        raw_user_meta_data->>'phone',
-        raw_user_meta_data->>'telefone',
-        ''
-      )), '') IS NOT NULL;
-
-      v_is_all_flag := COALESCE((r.recurrence_config->>'isAll')::boolean, false)
-        OR EXISTS (
-          SELECT 1 FROM reminder_mentions
-          WHERE reminder_id = r.id AND user_id::text = 'ALL'
-        );
-
-      v_is_group_reminder := v_is_all_flag
-        OR (v_mention_count > 0 AND v_total_users > 0 AND v_mention_count >= v_total_users)
-        OR (v_mention_count > 0 AND v_all_users_count > 0 AND v_mention_count >= v_all_users_count);
-
-      IF v_group_id IS NULL THEN
-        v_is_group_reminder := false;
-      END IF;
-
-      IF v_is_group_reminder THEN
-        -- ===== ENVIO PARA O GRUPO CONFIGURADO =====
-        -- W-API exige o campo 'phone' preenchido com o ID do grupo (ex: 120363...@g.us)
+      -- 1. ENVIO PARA O GRUPO CONFIGURADO (SE EXISTIR)
+      IF v_group_id IS NOT NULL THEN
         v_payload := jsonb_build_object(
           'number', v_group_id,
           'phone', v_group_id,
@@ -323,8 +348,11 @@ BEGIN
             timeout_milliseconds := 10000
           );
         END IF;
-      ELSE
-        -- ===== ENVIO INDIVIDUAL (CRIADOR + ATRIBUÍDO + MENCIONADOS) =====
+      END IF;
+
+      -- 2. ENVIO INDIVIDUAL (CRIADOR + ATRIBUÍDO + MENCIONADOS)
+      -- Envia individualmente caso seja direcionado a pessoas específicas OU caso não haja grupo configurado
+      IF NOT v_is_all_flag OR v_group_id IS NULL THEN
         SELECT COALESCE(
           raw_user_meta_data->>'whatsapp',
           raw_user_meta_data->>'phone',
@@ -436,6 +464,7 @@ END;
 $$;
 
 GRANT EXECUTE ON FUNCTION public.cron_send_reminders() TO postgres;
+GRANT EXECUTE ON FUNCTION public.cron_send_reminders() TO anon;
 GRANT EXECUTE ON FUNCTION public.cron_send_reminders() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.cron_send_reminders() TO service_role;
 

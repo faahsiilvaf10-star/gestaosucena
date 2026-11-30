@@ -464,9 +464,9 @@ const defaultWhatsappSettings: WhatsappSettings = {
     ddsAmanha:
       "🎤 *Aviso Prévio DDS - Amanhã*\n\n👤 *Palestrante:* {palestrante}\n📅 *Data:* {data} (amanhã)\n📋 {tema}\n\n_Mensagem automática - Sucena_",
     lembreteHoje:
-      "🔔 *Lembrete Automático*\n\n📌 *{titulo}*\n_{descricao}_\n\n📅 Data: {data}\n⏰ Horário: {hora}",
+      "🔔 *Lembrete Automático*\n\n📌 *{titulo}*\n_{descricao}_\n\n📅 Data: {data}\n⏰ Horário: {hora}\n👥 Responsáveis: {responsaveis}",
     lembreteAmanha:
-      "⏳ *Aviso Antecipado de Lembrete*\n\n📌 *{titulo}*\n_{descricao}_\n\n📅 Data: {data}\n⏰ Horário: {hora}",
+      "⏳ *Aviso Antecipado de Lembrete*\n\n📌 *{titulo}*\n_{descricao}_\n\n📅 Data: {data}\n⏰ Horário: {hora}\n👥 Responsáveis: {responsaveis}",
     listaPresenca:
       "📅 Data: {data}\n\n✳️  {area}  ✳️\n\n{lista_nomes}\n───────────────────────────\n{resumo}",
     requisicaoEpi:
@@ -662,6 +662,41 @@ export function applyWhatsappGroups(baseSettings: WhatsappSettings, groups: Reco
   };
 }
 
+export function sanitizeJsonObject<T>(val: any, fallback: T): T {
+  if (!val) return fallback;
+  let parsed = val;
+  while (typeof parsed === "string") {
+    try {
+      parsed = JSON.parse(parsed);
+    } catch {
+      break;
+    }
+  }
+  // Reconstruct if serialized into character index keys like {"0": "{", "1": "\""}
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && "0" in parsed && "1" in parsed) {
+    try {
+      const reconstructed = Object.keys(parsed)
+        .filter((k) => /^\d+$/.test(k))
+        .sort((a, b) => Number(a) - Number(b))
+        .map((k) => (parsed as any)[k])
+        .join("");
+      parsed = JSON.parse(reconstructed);
+    } catch (e) {
+      console.warn("Failed to reconstruct object from numeric keys:", e);
+    }
+  }
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+    const cleaned: any = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (!/^\d+$/.test(k)) {
+        cleaned[k] = v;
+      }
+    }
+    return cleaned as T;
+  }
+  return fallback;
+}
+
 export async function getWhatsappSettings(env?: string): Promise<WhatsappSettings> {
   const targetEnv = env || (typeof window !== "undefined" ? localStorage.getItem("sucena_environment") || "barcarena" : "barcarena");
 
@@ -675,7 +710,7 @@ export async function getWhatsappSettings(env?: string): Promise<WhatsappSetting
       .single();
 
     if (!error && data && data.value) {
-      const loaded = typeof data.value === "string" ? JSON.parse(data.value) : (data.value as any);
+      const loaded = sanitizeJsonObject(data.value, defaultWhatsappSettings);
       const loadedTemplates = loaded.messageTemplates || {};
       const mergedTemplates: any = { ...defaultWhatsappSettings.messageTemplates! };
       for (const key of Object.keys(
@@ -792,7 +827,7 @@ export async function saveWhatsappSettings(
       } catch (_) {}
     }
 
-    let settingsToSaveToGlobal = settings;
+    let settingsToSaveToGlobal: any = sanitizeJsonObject(settings, defaultWhatsappSettings);
 
     if (targetEnv === "hydro-civil") {
       // Salva os grupos específicos do Civil em 'whatsapp_groups_hydro-civil'
@@ -820,7 +855,7 @@ export async function saveWhatsappSettings(
           .eq("key", "whatsapp_settings")
           .maybeSingle();
 
-        const baseVal = (currentGlobal?.value && typeof currentGlobal.value === 'object') ? currentGlobal.value : defaultWhatsappSettings;
+        const baseVal = sanitizeJsonObject(currentGlobal?.value, defaultWhatsappSettings);
         settingsToSaveToGlobal = {
           ...baseVal,
           url: settings.url,
@@ -833,10 +868,12 @@ export async function saveWhatsappSettings(
       } catch (_) {}
     }
 
+    const finalCleanToSave = sanitizeJsonObject(settingsToSaveToGlobal, defaultWhatsappSettings);
+
     const { error } = await supabase.from("global_settings").upsert(
       {
         key: "whatsapp_settings",
-        value: settingsToSaveToGlobal,
+        value: finalCleanToSave,
         updated_at: new Date().toISOString(),
       },
       { onConflict: "key" },

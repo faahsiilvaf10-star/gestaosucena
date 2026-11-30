@@ -2936,7 +2936,7 @@ function AdminRoute() {
                   <div className={`mt-4 text-xs ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
                     <strong>Variáveis disponíveis:</strong><br />
                     {selectedTemplate.startsWith('dds') && '{palestrante}, {data}, {tema}'}
-                    {selectedTemplate.startsWith('lembrete') && '{titulo}, {descricao}, {data}, {hora}'}
+                    {selectedTemplate.startsWith('lembrete') && '{titulo}, {descricao}, {data}, {hora}, {horario}, {responsaveis}, {criador}'}
                     {selectedTemplate === 'listaPresenca' && '{data}, {area}, {presentes}, {ausentes}, {total}, {lista_nomes}, {resumo}'}
                     {selectedTemplate === 'requisicaoEpi' && '{data}, {nome}, {cargo}, {matricula}, {motivo}, {autorizador}, {matricula_autorizador}, {itens}, {observacao_estoque}'}
                     {selectedTemplate === 'anomaliaRegistrada' && '{hora}, {equipamento}, {tag}, {placa}, {anomalia}, {descricao}, {motorista}'}

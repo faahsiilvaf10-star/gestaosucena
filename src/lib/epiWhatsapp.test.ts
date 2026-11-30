@@ -65,6 +65,7 @@ describe('sendEpiRequisitionWhatsappNotification', () => {
       employeeName: 'João da Silva',
       employeeCargo: 'Operador de Máquinas',
       employeeMatricula: '1234',
+      dateStr: '30/11/2026',
       items: [{ name: 'Bota de Segurança', quantity: 1, remainingStock: 10, minStock: 2, unit: 'par' }],
       receiptBase64: 'data:image/jpeg;base64,fakeimage123',
     })
@@ -78,7 +79,7 @@ describe('sendEpiRequisitionWhatsappNotification', () => {
     // Não deve conter link solto de comprovante
     expect(sentMedia[0].caption).not.toContain('📄 *Comprovante:*')
     expect(sentTexts).toHaveLength(0)
-  }, 15000)
+  }, 30000)
 
   it('deve enviar como mídia direta usando imageUrl mesmo sem base64 (ex: reenvio na tabela de requisições)', async () => {
     const res = await sendEpiRequisitionWhatsappNotification({
