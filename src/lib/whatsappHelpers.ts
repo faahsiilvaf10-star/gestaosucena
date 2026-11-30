@@ -1,6 +1,6 @@
 import { getWhatsappSettings, WHATSAPP_DEFAULT_GROUPS } from './settings'
 import { sendWhatsappTextOnServer, sendWhatsappMediaOnServer } from './whatsapp-api'
-import { queueWhatsappMessage } from './offline-sync'
+import { queueWhatsappMessage, queueWhatsappMedia } from './offline-sync'
 import { supabase } from './supabase'
 import { toast } from 'sonner'
 
@@ -532,13 +532,13 @@ export async function sendEpiRequisitionWhatsappNotification(params: {
       caption += observacaoEstoque;
     }
 
-    // Se houver recibo como imagem (base64 ou URL pública), tenta enviar com imagem
+    // Se houver recibo como imagem (base64 ou URL pública), tenta enviar como imagem/mídia
     let base64ToSend = params.receiptBase64;
 
-    // Se não tiver base64 mas tiver URL pública do comprovante, tenta obter o base64
-    if (!base64ToSend && params.receiptImageUrl) {
+    // Se não tiver base64 mas tiver URL pública do comprovante no cliente, tenta obter o base64 para contingência
+    if (!base64ToSend && params.receiptImageUrl && typeof window !== 'undefined' && typeof FileReader !== 'undefined') {
       try {
-        const imgRes = await fetch(params.receiptImageUrl, { signal: AbortSignal.timeout(6000) });
+        const imgRes = await fetch(params.receiptImageUrl, { signal: AbortSignal.timeout(4000) });
         if (imgRes.ok) {
           const blob = await imgRes.blob();
           base64ToSend = await new Promise<string>((res, rej) => {
@@ -549,12 +549,15 @@ export async function sendEpiRequisitionWhatsappNotification(params: {
           });
         }
       } catch (imgFetchErr) {
-        console.warn('Não foi possível carregar imagem do comprovante via URL:', imgFetchErr);
+        // Não é fatal: se o fetch falhar no cliente por CORS, o servidor cuidará do download da URL
+        console.warn('Não foi possível pré-carregar imagem no cliente via URL (o servidor fará o envio):', imgFetchErr);
       }
     }
 
-    // 1. Tenta envio com imagem/mídia
-    if (base64ToSend) {
+    const hasMedia = Boolean(base64ToSend || params.receiptImageUrl);
+
+    // 1. Tenta envio com imagem/mídia diretamente no servidor
+    if (hasMedia) {
       try {
         const res = await sendWhatsappMediaOnServer({
           data: {
@@ -563,24 +566,38 @@ export async function sendEpiRequisitionWhatsappNotification(params: {
             instanceId: settings.instanceId,
             phone: groupId,
             caption,
-            base64Media: base64ToSend,
+            base64Media: base64ToSend || '',
             imageUrl: params.receiptImageUrl || undefined,
-            fileName: 'recibo-epi.png'
+            fileName: 'recibo-epi.jpg'
           }
         });
         if (res.success) {
           return { success: true, mode: 'media' };
         }
       } catch (mediaErr: any) {
-        console.warn('Falha no envio de mídia via WhatsApp API, tentando fallback em texto:', mediaErr?.message || mediaErr);
+        console.warn('Falha no envio de mídia direto via WhatsApp API, tentando fila resiliente de mídia:', mediaErr?.message || mediaErr);
+      }
+
+      // Se falhou o envio direto de mídia, enfileira a MÍDIA na fila offline para garantir que vá como imagem no WhatsApp
+      try {
+        const queueRes = await queueWhatsappMedia(
+          settings,
+          groupId,
+          caption,
+          base64ToSend || '',
+          'recibo-epi.jpg',
+          params.receiptImageUrl || undefined
+        );
+        if (queueRes.success) {
+          return { success: true, queued: true, mode: 'queued' };
+        }
+      } catch (queueMediaErr) {
+        console.warn('Falha ao enfileirar mídia de EPI, tentando fallback de texto:', queueMediaErr);
       }
     }
 
-    // 2. Fallback: envio em formato de texto estruturado
-    let textToSend = caption;
-    if (params.receiptImageUrl) {
-      textToSend += `\n\n📄 *Comprovante:* ${params.receiptImageUrl}`;
-    }
+    // 2. Fallback: envio em formato de texto estruturado (sem links soltos na mensagem)
+    const textToSend = caption;
 
     try {
       const textRes = await sendWhatsappTextOnServer({

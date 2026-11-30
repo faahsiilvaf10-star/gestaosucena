@@ -342,8 +342,8 @@ function generateReceiptPng(
     ctx.fillText('ASSINATURA DO FUNCIONÁRIO', centerR, y + 20);
     ctx.restore();
 
-    // Retorna PNG nítido e sem artefatos de compressão, com fundo branco sólido
-    resolve(canvas.toDataURL('image/png'));
+    // Retorna JPEG nítido, de alta resolução e com tamanho leve para envio rápido sem timeouts
+    resolve(canvas.toDataURL('image/jpeg', 0.90));
   });
 }
 
