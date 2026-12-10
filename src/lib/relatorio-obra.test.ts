@@ -10,10 +10,10 @@ import {
 
 describe('Atividades RDO Gabião, Jardinagem, Módulos e RDO Principal - Berma e Elevado separados', () => {
   it('deve separar corretamente Bermas (pares + locais especiais) de Elevados (ímpares)', () => {
-    expect(BERMAS_OPTIONS.length).toBe(16 + 4);
+    expect(BERMAS_OPTIONS.length).toBe(17 + 4);
     expect(ELEVADOS_OPTIONS.length).toBe(16);
 
-    for (let n = 26; n <= 57; n++) {
+    for (let n = 26; n <= 58; n++) {
       if (n % 2 === 0) {
         expect(BERMAS_OPTIONS).toContain(`Berma ${n}`);
         expect(ELEVADOS_OPTIONS).not.toContain(`Berma ${n}`);

@@ -8,7 +8,7 @@ import {
   getMesNome,
   carregarDadosMatriz,
   carregarMasterConfigMatriz,
-  getMetricasCargo,
+  getMetricasCargoComAtribuidos,
 } from './matrizResponsabilidadesData'
 
 let isDispatchingLembreteMatriz = false
@@ -227,7 +227,15 @@ export async function verificarEEnviarFechamentoMatrizDia1(forcar: boolean = fal
 
     for (const cargo of cargosList) {
       const atividades = matrizData.atividadesPorCargo[cargo.id] || []
-      const metricas = getMetricasCargo(cargo, atividades)
+      const nomesDoCargo = (mapaNomes[cargo.id] && mapaNomes[cargo.id].length > 0)
+        ? mapaNomes[cargo.id]
+        : (mapaNomes[cargo.nome] || [])
+      const metricas = getMetricasCargoComAtribuidos(
+        cargo,
+        atividades,
+        nomesDoCargo.map((nome) => ({ nome })),
+        matrizData.atividadesPorAtribuido || {}
+      )
       const nomesStr = obterNomesDoCargo(cargo, mapaNomes)
 
       if (metricas.porcentagem === 100 || metricas.isConcluidoTotal) {
@@ -393,7 +401,15 @@ export async function verificarEEnviarMatrizQuintaFeira(forcar: boolean = false)
 
     for (const cargo of cargosList) {
       const atividades = matrizData.atividadesPorCargo[cargo.id] || []
-      const metricas = getMetricasCargo(cargo, atividades)
+      const nomesDoCargo = (mapaNomes[cargo.id] && mapaNomes[cargo.id].length > 0)
+        ? mapaNomes[cargo.id]
+        : (mapaNomes[cargo.nome] || [])
+      const metricas = getMetricasCargoComAtribuidos(
+        cargo,
+        atividades,
+        nomesDoCargo.map((nome) => ({ nome })),
+        matrizData.atividadesPorAtribuido || {}
+      )
       const nomesStr = obterNomesDoCargo(cargo, mapaNomes)
 
       if (metricas.porcentagem === 100 || metricas.isConcluidoTotal) {
@@ -560,7 +576,15 @@ export async function verificarEEnviarLembreteMatrizMes(forcar: boolean = false)
 
     for (const cargo of cargosList) {
       const atividades = matrizData.atividadesPorCargo[cargo.id] || []
-      const metricas = getMetricasCargo(cargo, atividades)
+      const nomesDoCargo = (mapaNomes[cargo.id] && mapaNomes[cargo.id].length > 0)
+        ? mapaNomes[cargo.id]
+        : (mapaNomes[cargo.nome] || [])
+      const metricas = getMetricasCargoComAtribuidos(
+        cargo,
+        atividades,
+        nomesDoCargo.map((nome) => ({ nome })),
+        matrizData.atividadesPorAtribuido || {}
+      )
       const nomesStr = obterNomesDoCargo(cargo, mapaNomes)
 
       if (metricas.porcentagem === 100 || metricas.isConcluidoTotal) {

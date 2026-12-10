@@ -5,7 +5,7 @@ import {
   CARGOS_MATRIZ,
   getMesKey,
   getMesLabel,
-  getMetricasCargo,
+  getMetricasCargoComAtribuidos,
   getMetricasGerais,
   carregarDadosMatriz,
   type AtividadeMatriz,
@@ -27,6 +27,7 @@ function normalizarCargoParaMatriz(cargoColab: string): string | null {
 export function DashboardMatrizWidget() {
   const [mesKey] = useState<string>(() => getMesKey())
   const [atividadesPorCargo, setAtividadesPorCargo] = useState<Record<string, AtividadeMatriz[]>>({})
+  const [atividadesPorAtribuido, setAtividadesPorAtribuido] = useState<Record<string, AtividadeMatriz[]>>({})
   const [cargos, setCargos] = useState<any[]>(CARGOS_MATRIZ)
   const [nomesPorCargo, setNomesPorCargo] = useState<Record<string, string[]>>({})
   const [loading, setLoading] = useState<boolean>(true)
@@ -78,6 +79,7 @@ export function DashboardMatrizWidget() {
         const listaCargos = matrizDb.cargos && matrizDb.cargos.length > 0 ? matrizDb.cargos : CARGOS_MATRIZ
         setCargos(listaCargos)
         setAtividadesPorCargo(matrizDb.atividadesPorCargo || {})
+        setAtividadesPorAtribuido(matrizDb.atividadesPorAtribuido || {})
 
         const atribuicoesManual = matrizDb.atribuicoesManual || {}
         const atribuicoesAtividades = matrizDb.atribuicoesAtividades || {}
@@ -215,9 +217,18 @@ export function DashboardMatrizWidget() {
     }
   }, [mesKey, env])
 
+  const atribuidosPorCargo = useMemo(() => {
+    const mapa: Record<string, Array<{ nome: string }>> = {}
+    for (const c of cargos) {
+      const nomes = nomesPorCargo[c.nome] || nomesPorCargo[c.id] || []
+      mapa[c.id] = nomes.map((nome) => ({ nome }))
+    }
+    return mapa
+  }, [cargos, nomesPorCargo])
+
   const metricas = useMemo(() => {
-    return getMetricasGerais(atividadesPorCargo, cargos)
-  }, [atividadesPorCargo, cargos])
+    return getMetricasGerais(atividadesPorCargo, cargos, atribuidosPorCargo, atividadesPorAtribuido)
+  }, [atividadesPorCargo, cargos, atribuidosPorCargo, atividadesPorAtribuido])
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 shadow-xs flex flex-col justify-between">
@@ -291,7 +302,7 @@ export function DashboardMatrizWidget() {
         <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
           {cargos.map((c) => {
             const ativs = atividadesPorCargo[c.id] || []
-            const m = getMetricasCargo(c, ativs)
+            const m = getMetricasCargoComAtribuidos(c, ativs, atribuidosPorCargo[c.id] || [], atividadesPorAtribuido)
             const nomes = (nomesPorCargo[c.id] && nomesPorCargo[c.id].length > 0) ? nomesPorCargo[c.id] : (nomesPorCargo[c.nome] || [])
             const isDone = m.isConcluidoTotal || m.porcentagem === 100
 

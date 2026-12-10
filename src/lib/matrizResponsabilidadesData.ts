@@ -219,6 +219,8 @@ export function criarEstadoInicial(cargosList: CargoMatrizDef[] = CARGOS_MATRIZ)
 
 export interface MatrizDbRecord {
   atividadesPorCargo: Record<string, AtividadeMatriz[]>
+  /** Marcações individuais por atribuído: chave = `${cargoId}::${nomeDoAtribuido}` */
+  atividadesPorAtribuido?: Record<string, AtividadeMatriz[]>
   cargos?: CargoMatrizDef[]
   customColaboradores?: ColaboradorMatrizRH[]
   atribuicoesManual?: Record<string, string>
@@ -542,11 +544,105 @@ export function getMetricasCargo(
 }
 
 /**
+ * Chave da lista individual de marcações de um atribuído dentro de um cargo.
+ * Usa o nome (mesma chave já usada nas listas de atribuídos da matriz).
+ */
+export function getChaveAtribuidoMatriz(cargoId: string, nomeAtribuido: string): string {
+  return `${cargoId}::${(nomeAtribuido || '').trim()}`
+}
+
+/**
+ * Mescla a lista-mãe do cargo (nome/total/personalizada atuais) com as
+ * marcações individuais do atribuído. Assim, renomear uma atividade ou
+ * alterar suas caixinhas no cargo reflete para todos os atribuídos,
+ * sem apagar o progresso individual de ninguém.
+ */
+export function mesclarAtividadesAtribuido(
+  template: AtividadeMatriz[] = [],
+  pessoal?: AtividadeMatriz[]
+): AtividadeMatriz[] {
+  return template.map((t, i) => {
+    const total = t.total ?? 3
+    const marks = Math.max(0, Math.min(total, pessoal?.[i]?.marks || 0))
+    return { nome: t.nome, marks, total, pers: t.pers }
+  })
+}
+
+export interface DetalheAtribuidoMatriz {
+  nome: string
+  chave: string
+  atividades: AtividadeMatriz[]
+  metricas: ReturnType<typeof getMetricasCargo>
+}
+
+/** Detalhe/métricas individuais de cada atribuído de um cargo. */
+export function getDetalhesAtribuidos(
+  cargo: CargoMatrizDef,
+  template: AtividadeMatriz[] = [],
+  atribuidos: Array<{ nome: string }> = [],
+  atividadesPorAtribuido: Record<string, AtividadeMatriz[]> = {}
+): DetalheAtribuidoMatriz[] {
+  const cargoRef: CargoMatrizDef = {
+    ...cargo,
+    atividades: template.map((a) => a.nome),
+  }
+  return atribuidos
+    .filter((c) => c && c.nome)
+    .map((c) => {
+      const chave = getChaveAtribuidoMatriz(cargo.id, c.nome)
+      const atividades = mesclarAtividadesAtribuido(template, atividadesPorAtribuido[chave])
+      return {
+        nome: c.nome,
+        chave,
+        atividades,
+        metricas: getMetricasCargo(cargoRef, atividades),
+      }
+    })
+}
+
+/**
+ * Métricas do cargo considerando as marcações individuais dos atribuídos.
+ * Sem atribuídos, mantém o comportamento legado (lista única compartilhada).
+ * Com atribuídos, soma o progresso de cada um: cada pessoa precisa cumprir
+ * a própria meta para o cargo fechar 100%.
+ */
+export function getMetricasCargoComAtribuidos(
+  cargo: CargoMatrizDef,
+  template: AtividadeMatriz[] = [],
+  atribuidos: Array<{ nome: string }> = [],
+  atividadesPorAtribuido: Record<string, AtividadeMatriz[]> = {}
+): ReturnType<typeof getMetricasCargo> & { detalhes: DetalheAtribuidoMatriz[] } {
+  const detalhes = getDetalhesAtribuidos(cargo, template, atribuidos, atividadesPorAtribuido)
+  if (detalhes.length === 0) {
+    return { ...getMetricasCargo(cargo, template), detalhes }
+  }
+
+  const totalAtividades = detalhes.reduce((acc, d) => acc + d.metricas.totalAtividades, 0)
+  const totalMarcacoesPossiveis = detalhes.reduce((acc, d) => acc + d.metricas.totalMarcacoesPossiveis, 0)
+  const marcacoesFeitas = detalhes.reduce((acc, d) => acc + d.metricas.marcacoesFeitas, 0)
+  const concluidas = detalhes.reduce((acc, d) => acc + d.metricas.concluidas, 0)
+  const porcentagem = totalMarcacoesPossiveis > 0 ? Math.round((marcacoesFeitas / totalMarcacoesPossiveis) * 100) : 0
+  const isConcluidoTotal = totalAtividades > 0 && detalhes.every((d) => d.metricas.isConcluidoTotal)
+
+  return {
+    totalAtividades,
+    totalMarcacoesPossiveis,
+    marcacoesFeitas,
+    concluidas,
+    porcentagem,
+    isConcluidoTotal,
+    detalhes,
+  }
+}
+
+/**
  * Métricas Gerais de todos os Cargos
  */
 export function getMetricasGerais(
   atividadesPorCargo: Record<string, AtividadeMatriz[]>,
-  cargosList: CargoMatrizDef[] = CARGOS_MATRIZ
+  cargosList: CargoMatrizDef[] = CARGOS_MATRIZ,
+  atribuidosPorCargo?: Record<string, Array<{ nome: string }>>,
+  atividadesPorAtribuido?: Record<string, AtividadeMatriz[]>
 ) {
   let ativTotal = 0
   let marcTotal = 0
@@ -555,7 +651,9 @@ export function getMetricasGerais(
   let cargosConcluidos = 0
 
   for (const cargo of cargosList) {
-    const m = getMetricasCargo(cargo, atividadesPorCargo[cargo.id])
+    const m = atribuidosPorCargo
+      ? getMetricasCargoComAtribuidos(cargo, atividadesPorCargo[cargo.id] || [], atribuidosPorCargo[cargo.id] || [], atividadesPorAtribuido || {})
+      : getMetricasCargo(cargo, atividadesPorCargo[cargo.id])
     ativTotal += m.totalAtividades
     marcTotal += m.marcacoesFeitas
     marcMax += m.totalMarcacoesPossiveis

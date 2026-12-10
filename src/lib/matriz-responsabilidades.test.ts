@@ -7,6 +7,10 @@ import {
   criarEstadoInicial,
   getMetricasCargo,
   getMetricasGerais,
+  getChaveAtribuidoMatriz,
+  mesclarAtividadesAtribuido,
+  getDetalhesAtribuidos,
+  getMetricasCargoComAtribuidos,
   FORMS_URL_MATRIZ,
   getMasterConfigKey,
   type AtividadeMatriz,
@@ -162,6 +166,57 @@ describe('Matriz de Responsabilidades - Regras e Definições', () => {
     expect(m.porcentagem).toBe(60) // 6 / 10 = 60%
     expect(m.isConcluidoTotal).toBe(false)
   })
+  it('atribuídos do mesmo cargo preenchem individualmente (marcações separadas)', () => {
+    const cargo = CARGOS_MATRIZ[1] // Encarregado Geral (3 atividades, total 9)
+    const template: AtividadeMatriz[] = cargo.atividades.map((nome) => ({ nome, marks: 0, total: 3 }))
+    const porAtribuido: Record<string, AtividadeMatriz[]> = {
+      [getChaveAtribuidoMatriz(cargo.id, 'ANA SOUZA')]: [
+        { nome: 'Ativ A', marks: 3, total: 3 },
+        { nome: 'Ativ B', marks: 3, total: 3 },
+        { nome: 'Ativ C', marks: 3, total: 3 },
+      ],
+      // BRUNO LIMA ainda não começou: sem registro individual
+    }
+    const atribuidos = [{ nome: 'ANA SOUZA' }, { nome: 'BRUNO LIMA' }]
+
+    const detalhes = getDetalhesAtribuidos(cargo, template, atribuidos, porAtribuido)
+    expect(detalhes).toHaveLength(2)
+    expect(detalhes[0].metricas.porcentagem).toBe(100)
+    expect(detalhes[0].metricas.isConcluidoTotal).toBe(true)
+    expect(detalhes[1].metricas.porcentagem).toBe(0)
+    expect(detalhes[1].metricas.marcacoesFeitas).toBe(0)
+
+    const agregado = getMetricasCargoComAtribuidos(cargo, template, atribuidos, porAtribuido)
+    expect(agregado.totalAtividades).toBe(6) // 3 atividades × 2 atribuídos
+    expect(agregado.totalMarcacoesPossiveis).toBe(18)
+    expect(agregado.marcacoesFeitas).toBe(9) // só a ANA marcou
+    expect(agregado.porcentagem).toBe(50)
+    expect(agregado.isConcluidoTotal).toBe(false) // cargo só fecha 100% com todos os atribuídos
+  })
+
+  it('mescla lista-mãe com progresso individual sem perder marcações', () => {
+    const template: AtividadeMatriz[] = [
+      { nome: 'Atividade renomeada', marks: 0, total: 5 },
+      { nome: 'Ativ 2', marks: 2, total: 2 },
+    ]
+    const pessoal: AtividadeMatriz[] = [
+      { nome: 'Atividade antiga', marks: 9, total: 3 }, // marks limitados ao novo total (5)
+      { nome: 'Ativ 2', marks: 1, total: 3 },
+    ]
+    const merged = mesclarAtividadesAtribuido(template, pessoal)
+    expect(merged[0]).toEqual({ nome: 'Atividade renomeada', marks: 5, total: 5, pers: undefined })
+    expect(merged[1].marks).toBe(1)
+  })
+
+  it('sem atribuídos, métricas do cargo mantêm o modo legado compartilhado', () => {
+    const cargo = CARGOS_MATRIZ[1]
+    const template: AtividadeMatriz[] = cargo.atividades.map((nome) => ({ nome, marks: 3, total: 3 }))
+    const m = getMetricasCargoComAtribuidos(cargo, template, [], {})
+    expect(m.detalhes).toEqual([])
+    expect(m.porcentagem).toBe(100)
+    expect(m.isConcluidoTotal).toBe(true)
+  })
+
   it('gera chave de master config permanente da equipe', () => {
     expect(getMasterConfigKey('barcarena')).toBe('matriz_master_config_barcarena')
     expect(getMasterConfigKey('belem')).toBe('matriz_master_config_belem')

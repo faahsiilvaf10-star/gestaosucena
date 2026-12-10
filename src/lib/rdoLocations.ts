@@ -3,9 +3,9 @@
  * nas atividades de Relatório de Obra (Jardinagem, Gabião, Módulos e RDO).
  */
 
-/** Bermas (números pares de 26 a 56) + locais especiais. */
+/** Bermas (números pares de 26 a 58) + locais especiais. */
 export const BERMAS_OPTIONS: string[] = [
-  ...Array.from({ length: 16 }, (_, i) => `Berma ${26 + i * 2}`),
+  ...Array.from({ length: 17 }, (_, i) => `Berma ${26 + i * 2}`),
   'MIRANTE',
   'GABIÃO 1',
   'GABIÃO 2',

@@ -13,6 +13,11 @@ import {
   getMesLabel,
   getMetricasCargo,
   getMetricasGerais,
+  getChaveAtribuidoMatriz,
+  mesclarAtividadesAtribuido,
+  getDetalhesAtribuidos,
+  getMetricasCargoComAtribuidos,
+  getMetaPadraoAtividade,
   carregarDadosMatriz,
   salvarDadosMatriz,
   ehPersonalizada,
@@ -66,6 +71,8 @@ function normalizarCargoParaMatriz(cargoColab: string): string | null {
 export function MatrizResponsabilidadeComponent() {
   const [mesAtualKey] = useState<string>(() => getMesKey())
   const [atividadesPorCargo, setAtividadesPorCargo] = useState<Record<string, AtividadeMatriz[]>>({})
+  const [atividadesPorAtribuido, setAtividadesPorAtribuido] = useState<Record<string, AtividadeMatriz[]>>({})
+  const [atribuidoSelecionado, setAtribuidoSelecionado] = useState<string | null>(null)
   const [cargos, setCargos] = useState<CargoMatrizDef[]>(CARGOS_MATRIZ)
   const [tituloMatriz, setTituloMatriz] = useState<string>('Matriz de Responsabilidades')
   const [iconeMatriz, setIconeMatriz] = useState<string>('📋')
@@ -177,6 +184,7 @@ export function MatrizResponsabilidadeComponent() {
       const matrizDb = await carregarDadosMatriz(mesAtualKey, env)
       if (mounted) {
         setAtividadesPorCargo(matrizDb.atividadesPorCargo || {})
+        setAtividadesPorAtribuido(matrizDb.atividadesPorAtribuido || {})
         if (matrizDb.cargos && matrizDb.cargos.length > 0) {
           setCargos(matrizDb.cargos)
         }
@@ -297,6 +305,23 @@ export function MatrizResponsabilidadeComponent() {
     return mapa
   }, [todosColaboradores, cargos, atribuicoesManual])
 
+  // Colaboradores atribuídos por cargo (objetos, para métricas individuais)
+  const colaboradoresPorCargo = useMemo(() => {
+    const mapa: Record<string, ColaboradorMatrizRH[]> = {}
+    for (const c of cargos) {
+      mapa[c.id] = []
+    }
+    for (const colab of todosColaboradores) {
+      const cargoMatriz = getCargoMatrizDoColaborador(colab)
+      if (cargoMatriz && mapa[cargoMatriz.id]) {
+        if (!mapa[cargoMatriz.id].some((c) => c.nome === colab.nome)) {
+          mapa[cargoMatriz.id].push(colab)
+        }
+      }
+    }
+    return mapa
+  }, [todosColaboradores, cargos, atribuicoesManual])
+
   // Lista de cargos únicos para filtros
   const listaCargosFiltro = useMemo(() => {
     const nomes = new Set<string>()
@@ -330,9 +355,11 @@ export function MatrizResponsabilidadeComponent() {
     novasAtribuicoesAtiv?: Record<string, string[]>,
     novoTitulo?: string,
     novoIcone?: string,
-    msgToast?: string | null
+    msgToast?: string | null,
+    novasPorAtribuido?: Record<string, AtividadeMatriz[]>
   ) => {
     const ativFinal = novoAtiv || atividadesPorCargo
+    const porAtribuidoFinal = novasPorAtribuido || atividadesPorAtribuido
     const colabsFinal = novoCustomColabs || customColaboradores
     const cargosFinal = novosCargos || cargos
     const manualFinal = novasAtribuicoesManual || atribuicoesManual
@@ -341,6 +368,7 @@ export function MatrizResponsabilidadeComponent() {
     const iconeFinal = novoIcone || iconeMatriz
 
     setAtividadesPorCargo(ativFinal)
+    if (novasPorAtribuido) setAtividadesPorAtribuido(porAtribuidoFinal)
     if (novoCustomColabs) setCustomColaboradores(colabsFinal)
     if (novosCargos) setCargos(cargosFinal)
     if (novasAtribuicoesManual) setAtribuicoesManual(manualFinal)
@@ -351,6 +379,7 @@ export function MatrizResponsabilidadeComponent() {
     const payload: MatrizDbRecord = {
       cargos: cargosFinal,
       atividadesPorCargo: ativFinal,
+      atividadesPorAtribuido: porAtribuidoFinal,
       customColaboradores: colabsFinal,
       atribuicoesManual: manualFinal,
       atribuicoesAtividades: ativsAtribuicoesFinal,
@@ -366,9 +395,15 @@ export function MatrizResponsabilidadeComponent() {
     }
   }
 
-  // Marcar bolinha (0 a totalCaixinhas)
-  const handleMarcarBolinha = (cargoId: string, ativIndex: number, dotIndex: number) => {
-    const lista = [...(atividadesPorCargo[cargoId] || [])]
+  // Marcar bolinha (0 a totalCaixinhas).
+  // Com atribuído selecionado (chaveAtribuido), a marcação é individual dele;
+  // sem chave, mantém o modo compartilhado legado do cargo.
+  const handleMarcarBolinha = (cargoId: string, ativIndex: number, dotIndex: number, chaveAtribuido?: string | null) => {
+    const template = atividadesPorCargo[cargoId] || []
+    const baseAtual = chaveAtribuido
+      ? mesclarAtividadesAtribuido(template, atividadesPorAtribuido[chaveAtribuido])
+      : template
+    const lista = [...baseAtual]
     const ativ = { ...lista[ativIndex] }
     if (!ativ) return
 
@@ -378,14 +413,40 @@ export function MatrizResponsabilidadeComponent() {
     ativ.marks = Math.max(0, Math.min(totalCaixinhas, ativ.marks))
     lista[ativIndex] = ativ
 
+    const concluida = ativ.marks >= totalCaixinhas
+    const nomeAtribuido = chaveAtribuido ? chaveAtribuido.split('::')[1] : null
+    const toastAlerta = concluida
+      ? `✅ Atividade concluída por ${nomeAtribuido || 'você'} (${totalCaixinhas}/${totalCaixinhas}): ${ativ.nome}`
+      : null
+
+    if (chaveAtribuido) {
+      const novoPorAtribuido = {
+        ...atividadesPorAtribuido,
+        [chaveAtribuido]: lista,
+      }
+      persistirMatriz(atividadesPorCargo, undefined, undefined, undefined, undefined, undefined, undefined, toastAlerta, novoPorAtribuido)
+      return
+    }
+
     const novoMap = {
       ...atividadesPorCargo,
       [cargoId]: lista,
     }
-
-    const concluida = ativ.marks >= totalCaixinhas
-    const toastAlerta = concluida ? `✅ Atividade concluída (${totalCaixinhas}/${totalCaixinhas}): ${ativ.nome}` : null
     persistirMatriz(novoMap, undefined, undefined, undefined, undefined, undefined, undefined, toastAlerta)
+  }
+
+  // Lista-mãe do cargo (template) ou o padrão do cargo quando ela ainda não existe.
+  // É a fonte de nome/total das listas individuais dos atribuídos.
+  const getAtividadesDoCargoOuPadrao = (cargoId: string): AtividadeMatriz[] => {
+    const existente = atividadesPorCargo[cargoId]
+    if (existente && existente.length > 0) return existente
+    const cargo = cargos.find((c) => c.id === cargoId)
+    return (cargo?.atividades || []).map((nome, i) => ({
+      nome,
+      marks: 0,
+      total: getMetaPadraoAtividade(cargoId || cargo?.nome || '', nome),
+      pers: ehPersonalizada(cargoId, i),
+    }))
   }
 
   // Alterar quantidade de caixinhas para marcar como concluído (SOMENTE ADMIN)
@@ -773,10 +834,10 @@ export function MatrizResponsabilidadeComponent() {
     }
   }
 
-  // Métricas gerais do relatório
+  // Métricas gerais do relatório (agregando as marcações individuais dos atribuídos)
   const totais = useMemo(() => {
-    return getMetricasGerais(atividadesPorCargo, cargos)
-  }, [atividadesPorCargo, cargos])
+    return getMetricasGerais(atividadesPorCargo, cargos, colaboradoresPorCargo, atividadesPorAtribuido)
+  }, [atividadesPorCargo, cargos, colaboradoresPorCargo, atividadesPorAtribuido])
 
   // Cargo selecionado atual
   const cargoAtivo = useMemo(() => {
@@ -796,10 +857,21 @@ export function MatrizResponsabilidadeComponent() {
     }))
   }, [cargoAtivo, atividadesPorCargo])
 
+  // Ao trocar de cargo, nenhum atribuído vem pré-selecionado: quem preenche
+  // escolhe o próprio nome na hora de começar.
+  useEffect(() => {
+    setAtribuidoSelecionado(null)
+  }, [selectedCargoId])
+
   const metricasCargoAtivo = useMemo(() => {
     if (!cargoAtivo) return null
-    return getMetricasCargo(cargoAtivo, atividadesCargoAtivo)
-  }, [cargoAtivo, atividadesCargoAtivo])
+    return getMetricasCargoComAtribuidos(
+      cargoAtivo,
+      atividadesCargoAtivo,
+      colaboradoresPorCargo[cargoAtivo.id] || [],
+      atividadesPorAtribuido
+    )
+  }, [cargoAtivo, atividadesCargoAtivo, colaboradoresPorCargo, atividadesPorAtribuido])
 
   // Colaboradores atribuídos ao cargo ativo
   const colaboradoresDoCargoAtivo = useMemo(() => {
@@ -810,6 +882,36 @@ export function MatrizResponsabilidadeComponent() {
     })
   }, [cargoAtivo, todosColaboradores, atribuicoesManual])
 
+  // Atribuído selecionado para preencher neste momento (seleção manual, por visita ao detalhe)
+  const atribuidoSelecionadoObj = useMemo(() => {
+    if (!cargoAtivo || !atribuidoSelecionado) return null
+    return (
+      colaboradoresDoCargoAtivo.find(
+        (c) => getChaveAtribuidoMatriz(cargoAtivo.id, c.nome) === atribuidoSelecionado
+      ) || null
+    )
+  }, [cargoAtivo, atribuidoSelecionado, colaboradoresDoCargoAtivo])
+
+  // Lista exibida no detalhe: individual do selecionado, ou a lista-mãe do cargo
+  const atividadesExibidas = useMemo(() => {
+    if (!cargoAtivo || !atribuidoSelecionadoObj) return atividadesCargoAtivo
+    return mesclarAtividadesAtribuido(
+      atividadesCargoAtivo,
+      atividadesPorAtribuido[getChaveAtribuidoMatriz(cargoAtivo.id, atribuidoSelecionadoObj.nome)]
+    )
+  }, [cargoAtivo, atribuidoSelecionadoObj, atividadesCargoAtivo, atividadesPorAtribuido])
+
+  const metricasAtribuidoSelecionado = useMemo(() => {
+    if (!cargoAtivo || !atribuidoSelecionadoObj) return null
+    return getMetricasCargo(cargoAtivo, atividadesExibidas)
+  }, [cargoAtivo, atribuidoSelecionadoObj, atividadesExibidas])
+
+  // Detalhes individuais dos atribuídos do cargo ativo (para chips e relatórios)
+  const detalhesAtribuidosCargoAtivo = useMemo(() => {
+    if (!cargoAtivo) return []
+    return getDetalhesAtribuidos(cargoAtivo, atividadesCargoAtivo, colaboradoresDoCargoAtivo, atividadesPorAtribuido)
+  }, [cargoAtivo, atividadesCargoAtivo, colaboradoresDoCargoAtivo, atividadesPorAtribuido])
+
   // Gerar texto do relatório
   const gerarTextoRelatorio = (): string => {
     let s = `RELATÓRIO AUTOMÁTICO — ${tituloMatriz.toUpperCase()} (${getMesLabel()})\n`
@@ -818,15 +920,25 @@ export function MatrizResponsabilidadeComponent() {
 
     for (const c of cargos) {
       const ativs = atividadesPorCargo[c.id] || []
-      const m = getMetricasCargo(c, ativs)
+      const m = getMetricasCargoComAtribuidos(c, ativs, colaboradoresPorCargo[c.id] || [], atividadesPorAtribuido)
       const nomes = nomesPorCargo[c.nome] || []
       s += `${c.icone} ${c.nome}: ${m.marcacoesFeitas}/${m.totalMarcacoesPossiveis} marcações — ${m.concluidas}/${m.totalAtividades} atividades (${m.porcentagem}%)\n`
-      if (nomes.length > 0) {
-        s += `  Colaborador(es): ${nomes.join(', ')}\n`
-      }
-      for (const a of ativs) {
-        const tot = a.total ?? 3
-        s += `  [${a.marks || 0}/${tot}] ${a.nome}${a.pers ? ' (personalizada)' : ''}${(a.marks || 0) >= tot ? ' — ✅ CONCLUÍDA' : ''}\n`
+      if (m.detalhes.length > 0) {
+        for (const d of m.detalhes) {
+          s += `  👤 ${d.nome}: ${d.metricas.marcacoesFeitas}/${d.metricas.totalMarcacoesPossiveis} marcações — ${d.metricas.concluidas}/${d.metricas.totalAtividades} atividades (${d.metricas.porcentagem}%)\n`
+          for (const a of d.atividades) {
+            const tot = a.total ?? 3
+            s += `    [${a.marks || 0}/${tot}] ${a.nome}${a.pers ? ' (personalizada)' : ''}${(a.marks || 0) >= tot ? ' — ✅ CONCLUÍDA' : ''}\n`
+          }
+        }
+      } else {
+        if (nomes.length > 0) {
+          s += `  Colaborador(es): ${nomes.join(', ')}\n`
+        }
+        for (const a of ativs) {
+          const tot = a.total ?? 3
+          s += `  [${a.marks || 0}/${tot}] ${a.nome}${a.pers ? ' (personalizada)' : ''}${(a.marks || 0) >= tot ? ' — ✅ CONCLUÍDA' : ''}\n`
+        }
       }
       s += '\n'
     }
@@ -856,19 +968,28 @@ export function MatrizResponsabilidadeComponent() {
     let conteudoHtml = ''
     for (const c of cargos) {
       const ativs = atividadesPorCargo[c.id] || []
-      const m = getMetricasCargo(c, ativs)
+      const m = getMetricasCargoComAtribuidos(c, ativs, colaboradoresPorCargo[c.id] || [], atividadesPorAtribuido)
       const nomes = nomesPorCargo[c.nome] || []
+      const linhaAtividade = (a: AtividadeMatriz) => {
+        const tot = a.total ?? 3
+        const bol = '●'.repeat(a.marks || 0) + '○'.repeat(Math.max(0, tot - (a.marks || 0)))
+        return `${bol} ${a.marks || 0}/${tot} — ${a.nome}${a.pers ? ' (personalizada)' : ''}${(a.marks || 0) >= tot ? ' — <b>✅ CONCLUÍDA</b>' : ' — ⏳ pendente'}`
+      }
+      const corpoAtividades =
+        m.detalhes.length > 0
+          ? m.detalhes
+              .map(
+                (d) =>
+                  `👤 <b>${d.nome}</b> — ${d.metricas.marcacoesFeitas}/${d.metricas.totalMarcacoesPossiveis} marcações (${d.metricas.porcentagem}%)<br>` +
+                  d.atividades.map((a) => `&nbsp;&nbsp;&nbsp;&nbsp;${linhaAtividade(a)}`).join('<br>')
+              )
+              .join('<br>')
+          : ativs.map(linhaAtividade).join('<br>')
       conteudoHtml += `
         <div style="border-top:1px solid #ccc; padding:12px 0; line-height:1.6">
           <b style="font-size:16px">${c.icone} ${c.nome}</b> — ${m.marcacoesFeitas} de ${m.totalMarcacoesPossiveis} marcações • ${m.concluidas} de ${m.totalAtividades} atividades concluídas — <b>${m.porcentagem}%</b><br>
-          ${nomes.length ? `Colaborador(es): <b>${nomes.join(', ')}</b><br>` : ''}
-          ${ativs
-            .map((a) => {
-              const tot = a.total ?? 3
-              const bol = '●'.repeat(a.marks || 0) + '○'.repeat(Math.max(0, tot - (a.marks || 0)))
-              return `${bol} ${a.marks || 0}/${tot} — ${a.nome}${a.pers ? ' (personalizada)' : ''}${(a.marks || 0) >= tot ? ' — <b>✅ CONCLUÍDA</b>' : ' — ⏳ pendente'}`
-            })
-            .join('<br>')}
+          ${nomes.length && m.detalhes.length === 0 ? `Colaborador(es): <b>${nomes.join(', ')}</b><br>` : ''}
+          ${corpoAtividades}
         </div>
       `
     }
@@ -897,6 +1018,12 @@ export function MatrizResponsabilidadeComponent() {
     `)
     w.document.close()
   }
+
+  const chaveAtribuidoPreenchendo = atribuidoSelecionadoObj && cargoAtivo
+    ? getChaveAtribuidoMatriz(cargoAtivo.id, atribuidoSelecionadoObj.nome)
+    : null
+  const deveSelecionarParaPreencher = colaboradoresDoCargoAtivo.length > 0 && !atribuidoSelecionadoObj
+  const metricasCabecalhoDetalhe = metricasAtribuidoSelecionado || metricasCargoAtivo
 
   return (
     <div className="min-h-screen bg-white text-[#111827] font-sans pb-24 px-4 sm:px-6 lg:px-8">
@@ -974,8 +1101,19 @@ export function MatrizResponsabilidadeComponent() {
                   {cargoAtivo.nome}
                 </h2>
                 <div className="text-sm sm:text-base font-bold text-gray-900 mt-1">
-                  {metricasCargoAtivo.concluidas}/{atividadesCargoAtivo.length} atividades concluídas •{' '}
-                  {metricasCargoAtivo.marcacoesFeitas}/{metricasCargoAtivo.totalMarcacoesPossiveis} marcações
+                  {atribuidoSelecionadoObj ? (
+                    <>
+                      Preenchendo como <b>{atribuidoSelecionadoObj.nome}</b>: {metricasCabecalhoDetalhe!.concluidas}/
+                      {metricasCabecalhoDetalhe!.totalAtividades} atividades concluídas •{' '}
+                      {metricasCabecalhoDetalhe!.marcacoesFeitas}/{metricasCabecalhoDetalhe!.totalMarcacoesPossiveis} marcações
+                    </>
+                  ) : (
+                    <>
+                      {metricasCargoAtivo.concluidas}/{metricasCargoAtivo.totalAtividades} atividades concluídas •{' '}
+                      {metricasCargoAtivo.marcacoesFeitas}/{metricasCargoAtivo.totalMarcacoesPossiveis} marcações
+                      {colaboradoresDoCargoAtivo.length > 1 ? ` • ${colaboradoresDoCargoAtivo.length} atribuídos` : ''}
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -990,7 +1128,7 @@ export function MatrizResponsabilidadeComponent() {
                 📋 Preencher Forms ↗
               </a>
               <span className="bg-[#111] text-white font-black text-lg sm:text-xl rounded-full px-5 py-2.5 min-w-[70px] text-center shadow-xs">
-                {metricasCargoAtivo.porcentagem}%
+                {metricasCabecalhoDetalhe!.porcentagem}%
               </span>
             </div>
           </div>
@@ -1000,7 +1138,7 @@ export function MatrizResponsabilidadeComponent() {
             <div
               className="h-full rounded-full transition-all duration-500"
               style={{
-                width: `${metricasCargoAtivo.porcentagem}%`,
+                width: `${metricasCabecalhoDetalhe!.porcentagem}%`,
                 background: cargoAtivo.cor,
               }}
             />
@@ -1042,41 +1180,84 @@ export function MatrizResponsabilidadeComponent() {
                 Nenhum colaborador atribuído a este cargo ainda. O Administrador pode atribuir qualquer pessoa da equipe.
               </p>
             ) : (
-              <div className="flex flex-wrap gap-2.5">
-                {colaboradoresDoCargoAtivo.map((colab) => (
-                  <div
-                    key={colab.id}
-                    className="inline-flex items-center gap-2 bg-gray-100 border border-gray-300 rounded-full py-1.5 px-3.5 text-xs sm:text-sm font-bold text-gray-900 shadow-2xs"
-                  >
-                    <span>👤 {colab.nome}</span>
-                    <span className="text-gray-500 font-normal">({colab.cargo})</span>
-                    {isUserAdmin && (
-                      <button
-                        type="button"
-                        title="Desvincular deste cargo"
-                        onClick={() => {
-                          const novasAtribuicoes = { ...atribuicoesManual }
-                          delete novasAtribuicoes[colab.id]
-                          delete novasAtribuicoes[colab.nome]
-                          persistirMatriz(
-                            atividadesPorCargo,
-                            undefined,
-                            undefined,
-                            novasAtribuicoes,
-                            undefined,
-                            undefined,
-                            undefined,
-                            `Colaborador "${colab.nome}" desvinculado de ${cargoAtivo.nome}`
-                          )
-                        }}
-                        className="w-4 h-4 rounded-full bg-red-100 hover:bg-red-200 text-red-600 flex items-center justify-center transition cursor-pointer ml-1"
+              <>
+                <p className="text-sm font-bold text-gray-800 mb-3">
+                  {atribuidoSelecionadoObj ? (
+                    <>
+                      ✅ Preenchendo as atividades de <b>{atribuidoSelecionadoObj.nome}</b> — cada atribuído marca as
+                      próprias atividades, individualmente. Toque novamente no nome para trocar.
+                    </>
+                  ) : (
+                    <>Selecione o seu nome para começar a preencher as suas atividades:</>
+                  )}
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {colaboradoresDoCargoAtivo.map((colab) => {
+                    const chave = getChaveAtribuidoMatriz(cargoAtivo.id, colab.nome)
+                    const selecionado = atribuidoSelecionadoObj?.nome === colab.nome
+                    const detalhe = detalhesAtribuidosCargoAtivo.find((d) => d.chave === chave)
+                    return (
+                      <div
+                        key={colab.id}
+                        className={`inline-flex items-center gap-2 rounded-full py-1.5 px-3.5 text-xs sm:text-sm font-bold shadow-2xs border-2 transition ${
+                          selecionado
+                            ? 'bg-[#111] text-white border-black'
+                            : 'bg-gray-100 text-gray-900 border-gray-300 hover:border-black'
+                        }`}
                       >
-                        ✕
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
+                        <button
+                          type="button"
+                          onClick={() => setAtribuidoSelecionado(selecionado ? null : chave)}
+                          className="inline-flex items-center gap-2 cursor-pointer"
+                          title={
+                            selecionado
+                              ? `Parar de preencher como ${colab.nome}`
+                              : `Preencher as atividades como ${colab.nome}`
+                          }
+                        >
+                          <span>👤 {colab.nome}</span>
+                          <span className="font-normal opacity-60">({colab.cargo})</span>
+                          {detalhe && (
+                            <span
+                              className={`text-[10px] font-black rounded-full px-1.5 py-0.5 ${
+                                selecionado ? 'bg-amber-400 text-black' : 'bg-white text-gray-700 border border-gray-300'
+                              }`}
+                            >
+                              {detalhe.metricas.porcentagem}%
+                            </span>
+                          )}
+                          {selecionado && <span className="text-[10px] font-black">✓ preenchendo</span>}
+                        </button>
+                        {isUserAdmin && (
+                          <button
+                            type="button"
+                            title="Desvincular deste cargo"
+                            onClick={() => {
+                              const novasAtribuicoes = { ...atribuicoesManual }
+                              delete novasAtribuicoes[colab.id]
+                              delete novasAtribuicoes[colab.nome]
+                              if (atribuidoSelecionado === chave) setAtribuidoSelecionado(null)
+                              persistirMatriz(
+                                atividadesPorCargo,
+                                undefined,
+                                undefined,
+                                novasAtribuicoes,
+                                undefined,
+                                undefined,
+                                undefined,
+                                `Colaborador "${colab.nome}" desvinculado de ${cargoAtivo.nome}`
+                              )
+                            }}
+                            className="w-4 h-4 rounded-full bg-red-100 hover:bg-red-200 text-red-600 flex items-center justify-center transition cursor-pointer ml-1"
+                          >
+                            ✕
+                          </button>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              </>
             )}
           </div>
 
@@ -1088,6 +1269,9 @@ export function MatrizResponsabilidadeComponent() {
                 style={{ fontFamily: 'Georgia, Times New Roman, serif' }}
               >
                 Atividades ({atividadesCargoAtivo.length})
+                {atribuidoSelecionadoObj && (
+                  <span className="text-sm sm:text-base font-bold text-gray-600"> — {atribuidoSelecionadoObj.nome}</span>
+                )}
               </h3>
               {admin && (
                 <button
@@ -1106,7 +1290,7 @@ export function MatrizResponsabilidadeComponent() {
                   Nenhuma atividade neste cargo. Clique em + Adicionar para criar uma.
                 </div>
               ) : (
-                atividadesCargoAtivo.map((ativ, idx) => {
+                atividadesExibidas.map((ativ, idx) => {
                   const marks = ativ.marks || 0
                   const totalCaixinhas = ativ.total ?? 3
                   const isConcluida = marks >= totalCaixinhas
@@ -1132,9 +1316,21 @@ export function MatrizResponsabilidadeComponent() {
                             <button
                               key={k}
                               type="button"
-                              onClick={() => handleMarcarBolinha(cargoAtivo.id, idx, k)}
-                              title={`Marcação ${k + 1} de ${totalCaixinhas}`}
-                              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[2.5px] font-black text-xs sm:text-sm flex items-center justify-center transition-all cursor-pointer ${
+                              onClick={() => {
+                                if (deveSelecionarParaPreencher) {
+                                  showToast('👤 Selecione o seu nome acima para começar a preencher as suas atividades.')
+                                  return
+                                }
+                                handleMarcarBolinha(cargoAtivo.id, idx, k, chaveAtribuidoPreenchendo)
+                              }}
+                              title={
+                                deveSelecionarParaPreencher
+                                  ? 'Selecione o seu nome acima para preencher'
+                                  : `Marcação ${k + 1} de ${totalCaixinhas}`
+                              }
+                              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[2.5px] font-black text-xs sm:text-sm flex items-center justify-center transition-all ${
+                                deveSelecionarParaPreencher ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'
+                              } ${
                                 isDotOn
                                   ? 'bg-[#16a34a] border-[#16a34a] text-white shadow-xs'
                                   : 'bg-white border-gray-500 text-transparent hover:border-[#16a34a] hover:scale-105'
@@ -1339,7 +1535,12 @@ export function MatrizResponsabilidadeComponent() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
             {cargos.map((c) => {
               const ativs = atividadesPorCargo[c.id] || []
-              const m = getMetricasCargo(c, ativs)
+              const m = getMetricasCargoComAtribuidos(
+                c,
+                ativs,
+                colaboradoresPorCargo[c.id] || [],
+                atividadesPorAtribuido
+              )
               const nomes = nomesPorCargo[c.nome] || []
 
               return (
@@ -1409,11 +1610,28 @@ export function MatrizResponsabilidadeComponent() {
                     </h3>
 
                     <div className="text-gray-900 font-extrabold text-sm mt-2 flex items-center gap-1.5">
-                      📁 {m.totalAtividades} atividades
+                      📁 {ativs.length} atividades
+                      {m.detalhes.length > 1 && (
+                        <span className="text-gray-500 font-bold">• {m.detalhes.length} atribuídos</span>
+                      )}
                     </div>
 
-                    <div className="text-gray-700 font-semibold text-xs mt-1.5 line-clamp-2 min-h-[32px]">
-                      {nomes.length > 0 ? (
+                    <div className="text-gray-700 font-semibold text-xs mt-1.5 space-y-1 min-h-[32px]">
+                      {m.detalhes.length > 0 ? (
+                        m.detalhes.map((d) => (
+                          <div key={d.chave} className="flex items-center justify-between gap-2">
+                            <span className="truncate">
+                              👤 <b className="text-gray-900">{d.nome}</b>
+                            </span>
+                            <span className="shrink-0 font-bold text-gray-600">
+                              {d.metricas.porcentagem}%{' '}
+                              <span className="font-semibold text-gray-400">
+                                ({d.metricas.marcacoesFeitas}/{d.metricas.totalMarcacoesPossiveis})
+                              </span>
+                            </span>
+                          </div>
+                        ))
+                      ) : nomes.length > 0 ? (
                         <span>👤 {nomes.join(', ')}</span>
                       ) : (
                         <span className="text-gray-400 italic">
@@ -1748,7 +1966,12 @@ export function MatrizResponsabilidadeComponent() {
             <div className="divide-y divide-gray-200 border-t border-gray-200 mt-4">
               {cargos.map((c) => {
                 const ativs = atividadesPorCargo[c.id] || []
-                const m = getMetricasCargo(c, ativs)
+                const m = getMetricasCargoComAtribuidos(
+                  c,
+                  ativs,
+                  colaboradoresPorCargo[c.id] || [],
+                  atividadesPorAtribuido
+                )
                 const nomes = nomesPorCargo[c.nome] || []
 
                 return (
@@ -1762,14 +1985,48 @@ export function MatrizResponsabilidadeComponent() {
                       <b>{m.porcentagem}%</b>
                     </div>
 
-                    {nomes.length > 0 && (
+                    {nomes.length > 0 && m.detalhes.length === 0 && (
                       <div className="text-xs font-bold text-gray-700 mt-0.5">
                         Colaborador(es): <b className="text-black">{nomes.join(', ')}</b>
                       </div>
                     )}
 
+                    {m.detalhes.length > 0 && (
+                      <div className="mt-1.5 space-y-2">
+                        {m.detalhes.map((d) => (
+                          <div key={d.chave} className="text-xs sm:text-sm">
+                            <div className="font-bold text-gray-900">
+                              👤 {d.nome} — {d.metricas.marcacoesFeitas}/{d.metricas.totalMarcacoesPossiveis} marcações
+                              • {d.metricas.concluidas}/{d.metricas.totalAtividades} atividade(s) —{' '}
+                              <b>{d.metricas.porcentagem}%</b>
+                            </div>
+                            <div className="mt-1 space-y-1 pl-2">
+                              {d.atividades.map((a, idx) => {
+                                const marks = a.marks || 0
+                                const tot = a.total ?? 3
+                                const bol = '●'.repeat(marks) + '○'.repeat(Math.max(0, tot - marks))
+                                return (
+                                  <div key={idx} className="text-xs sm:text-sm font-semibold text-gray-800">
+                                    <span className="font-mono text-black mr-1">{bol}</span> {marks}/{tot} —{' '}
+                                    <span className="text-black font-bold">{a.nome}</span>
+                                    {a.pers && <span className="text-purple-700 italic"> (personalizada)</span>}
+                                    {marks >= tot ? (
+                                      <span className="text-green-700 font-extrabold ml-1">— ✅ CONCLUÍDA</span>
+                                    ) : (
+                                      <span className="text-gray-500 ml-1">— ⏳ pendente</span>
+                                    )}
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                     <div className="mt-2 space-y-1 pl-2">
-                      {ativs.map((a, idx) => {
+                      {m.detalhes.length === 0 &&
+                        ativs.map((a, idx) => {
                         const marks = a.marks || 0
                         const tot = a.total ?? 3
                         const bol = '●'.repeat(marks) + '○'.repeat(Math.max(0, tot - marks))
