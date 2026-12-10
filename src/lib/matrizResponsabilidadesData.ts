@@ -15,7 +15,7 @@ export interface CargoMatrizDef {
   nome: string
   total: number
   cor: string
-  icone: string
+  icone?: string
   atividades: string[]
 }
 
@@ -93,7 +93,6 @@ export const CARGOS_MATRIZ: CargoMatrizDef[] = [
     nome: 'Preposto',
     total: 10,
     cor: '#3b82f6',
-    icone: '🏛️',
     atividades: [
       'WOC - Caminhar, Observar e Comunicar',
       'DDS da liderança (Condução)',
@@ -107,7 +106,6 @@ export const CARGOS_MATRIZ: CargoMatrizDef[] = [
     nome: 'Encarregado Geral',
     total: 9,
     cor: '#a855f7',
-    icone: '⚛️',
     atividades: [
       'Evento sem lesão/Condição de risco',
       'Observação de tarefas',
@@ -119,7 +117,6 @@ export const CARGOS_MATRIZ: CargoMatrizDef[] = [
     nome: 'Encarregado I',
     total: 9,
     cor: '#f97316',
-    icone: '⛑️',
     atividades: [
       'Evento sem lesão/Condição de risco',
       'Observação de tarefas',
@@ -131,7 +128,6 @@ export const CARGOS_MATRIZ: CargoMatrizDef[] = [
     nome: 'Encarregado II',
     total: 9,
     cor: '#22c55e',
-    icone: '🪖',
     atividades: [
       'Evento sem lesão/Condição de risco',
       'Observação de tarefas',
@@ -143,7 +139,6 @@ export const CARGOS_MATRIZ: CargoMatrizDef[] = [
     nome: 'Téc. Segurança I',
     total: 23,
     cor: '#f43f5e',
-    icone: '🛡️',
     atividades: [
       'Evento sem lesão/Condição de risco',
       'Observação de tarefas',
@@ -159,7 +154,6 @@ export const CARGOS_MATRIZ: CargoMatrizDef[] = [
     nome: 'Téc. Segurança II',
     total: 23,
     cor: '#ec4899',
-    icone: '🛡️',
     atividades: [
       'Evento sem lesão/Condição de risco',
       'Observação de tarefas',
