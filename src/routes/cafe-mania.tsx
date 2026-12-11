@@ -87,7 +87,8 @@ function CafeManiaComponent() {
 
   return (
     <div style={{ position: 'relative', height: 'calc(100dvh - 104px)', minHeight: 520 }}>
-      {fechar}
+      {/* Sem ✕ aqui: com o jogo aberto quem mostra o botão é o próprio jogo
+          (cafe-close.js dentro do iframe); este wrapper só cobre loading/erro. */}
       <iframe
         src={src}
         title="Café Mania"
