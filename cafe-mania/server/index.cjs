@@ -147,11 +147,11 @@ function setSession(res, user) {
   const token = crypto.randomBytes(32).toString('hex');
   db.sessions.push({ token, userId: user.id, createdAt: now() });
   store.touch();
-  res.setHeader('Set-Cookie', `coffe_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 30}`);
+  res.setHeader('Set-Cookie', `coffe_session=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=${60 * 60 * 24 * 30}`);
   return token;
 }
 function clearSessionCookie(res) {
-  res.setHeader('Set-Cookie', 'coffe_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; HttpOnly; Secure; SameSite=Lax');
+  res.setHeader('Set-Cookie', 'coffe_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; HttpOnly; Secure; SameSite=None');
 }
 async function turnstileOk(token) {
   if (!TURNSTILE_SECRET) return { ok: true };
@@ -1631,12 +1631,25 @@ function startGuestSim() {
   if (guestTimer.unref) guestTimer.unref();
 }
 startGuestSim();
-// Só escuta depois que o snapshot do Supabase foi carregado (se houver).
-store.whenReady().then(() => {
-  server.listen(PORT, HOST, () => {
-    console.log(`Café Mania (clone) em http://${HOST}:${PORT}  versão ${VERSION}  devMailbox=${DEV_MAILBOX} manutenção=${MAINTENANCE}`);
+// Standalone (node server/index.cjs): escuta depois do snapshot do Supabase.
+// Como módulo (serverless via api/index.js na Vercel): não escuta — quem chama
+// é o handler exportado abaixo, que aguarda o snapshot antes de atender.
+if (require.main === module) {
+  store.whenReady().then(() => {
+    server.listen(PORT, HOST, () => {
+      console.log(`Café Mania (clone) em http://${HOST}:${PORT}  versão ${VERSION}  devMailbox=${DEV_MAILBOX} manutenção=${MAINTENANCE}`);
+    });
   });
-});
+}
+const requestHandler = server.listeners('request')[0];
+module.exports = {
+  server,
+  store,
+  handler: async (req, res) => {
+    await store.whenReady();
+    return requestHandler(req, res);
+  },
+};
 // Persiste ao desligar e de tempos em tempos (uma instância por db.json!)
 for (const sig of ['SIGTERM', 'SIGINT']) {
   process.on(sig, () => { store.flush(); process.exit(0); });
