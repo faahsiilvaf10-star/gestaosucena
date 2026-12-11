@@ -113,9 +113,24 @@ async function ensureCafeChild(): Promise<string | null> {
   const cafeDir = await resolveCafeDir();
   if (!cafeDir) return null;
   const entry = node.path.join(cafeDir, 'server', 'index.cjs');
-  const secret = process.env.CAFE_SSO_SECRET || 'dev-cafe-sso-secret-change-me';
+  // Mesmo segredo que o cafe-sso.ts assina com: ambiente -> .env -> reserva de dev.
+  let secret = process.env.CAFE_SSO_SECRET || '';
+  if (!secret) {
+    try {
+      const txt = node.fs.readFileSync(node.path.join(process.cwd(), '.env'), 'utf8');
+      const m = txt.match(/^CAFE_SSO_SECRET=(.+)$/m);
+      if (m) secret = m[1].trim().replace(/^["']|["']$/g, '');
+    } catch {}
+  }
+  if (!secret && process.env.NODE_ENV !== 'production') {
+    secret = 'dev-cafe-sso-secret-change-me';
+  }
+  if (!secret) {
+    console.warn('[cafe-mania] CAFE_SSO_SECRET não definido — processo do jogo não será iniciado.');
+    return null;
+  }
   if (!process.env.CAFE_SSO_SECRET) {
-    console.warn('[cafe-mania] CAFE_SSO_SECRET não definido — usando segredo de desenvolvimento. Defina a variável em produção.');
+    console.warn('[cafe-mania] CAFE_SSO_SECRET via .env/reserva de desenvolvimento. Defina a variável em produção.');
   }
   const spawnChild = () => {
     try {

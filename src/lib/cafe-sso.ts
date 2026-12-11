@@ -16,7 +16,21 @@ export const getCafeSsoUrl = createServerFn({ method: 'POST' })
   .validator((data: { accessToken: string }) => data)
   .handler(async ({ data }) => {
     const { createHmac, randomUUID } = await import('node:crypto')
-    const secret = process.env.CAFE_SSO_SECRET
+    // Segredo: ambiente -> arquivo .env (servidor) -> reserva de DESENVOLVIMENTO.
+    // Em produção (NODE_ENV=production) o reserva não vale: sem segredo, erro.
+    let secret = process.env.CAFE_SSO_SECRET || ''
+    if (!secret) {
+      try {
+        const fs = await import('node:fs')
+        const path = await import('node:path')
+        const txt = fs.readFileSync(path.join(process.cwd(), '.env'), 'utf8')
+        const m = txt.match(/^CAFE_SSO_SECRET=(.+)$/m)
+        if (m) secret = m[1].trim().replace(/^["']|["']$/g, '')
+      } catch {}
+    }
+    if (!secret && process.env.NODE_ENV !== 'production') {
+      secret = 'dev-cafe-sso-secret-change-me'
+    }
     if (!secret) {
       throw new Error('CAFE_SSO_SECRET não configurado no servidor. Defina a variável de ambiente.')
     }
