@@ -42,7 +42,20 @@ function mergeArray(localArr, remoteArr, baseArr, skipIds) {
     if (!id) { out.push(it); continue; }
     seen.add(id);
     const localChanged = JSON.stringify(it) !== base.get(id);
-    if (localChanged) out.push(it);
+    if (localChanged) {
+      // Conta materializada nesta instância (login criado em outra): a versão
+      // real do snapshot vence, senão a cópia vazia apagaria nome/progresso.
+      if (it._provisional && remoteById.has(id)) {
+        out.push(remoteById.get(id));
+        continue;
+      }
+      // Merge campo a campo contra a base: um ajuste incidental aqui (vizinhos,
+      // item inicial) não pode apagar mudanças feitas em outra instância
+      // (nome do café, tutorial).
+      const remoteIt = remoteById.get(id);
+      const baseIt = base.has(id) ? JSON.parse(base.get(id)) : null;
+      out.push(remoteIt && baseIt ? mergeObject(it, remoteIt, baseIt) : it);
+    }
     else if (remoteById.has(id)) out.push(remoteById.get(id));
     else out.push(it);
   }
@@ -110,6 +123,8 @@ class Store {
     this._remote = null;
     this._remoteSaving = false;
     this._remotePending = false;
+    this.REMOTE_SAVE_MIN_MS = 4000;
+    this._lastRemoteSaveAt = 0;
     this._remoteReady = this._initRemote();
   }
   /** Aplica os túmulos de conta (db.removedUsers) ao snapshot carregado. */
@@ -144,8 +159,11 @@ class Store {
     this._remote = cfg;
     if (!cfg) return false;
     try {
+      // Boot não pode ficar pendurado no Supabase: o container só começa a
+      // ouvir depois disso e a Vercel mata a requisição em ~30 s.
       const res = await fetch(`${cfg.url}/rest/v1/cafe_game_state?id=eq.main&select=data`, {
         headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}` },
+        signal: AbortSignal.timeout(5000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rows = await res.json();
@@ -163,10 +181,13 @@ class Store {
         console.log('[store] Supabase ativo: enviando snapshot inicial do db local…');
         await this._saveRemote(true);
       }
+      this._startPullLoop();
       return true;
     } catch (e) {
-      console.error('[store] Supabase indisponível, seguindo com db.json local:', e.message);
-      this._remote = null;
+      // Falha passageira não desliga a persistência: mantém o remoto ativo e
+      // deixa o pull de 1,5 s buscar o snapshot assim que o Supabase voltar.
+      console.error('[store] snapshot remoto indisponível no boot, seguindo local:', e.message);
+      this._startPullLoop();
       return false;
     }
   }
@@ -179,7 +200,7 @@ class Store {
     // o progresso salvo pela outra.
     let merged = payload;
     try {
-      const cur = await fetch(`${cfg.url}/rest/v1/cafe_game_state?id=eq.main&select=data`, { headers });
+      const cur = await fetch(`${cfg.url}/rest/v1/cafe_game_state?id=eq.main&select=data`, { headers, signal: AbortSignal.timeout(6000) });
       if (cur.ok) {
         const rows = await cur.json();
         const remote = rows && rows[0] && rows[0].data;
@@ -198,17 +219,112 @@ class Store {
         this._applyRemovedUsers();
       }
     }
+    const stamp = new Date().toISOString();
     const res = await fetch(`${cfg.url}/rest/v1/cafe_game_state?on_conflict=id`, {
       method: 'POST',
       headers: {
         ...headers,
         'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal',
       },
-      body: JSON.stringify({ id: 'main', data: merged, updated_at: new Date().toISOString() }),
+      body: JSON.stringify({ id: 'main', data: { ...merged, updatedAt: stamp }, updated_at: stamp }),
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     // O que acabou de ir para o banco vira a nova referência de comparação.
+    merged.updatedAt = stamp;
+    this.db.updatedAt = stamp;
     this._baseline = JSON.parse(JSON.stringify(merged));
+  }
+  /** Atualiza um jogador a partir do snapshot remoto (conta recém-criada em
+   * outra instância, ainda desconhecida aqui). Uma leitura por conta. */
+  async refreshUser(id) {
+    if (!this._remote || !id) return null;
+    this._refreshInFlight = this._refreshInFlight || new Map();
+    if (this._refreshInFlight.has(id)) return this._refreshInFlight.get(id);
+    const job = (async () => {
+      try {
+        const res = await fetch(`${this._remote.url}/rest/v1/cafe_game_state?id=eq.main&select=data`, {
+          headers: { apikey: this._remote.key, Authorization: `Bearer ${this._remote.key}` },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!res.ok) return null;
+        const rows = await res.json();
+        const remote = rows && rows[0] && rows[0].data;
+        const ru = remote && Array.isArray(remote.users) ? remote.users.find(u => u.id === id) : null;
+        if (!ru) return null;
+        const fresh = JSON.parse(JSON.stringify(ru));
+        const idx = this.db.users.findIndex(u => u.id === id);
+        if (idx >= 0) this.db.users[idx] = fresh;
+        else this.db.users.push(fresh);
+        const u = this.db.users.find(x => x.id === id);
+        if (u) delete u._provisional;
+        // O que veio do banco vira referência: não é "alteração local".
+        if (this._baseline && Array.isArray(this._baseline.users)) {
+          const bi = this._baseline.users.findIndex(x => x.id === id);
+          const clone = JSON.parse(JSON.stringify(ru));
+          if (bi >= 0) this._baseline.users[bi] = clone; else this._baseline.users.push(clone);
+        }
+        return u || null;
+      } catch (e) {
+        console.warn('[store] refreshUser falhou:', e.message);
+        return null;
+      } finally {
+        this._refreshInFlight.delete(id);
+      }
+    })();
+    this._refreshInFlight.set(id, job);
+    return job;
+  }
+  /** Um container pode ficar com o snapshot de antes de outra instância salvar
+   * (nome do café, tutorial, móveis). A cada 1,5 s esta instância pergunta só
+   * `updated_at` — consulta minúscula — e, se o remoto estiver mais novo, traz
+   * o snapshot e mescla. Assim toda instância converge sozinha. */
+  _startPullLoop() {
+    if (!this._remote || this._pullTimer) return;
+    this._pullTimer = setInterval(() => { this.pullIfNewer().catch(() => {}); }, 1500);
+    if (this._pullTimer.unref) this._pullTimer.unref();
+  }
+  async pullIfNewer() {
+    if (!this._remote || this._remoteSaving || this._pullInFlight || this.dirty) return false;
+    // Supabase fora do ar: cada tentativa custa 4 s de timeout. Depois de uma
+    // falha espera 15 s, depois 30 s, até 60 s — e volta ao normal no acerto.
+    if (now() < (this._nextPullAt || 0)) return false;
+    const headers = { apikey: this._remote.key, Authorization: `Bearer ${this._remote.key}` };
+    this._pullInFlight = (async () => {
+      try {
+        const head = await fetch(`${this._remote.url}/rest/v1/cafe_game_state?id=eq.main&select=updated_at`, { headers, signal: AbortSignal.timeout(4000) });
+        if (!head.ok) return false;
+        const rows = await head.json();
+        const remoteAt = Date.parse((rows && rows[0] && rows[0].updated_at) || 0) || 0;
+        const localAt = Date.parse(this.db.updatedAt || 0) || 0;
+        if (!remoteAt || remoteAt <= localAt) return false;
+        const full = await fetch(`${this._remote.url}/rest/v1/cafe_game_state?id=eq.main&select=data`, { headers, signal: AbortSignal.timeout(6000) });
+        if (!full.ok) return false;
+        const dataRows = await full.json();
+        const remote = dataRows && dataRows[0] && dataRows[0].data;
+        if (!remote || typeof remote !== 'object' || !Array.isArray(remote.users)) return false;
+        const merged = this._mergeWithRemote(remote, this.db);
+        for (const k of Object.keys(this.db)) delete this.db[k];
+        Object.assign(this.db, emptyDb(), merged);
+        this.db.updatedAt = new Date(remoteAt).toISOString();
+        this.normalize();
+        this._removedUsers = new Set(Array.isArray(this.db.removedUsers) ? this.db.removedUsers : []);
+        this._applyRemovedUsers();
+        this._baseline = JSON.parse(JSON.stringify(this.db));
+        console.log('[store] snapshot remoto mais novo aplicado');
+        this._pullFailures = 0;
+        this._nextPullAt = 0;
+        return true;
+      } catch (e) {
+        this._pullFailures = (this._pullFailures || 0) + 1;
+        this._nextPullAt = now() + Math.min(60000, 15000 * this._pullFailures);
+        console.warn('[store] pull remoto falhou:', e.message);
+        return false;
+      } finally {
+        this._pullInFlight = null;
+      }
+    })();
+    return this._pullInFlight;
   }
   /** Mescla o snapshot remoto com o local (o que mudou aqui tem prioridade). */
   _mergeWithRemote(remote, local) {
@@ -239,10 +355,48 @@ class Store {
   _saveRemote(fromInit = false) {
     if (!this._remote) return Promise.resolve();
     if (this._remoteSaving) { this._remotePending = true; return Promise.resolve(); }
+    // Supabase fora do ar: não adianta tentar a cada ação. Espera crescente
+    // (8 s, 16 s, 32 s, 60 s) até voltar; o snapshot fica na memória.
+    if (now() < (this._nextSaveAt || 0)) {
+      this._remotePending = true;
+      if (!this._remoteTimer) {
+        this._remoteTimer = setTimeout(() => {
+          this._remoteTimer = null;
+          this._saveRemote();
+        }, Math.max(1000, this._nextSaveAt - now()));
+        if (this._remoteTimer.unref) this._remoteTimer.unref();
+      }
+      return Promise.resolve();
+    }
+    // O jogo salva a cada ação (fogão, cliente, móvel). Subir o snapshot inteiro
+    // a cada 700 ms satura o Supabase (504/522) e ainda multiplica por instância.
+    // No máximo um envio a cada 4 s; o que ficar pendente vai no próximo.
+    const since = now() - (this._lastRemoteSaveAt || 0);
+    if (!fromInit && since < this.REMOTE_SAVE_MIN_MS) {
+      this._remotePending = true;
+      if (!this._remoteTimer) {
+        this._remoteTimer = setTimeout(() => {
+          this._remoteTimer = null;
+          this._saveRemote();
+        }, this.REMOTE_SAVE_MIN_MS - since);
+        if (this._remoteTimer.unref) this._remoteTimer.unref();
+      }
+      return Promise.resolve();
+    }
     this._remoteSaving = true;
     const payload = JSON.parse(JSON.stringify(this.db));
+    for (const u of payload.users || []) if (u) delete u._provisional;
     return this._saveRemoteNow(payload)
-      .catch(e => console.error('[store] falha ao salvar no Supabase:', e.message))
+      .then(() => {
+        this._lastRemoteSaveAt = now();
+        this._saveFailures = 0;
+        this._nextSaveAt = 0;
+      })
+      .catch(e => {
+        this._saveFailures = (this._saveFailures || 0) + 1;
+        this._nextSaveAt = now() + Math.min(60000, 8000 * this._saveFailures);
+        console.error('[store] falha ao salvar no Supabase:', e.message);
+      })
       .finally(() => {
         this._remoteSaving = false;
         if (this._remotePending) { this._remotePending = false; this._saveRemote(); }
@@ -250,6 +404,12 @@ class Store {
   }
   /** Preenche `kind`/`tiles` dos itens salvos apenas com o id numérico do catálogo. */
   normalize() {
+    // `_provisional` é marca de sessão em trânsito; não persiste no snapshot.
+    for (const u of this.db.users || []) if (u) delete u._provisional;
+    // Telemetria antiga engordava o snapshot (350 KB+) e atrasava boot/save.
+    if (Array.isArray(this.db.telemetry) && this.db.telemetry.length > 200) {
+      this.db.telemetry.splice(0, this.db.telemetry.length - 200);
+    }
     let items = null;
     try { items = require('./data/items.json'); } catch { return; }
     const byId = new Map(items.map(i => [i.id, i]));

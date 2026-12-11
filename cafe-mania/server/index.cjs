@@ -132,6 +132,7 @@ function materializeSessionUser(p) {
   u.id = id;
   u.ssoSub = p.s;
   u.systemUser = true;
+  u._provisional = true;
   ensureAllUsersAreNeighbors(u);
   store.touch();
   console.log('[sess] conta materializada nesta instância:', handle);
@@ -337,6 +338,9 @@ const cleanFlights = new Map();
 
 /** Tokens SSO já consumidos (jti -> expiração): cada token vale um único uso. */
 const usedSsoTokens = new Map();
+// Última tentativa de buscar no snapshot uma conta materializada nesta
+// instância (evita uma leitura de snapshot por requisição).
+const provisionalCheckedAt = new Map();
 
 // ---------- API ----------
 async function handleApi(req, res, url) {
@@ -346,6 +350,20 @@ async function handleApi(req, res, url) {
   const method = req.method;
   const body = method === 'GET' || method === 'HEAD' ? {} : await jsonBody(req).catch(() => ({}));
   const cfgNow = cfg();
+
+  // Conta que esta instância ainda não conhecia (login criado em outra
+  // instância/deploy) entra materializada e vazia. Busca a versão real do
+  // snapshot antes de responder — senão o cliente acha que o café está sem
+  // nome e pede o nome de novo a cada janela nova. Uma consulta a cada 10 s,
+  // no máximo, enquanto o snapshot não tiver a conta.
+  const sessionForRefresh = currentUser(req);
+  if (sessionForRefresh && sessionForRefresh._provisional) {
+    const lastCheck = provisionalCheckedAt.get(sessionForRefresh.id) || 0;
+    if (now() - lastCheck > 10_000) {
+      provisionalCheckedAt.set(sessionForRefresh.id, now());
+      await store.refreshUser(sessionForRefresh.id).catch(() => null);
+    }
+  }
 
   // --- status / config / sessão ---
   if (p === '/api/coffe/status' && method === 'GET') {
@@ -382,13 +400,21 @@ async function handleApi(req, res, url) {
   }
   if (p === '/api/coffe/telemetry' && method === 'POST') {
     db.telemetry.push({ at: now(), session: body.session, events: body.events || [] });
-    if (db.telemetry.length > 5000) db.telemetry.splice(0, 1000);
+    // Telemetria não é estado de jogo: manter uma janela curta. O snapshot
+    // inteiro sobe pro Supabase a cada save e já passou de 350 KB só aqui.
+    if (db.telemetry.length > 200) db.telemetry.splice(0, db.telemetry.length - 200);
     store.touch();
     return sendJson(res, 200, { ok: true });
   }
   if (p === '/api/coffe/session' && method === 'GET') {
-    const u = currentUser(req);
+    let u = currentUser(req);
     if (!u) return sendJson(res, 401, { data: {}, message: 'Entre para jogar.', status: 401 });
+    // Conta criada em outra instância: pega a versão real antes de responder
+    // (senão o cliente acharia que o café ainda não tem nome).
+    if (u._provisional) {
+      const fresh = await store.refreshUser(u.id);
+      u = fresh || store.userById(u.id) || u;
+    }
     return sendJson(res, 200, { ...sessionUser(u), data: sessionUser(u), status: 200 });
   }
   // Login único vindo do sistema anfitrião (ex.: GestãoSucena): o servidor do
@@ -679,6 +705,7 @@ async function handleApi(req, res, url) {
       if (name.length < 2 || name.length > 40) return sendJson(res, 400, { message: 'Nome do café de 2 a 40 caracteres.', status: 400 });
       if (user.cafeNameChosen && !body.initial) { /* original permite renomear via tela */ }
       user.cafeName = name; user.cafeNameChosen = true;
+      delete user._provisional;
       if (body.initial) user.state.gold = Math.max(user.state.gold, 500);
       store.touch(); emitAllState(user);
       return sendJson(res, 200, publicState(user));
@@ -1729,7 +1756,13 @@ function waitStoreReady() {
   return storeReady;
 }
 const server = http.createServer((req, res) => {
-  waitStoreReady().then(() => handleHttp(req, res)).catch(e => { try { fail(res, e); } catch {} });
+  // Cada requisição espera o snapshot, mas por no máximo 6 s: container frio
+  // precisa responder antes do limite de 8 s do cliente.
+  const ready = Promise.race([
+    waitStoreReady(),
+    new Promise(r => setTimeout(() => r(false), 6000)),
+  ]);
+  ready.then(() => handleHttp(req, res)).catch(e => { try { fail(res, e); } catch {} });
 });
 function handleHttp(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
@@ -1854,15 +1887,19 @@ startGuestSim();
 // Como módulo (serverless via api/index.js na Vercel): não escuta — quem chama
 // é o handler exportado abaixo, que aguarda o snapshot antes de atender.
 if (require.main === module) {
-  store.whenReady().then(() => {
-    server.listen(PORT, HOST, () => {
-      console.log(`Café Mania (clone) em http://${HOST}:${PORT}  versão ${VERSION}  devMailbox=${DEV_MAILBOX} manutenção=${MAINTENANCE}`);
-      // Vizinhos = contas do GestãoSucena: sincroniza no boot e de tempos em
-      // tempos (conta nova no sistema vira café/vizinho sem reinstalar nada).
+  // Sobe o servidor imediatamente e deixa o snapshot chegar em paralelo: se o
+  // Supabase demorar, o container ainda responde (cada requisição espera o
+  // snapshot no máximo 6 s). Antes o listen só acontecia depois do fetch e,
+  // quando o Supabase engasgava, a Vercel devolvia "could not connect to $PORT".
+  server.listen(PORT, HOST, () => {
+    console.log(`Café Mania (clone) em http://${HOST}:${PORT}  versão ${VERSION}  devMailbox=${DEV_MAILBOX} manutenção=${MAINTENANCE}`);
+    // Vizinhos = contas do GestãoSucena: sincroniza no boot e de tempos em
+    // tempos (conta nova no sistema vira café/vizinho sem reinstalar nada).
+    store.whenReady().then(() => {
       syncSystemUsers().catch(() => {});
       const syncTimer = setInterval(() => { syncSystemUsers().catch(() => {}); }, 10 * 60 * 1000);
       if (syncTimer.unref) syncTimer.unref();
-    });
+    }).catch(() => {});
   });
 }
 const requestHandler = server.listeners('request')[0];

@@ -1368,9 +1368,33 @@ function ensureRoomLayout(state) {
   if (!room || !Array.isArray(room.items)) return false;
   const { tilesX, tilesY } = EXPANSION.currentTiles(state);
   const stamp = `${tilesX}x${tilesY}`;
-  if (room._layoutStamp === stamp) return false;
 
+  // A porta ocupa o vão da parede. Se houver parede no mesmo tile, ela cobre a
+  // porta (o cliente desenha as duas no mesmo lugar e o resultado depende da
+  // ordem dos itens). Tira a parede do vão — a porta faz o papel dela.
+  const doorKeys = new Set();
+  for (const u of room.items) {
+    if (!u || !u.placed) continue;
+    const def = itemById.get(resolveItemId(u.itemId)) || {};
+    if (u.kind === 'door' || def.kind === 'door') doorKeys.add(`${u.x},${u.y}`);
+  }
   let changed = false;
+  if (doorKeys.size) {
+    const before = room.items.length;
+    room.items = room.items.filter(u => {
+      if (!u || !u.placed) return true;
+      const def = itemById.get(resolveItemId(u.itemId)) || {};
+      const isWall = def.classname === 'room_wall' || def.classname === 'room_wall_corner';
+      return !(isWall && doorKeys.has(`${u.x},${u.y}`));
+    });
+    if (room.items.length !== before) changed = true;
+  }
+
+  if (room._layoutStamp === stamp) {
+    if (changed) room.revision = (room.revision || 0) + 1;
+    return changed;
+  }
+
   const wallTiles = new Set();
   const paperTiles = new Set();
   const floorTiles = new Set();
@@ -1395,12 +1419,12 @@ function ensureRoomLayout(state) {
   if (!wallTiles.has('0,0')) { add(WALL_CORNER, 0, 0, 0, 'wall'); wallTiles.add('0,0'); }
   for (let x = 1; x < tilesX; x++) {
     const key = `${x},0`;
-    if (!wallTiles.has(key)) { add(WALL_STRUCT, x, 0, 1, 'wall'); wallTiles.add(key); }
+    if (!wallTiles.has(key) && !doorKeys.has(key)) { add(WALL_STRUCT, x, 0, 1, 'wall'); wallTiles.add(key); }
     if (!paperTiles.has(key)) { add(WALLPAPER, x, 0, 1, 'wall'); paperTiles.add(key); }
   }
   for (let y = 1; y < tilesY; y++) {
     const key = `0,${y}`;
-    if (!wallTiles.has(key)) { add(WALL_STRUCT, 0, y, 0, 'wall'); wallTiles.add(key); }
+    if (!wallTiles.has(key) && !doorKeys.has(key)) { add(WALL_STRUCT, 0, y, 0, 'wall'); wallTiles.add(key); }
     if (!paperTiles.has(key)) { add(WALLPAPER, 0, y, 0, 'wall'); paperTiles.add(key); }
   }
 
