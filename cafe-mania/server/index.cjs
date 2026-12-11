@@ -236,16 +236,8 @@ async function handleApi(req, res, url) {
     for (const h of handles) {
       const u = db.users.find(x => x.handle === h || x.email === h);
       if (!u) continue;
-      db.users = db.users.filter(x => x.id !== u.id);
-      db.sessions = db.sessions.filter(s => s.userId !== u.id);
-      db.notices = db.notices.filter(n => n.userId !== u.id);
-      for (const other of db.users) {
-        const st = other.state || {};
-        if (Array.isArray(st.neighbors)) st.neighbors = st.neighbors.filter(id => id !== u.id);
-      }
-      removed.push(u.handle);
+      if (store.removeUser(u.id)) removed.push(u.handle);
     }
-    store.touch();
     return sendJson(res, 200, { ok: true, removed, serverNow: now() });
   }
   if (p === '/api/coffe/telemetry' && method === 'POST') {
@@ -452,9 +444,7 @@ async function handleApi(req, res, url) {
     }
     if (p === '/api/coffe/account/delete' && method === 'POST') {
       if (!verifyPassword(body.password, u)) return sendJson(res, 401, { message: 'Senha inválida.', status: 401 });
-      db.users = db.users.filter(x => x.id !== u.id);
-      db.sessions = db.sessions.filter(s => s.userId !== u.id);
-      store.touch(); clearSessionCookie(res);
+      store.removeUser(u.id); clearSessionCookie(res);
       return sendJson(res, 200, { ok: true });
     }
     if (p === '/api/coffe/account/export' && method === 'GET') {
@@ -1445,12 +1435,15 @@ async function handleAdminAction(req, res, action, body, admin) {
 
 // ---------- estáticos / SPA ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
+// Quem pode embutir o jogo num iframe: o próprio jogo e o site anfitrião
+// (aba do GestãoSucena). Configurável por CAFE_FRAME_ANCESTORS.
+const FRAME_ANCESTORS = (process.env.CAFE_FRAME_ANCESTORS ||
+  "'self' https://gestaosucena.vercel.app http://localhost:* http://127.0.0.1:*").trim();
 const SECURITY = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; connect-src 'self' data: blob: wss: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+  'Content-Security-Policy': `default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; connect-src 'self' data: blob: wss: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors ${FRAME_ANCESTORS}`,
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'SAMEORIGIN', // 'self': embutível só pela própria origem (aba no sistema anfitrião)
   'X-XSS-Protection': '1; mode=block',
 };
 const PAGE_ROUTES = ['/', '/play', '/conta', '/conta/discord', '/convite', '/cadastro/confirmar', '/lista/confirmar', '/senha', '/termos', '/privacidade', '/conduta', '/admin', '/admin/metricas'];

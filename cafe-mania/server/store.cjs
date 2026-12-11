@@ -24,7 +24,7 @@ function itemId(item) {
  * o que não mudou aqui vem do remoto (outra instância pode ter atualizado);
  * itens novos do remoto entram no fim.
  */
-function mergeArray(localArr, remoteArr, baseArr) {
+function mergeArray(localArr, remoteArr, baseArr, skipIds) {
   const base = new Map();
   const baseIds = new Set();
   for (const it of baseArr) { const id = itemId(it); if (id) { base.set(id, JSON.stringify(it)); baseIds.add(id); } }
@@ -33,8 +33,9 @@ function mergeArray(localArr, remoteArr, baseArr) {
   const seen = new Set();
   const localIds = new Set();
   for (const it of localArr) { const id = itemId(it); if (id) localIds.add(id); }
-  // Removido aqui de propósito (estava na base e sumiu): não volta do remoto.
+  // Removido aqui de propósito (na base ou por exclusão explícita): não volta.
   const deleted = new Set([...baseIds].filter(id => !localIds.has(id)));
+  if (skipIds) for (const id of skipIds) deleted.add(id);
   const out = [];
   for (const it of localArr) {
     const id = itemId(it);
@@ -98,6 +99,8 @@ class Store {
     } catch (e) { console.error('[store] db ilegível, começando vazio:', e.message); }
     this.normalize();
     this._baseline = JSON.parse(JSON.stringify(this.db));
+    // Contas removidas nesta instância: o merge não deixa o remoto ressuscitar.
+    this._removedUsers = new Set();
     this.dirty = false;
     this.timer = null;
     this._remote = null;
@@ -187,7 +190,7 @@ class Store {
       // tickets agora são assinados (sem estado); não precisam ir para o banco.
       if (key === 'tickets') { out[key] = lv || {}; continue; }
       if (lv === undefined) { out[key] = rv; continue; }
-      if (Array.isArray(lv) && Array.isArray(rv)) out[key] = mergeArray(lv, rv, Array.isArray(bv) ? bv : []);
+      if (Array.isArray(lv) && Array.isArray(rv)) out[key] = mergeArray(lv, rv, Array.isArray(bv) ? bv : [], key === 'users' ? this._removedUsers : null);
       else if (lv && rv && typeof lv === 'object' && typeof rv === 'object' && !Array.isArray(lv) && !Array.isArray(rv)) out[key] = mergeObject(lv, rv, bv);
       else out[key] = JSON.stringify(lv) !== JSON.stringify(bv) ? lv : (rv !== undefined ? rv : lv);
     }
@@ -262,6 +265,20 @@ class Store {
     if (this.timer.unref) this.timer.unref();
   }
   flush() { try { this.save(); } catch (e) { console.error('[store] flush falhou:', e.message); } }
+  /** Remove a conta e marca a exclusão para o merge não ressuscitar a conta. */
+  removeUser(id) {
+    const user = this.db.users.find(u => u.id === id);
+    this._removedUsers.add(id);
+    this.db.users = this.db.users.filter(u => u.id !== id);
+    this.db.sessions = this.db.sessions.filter(s => s.userId !== id);
+    this.db.notices = this.db.notices.filter(n => n.userId !== id);
+    for (const other of this.db.users) {
+      const st = other.state || {};
+      if (Array.isArray(st.neighbors)) st.neighbors = st.neighbors.filter(nid => nid !== id);
+    }
+    this.touch();
+    return !!user;
+  }
   userByEmail(email) { return this.db.users.find(u => u.email === String(email || '').toLowerCase().trim()); }
   userById(id) { return this.db.users.find(u => u.id === id); }
   userByHandle(handle) { return this.db.users.find(u => u.handle === String(handle || '').toLowerCase().replace(/^@/, '')); }
