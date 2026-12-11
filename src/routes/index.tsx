@@ -37,6 +37,9 @@ function Index() {
   const [showTransition, setShowTransition] = useState(false)
   const [authorizedUser, setAuthorizedUser] = useState({ name: '', role: '' })
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  // Cloudflare Turnstile fica desligado apenas em localhost (a sitekey de
+  // produção não valida fora do domínio do site). No site, continua ativo.
+  const [isLocalHost, setIsLocalHost] = useState(false)
   const turnstileRef = useRef<TurnstileInstance>(null)
   const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAFVuy_bi0rwvQAtr'
   const [availableRoles, setAvailableRoles] = useState<string[]>([])
@@ -76,6 +79,11 @@ function Index() {
   const [rememberMe, setRememberMe] = useState(false)
 
   useEffect(() => {
+    const hostname = window.location.hostname
+    if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1' || hostname === '[::1]') {
+      setIsLocalHost(true)
+    }
+
     const savedEmail = localStorage.getItem('sucena_saved_email')
     const savedPassword = localStorage.getItem('sucena_saved_password')
     if (savedEmail) {
@@ -170,7 +178,7 @@ function Index() {
       return
     }
     
-    if (!captchaToken) {
+    if (!captchaToken && !isLocalHost) {
       const msg = 'Aguarde a validação do Cloudflare Turnstile.'
       toast.error(msg)
       setErrorMessage(msg)
@@ -182,7 +190,7 @@ function Index() {
       email,
       password,
       options: {
-        captchaToken,
+        captchaToken: isLocalHost ? undefined : (captchaToken ?? undefined),
       }
     })
     setIsLoading(false)
@@ -228,7 +236,7 @@ function Index() {
       return
     }
     
-    if (!captchaToken) {
+    if (!captchaToken && !isLocalHost) {
       const msg = 'Aguarde a validação do Cloudflare Turnstile.'
       toast.error(msg)
       setErrorMessage(msg)
@@ -240,7 +248,7 @@ function Index() {
       email,
       password,
       options: {
-        captchaToken,
+        captchaToken: isLocalHost ? undefined : (captchaToken ?? undefined),
         data: {
           full_name: nome,
           whatsapp: whatsapp,
@@ -344,26 +352,28 @@ function Index() {
               </div>
             )}
 
-            <div className="flex justify-center my-4 min-h-[65px]">
-              <Turnstile 
-                ref={turnstileRef}
-                siteKey={turnstileSiteKey}
-                onSuccess={(token) => {
-                  setCaptchaToken(token)
-                  setErrorMessage('')
-                }}
-                onError={() => {
-                  setErrorMessage('Erro na verificação do Cloudflare Turnstile.')
-                }}
-                onExpire={() => setCaptchaToken(null)}
-                options={{
-                  theme: isDark ? 'dark' : 'light'
-                }}
-              />
-            </div>
+            {!isLocalHost && (
+              <div className="flex justify-center my-4 min-h-[65px]">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={turnstileSiteKey}
+                  onSuccess={(token) => {
+                    setCaptchaToken(token)
+                    setErrorMessage('')
+                  }}
+                  onError={() => {
+                    setErrorMessage('Erro na verificação do Cloudflare Turnstile.')
+                  }}
+                  onExpire={() => setCaptchaToken(null)}
+                  options={{
+                    theme: isDark ? 'dark' : 'light'
+                  }}
+                />
+              </div>
+            )}
 
-            <button type="submit" className={btnClass} style={{ backgroundColor: isDark ? '#27272a' : '#111827', color: '#ffffff' }} disabled={isLoading || !captchaToken}>
-              {isLoading ? <Loader2 className="animate-spin" size={20} /> : !captchaToken ? 'Aguardando verificação...' : 'Entrar'}
+            <button type="submit" className={btnClass} style={{ backgroundColor: isDark ? '#27272a' : '#111827', color: '#ffffff' }} disabled={isLoading || (!captchaToken && !isLocalHost)}>
+              {isLoading ? <Loader2 className="animate-spin" size={20} /> : (!captchaToken && !isLocalHost) ? 'Aguardando verificação...' : 'Entrar'}
             </button>
             
             <div className="flex flex-col items-center gap-4 mt-6">
@@ -466,28 +476,30 @@ function Index() {
               </div>
             )}
 
-            <div className="flex justify-center my-4 min-h-[65px]">
-              <Turnstile 
-                siteKey={turnstileSiteKey}
-                onSuccess={(token) => {
-                  setCaptchaToken(token)
-                  setErrorMessage('')
-                }}
-                onError={() => {
-                  setErrorMessage('Erro na verificação do Cloudflare Turnstile.')
-                }}
-                onExpire={() => setCaptchaToken(null)}
-                options={{
-                  theme: isDark ? 'dark' : 'light'
-                }}
-              />
-            </div>
+            {!isLocalHost && (
+              <div className="flex justify-center my-4 min-h-[65px]">
+                <Turnstile
+                  siteKey={turnstileSiteKey}
+                  onSuccess={(token) => {
+                    setCaptchaToken(token)
+                    setErrorMessage('')
+                  }}
+                  onError={() => {
+                    setErrorMessage('Erro na verificação do Cloudflare Turnstile.')
+                  }}
+                  onExpire={() => setCaptchaToken(null)}
+                  options={{
+                    theme: isDark ? 'dark' : 'light'
+                  }}
+                />
+              </div>
+            )}
 
 
 
 
-            <button type="submit" className={btnClass} style={{ backgroundColor: isDark ? '#27272a' : '#111827', color: '#ffffff' }} disabled={isLoading || !captchaToken}>
-              {isLoading ? <Loader2 className="animate-spin" size={20} /> : !captchaToken ? 'Aguardando verificação...' : 'Cadastrar'}
+            <button type="submit" className={btnClass} style={{ backgroundColor: isDark ? '#27272a' : '#111827', color: '#ffffff' }} disabled={isLoading || (!captchaToken && !isLocalHost)}>
+              {isLoading ? <Loader2 className="animate-spin" size={20} /> : (!captchaToken && !isLocalHost) ? 'Aguardando verificação...' : 'Cadastrar'}
             </button>
             
             <div className="flex flex-col items-center gap-4 mt-6">
