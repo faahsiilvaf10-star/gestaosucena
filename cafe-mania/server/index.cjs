@@ -115,6 +115,34 @@ function requireAdmin(req, res) {
   if (!u.staff && !u.adminLevel) { sendJson(res, 403, { data: {}, message: 'Sem acesso ao painel.', status: 403 }); return null; }
   return u;
 }
+// Amizades automáticas: todo usuário cadastrado já entra como vizinho de
+// todos os outros (sem pedido/aceite manual). Idempotente e mútua; limpa
+// pendências com quem virou vizinho. Roda ao abrir Vizinhos/Adicionar.
+function ensureAllUsersAreNeighbors(user) {
+  if (!user || !user.state) return false;
+  const s = user.state;
+  s.neighbors = Array.isArray(s.neighbors) ? s.neighbors : [];
+  s.pendingIn = Array.isArray(s.pendingIn) ? s.pendingIn : [];
+  s.pendingOut = Array.isArray(s.pendingOut) ? s.pendingOut : [];
+  let changed = false;
+  for (const other of db.users) {
+    if (!other || !other.state || other.id === user.id) continue;
+    other.state.neighbors = Array.isArray(other.state.neighbors) ? other.state.neighbors : [];
+    other.state.pendingIn = Array.isArray(other.state.pendingIn) ? other.state.pendingIn : [];
+    other.state.pendingOut = Array.isArray(other.state.pendingOut) ? other.state.pendingOut : [];
+    if (!s.neighbors.includes(other.id)) { s.neighbors.push(other.id); changed = true; }
+    if (!other.state.neighbors.includes(user.id)) { other.state.neighbors.push(user.id); changed = true; }
+    if (s.pendingIn.includes(other.id)) { s.pendingIn = s.pendingIn.filter(x => x !== other.id); changed = true; }
+    if (s.pendingOut.includes(other.id)) { s.pendingOut = s.pendingOut.filter(x => x !== other.id); changed = true; }
+    if (other.state.pendingIn.includes(user.id)) { other.state.pendingIn = other.state.pendingIn.filter(x => x !== user.id); changed = true; }
+    if (other.state.pendingOut.includes(user.id)) { other.state.pendingOut = other.state.pendingOut.filter(x => x !== user.id); changed = true; }
+  }
+  const before = s.neighbors.length;
+  s.neighbors = s.neighbors.filter(id => id !== user.id && db.users.some(u => u.id === id));
+  if (s.neighbors.length !== before) changed = true;
+  if (changed) store.touch();
+  return changed;
+}
 function setSession(res, user) {
   const token = crypto.randomBytes(32).toString('hex');
   db.sessions.push({ token, userId: user.id, createdAt: now() });
@@ -729,6 +757,7 @@ async function handleApi(req, res, url) {
 
     // vizinhos / visitas
     if (p.startsWith('/api/coffe/neighbors')) {
+      ensureAllUsersAreNeighbors(user);
       const sub = p.replace('/api/coffe/neighbors', '').replace(/^\//, '');
       if (method === 'GET') {
         if (sub === 'search') {
