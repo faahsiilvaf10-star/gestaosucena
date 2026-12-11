@@ -159,6 +159,18 @@ export const NAV_ITEMS: NavItemDef[] = [
       </svg>
     ),
   },
+  {
+    id: 'cafe-mania',
+    label: 'CAFÉ MANIA',
+    href: '/cafe-mania',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" />
+        <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" />
+        <path d="M7 3.5c0 1 .8 1 .8 2M11 3.5c0 1 .8 1 .8 2" />
+      </svg>
+    ),
+  },
 ]
 
 interface HydroSidebarProps {
