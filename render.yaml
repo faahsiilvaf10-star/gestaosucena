@@ -1,0 +1,16 @@
+# Blueprint do servidor do Café Mania (host Node separado do site).
+# Uso: no Render, New > Blueprint -> conectar este repositório. Depois,
+# no Vercel (projeto gestaosucena), definir CAFE_GAME_URL com a URL gerada aqui.
+services:
+  - type: web
+    name: cafe-mania
+    runtime: docker
+    dockerfilePath: ./cafe-mania/Dockerfile
+    dockerContext: ./cafe-mania
+    plan: free
+    healthCheckPath: /api/coffe/status
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

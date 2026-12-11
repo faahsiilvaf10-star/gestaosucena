@@ -391,7 +391,15 @@ Pra deixar o jogo no ar de verdade:
    upgrade de conexão no host.
 2. No host do jogo, configure `CAFE_SSO_SECRET` (segredo longo) e
    `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
-3. No GestãoSucena em produção (Cloudflare), configure o **mesmo**
-   `CAFE_SSO_SECRET` e `CAFE_GAME_URL` com a URL pública do jogo.
+3. No GestãoSucena em produção (Vercel `gestaosucena.vercel.app` ou
+   Cloudflare), configure `CAFE_GAME_URL` com a URL pública do jogo.
+   O `CAFE_SSO_SECRET` tem padrão embutido igual nos dois lados — definir a
+   variável de ambiente (mesmo valor nos dois) tem precedência sobre ele.
 4. O spawn local do jogo (`src/server.ts`) só vale em servidor Node próprio;
-   no Workers quem entrega o jogo é o `CAFE_GAME_URL` externo.
+   na Vercel/Workers quem entrega o jogo é o `CAFE_GAME_URL` externo.
+5. Caminho rápido (Render): `render.yaml` na raiz deste repo é o blueprint
+   do jogo (Docker, `cafe-mania/Dockerfile`). Conecte o repo no Render,
+   preencha `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` quando ele pedir e
+   use a URL gerada no passo 3. O plano free dorme após inatividade — a
+   primeira abertura depois disso demora ~1 min, mas nada se perde (o
+   estado vive no Supabase).
