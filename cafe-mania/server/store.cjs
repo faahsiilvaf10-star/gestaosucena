@@ -84,6 +84,7 @@ function emptyDb() {
     telemetry: [],
     feedback: [],
     tickets: {},          // ws ticket -> {userId,roomId,expiresAt}
+    removedUsers: [],     // ids de contas excluídas (o merge não ressuscita)
     supportOrders: [],
     mailbox: [],
     config: { limits: null, xpCurve: null, support: null, celebration: null, events: null, missionsCatalog: null, mysteryBoxes: null, specialMissions: null, helpRewards: null },
@@ -98,15 +99,34 @@ class Store {
       if (fs.existsSync(DB_FILE)) this.db = { ...emptyDb(), ...JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) };
     } catch (e) { console.error('[store] db ilegível, começando vazio:', e.message); }
     this.normalize();
-    this._baseline = JSON.parse(JSON.stringify(this.db));
     // Contas removidas nesta instância: o merge não deixa o remoto ressuscitar.
-    this._removedUsers = new Set();
+    // As remoções também ficam gravadas no snapshot (db.removedUsers) para
+    // valer entre instâncias e reinícios.
+    this._removedUsers = new Set(Array.isArray(this.db.removedUsers) ? this.db.removedUsers : []);
+    this._applyRemovedUsers();
+    this._baseline = JSON.parse(JSON.stringify(this.db));
     this.dirty = false;
     this.timer = null;
     this._remote = null;
     this._remoteSaving = false;
     this._remotePending = false;
     this._remoteReady = this._initRemote();
+  }
+  /** Aplica os túmulos de conta (db.removedUsers) ao snapshot carregado. */
+  _applyRemovedUsers() {
+    const list = Array.isArray(this.db.removedUsers) ? this.db.removedUsers : [];
+    if (!list.length) return false;
+    const gone = new Set(list);
+    const before = this.db.users.length;
+    this.db.users = this.db.users.filter(u => !gone.has(u.id));
+    if (this.db.users.length === before) return false;
+    this.db.sessions = this.db.sessions.filter(s => !gone.has(s.userId));
+    this.db.notices = this.db.notices.filter(n => !gone.has(n.userId));
+    for (const u of this.db.users) {
+      const st = u.state || {};
+      if (Array.isArray(st.neighbors)) st.neighbors = st.neighbors.filter(id => !gone.has(id));
+    }
+    return true;
   }
   // Persistência no Supabase (tabela cafe_game_state, snapshot JSONB):
   // com SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY no ambiente, o snapshot
@@ -135,6 +155,8 @@ class Store {
         for (const k of Object.keys(this.db)) delete this.db[k];
         Object.assign(this.db, emptyDb(), remote);
         this.normalize();
+        this._removedUsers = new Set(Array.isArray(this.db.removedUsers) ? this.db.removedUsers : []);
+        this._applyRemovedUsers();
         this._baseline = JSON.parse(JSON.stringify(this.db));
         console.log('[store] db do jogo carregado do Supabase (cafe_game_state)');
       } else {
@@ -166,6 +188,16 @@ class Store {
     } catch (e) {
       console.warn('[store] leitura remota para merge falhou, gravando local:', e.message);
     }
+    // Exclusões gravadas no snapshot valem também para esta instância: sem
+    // isso, a conta voltaria no próximo save (local tinha o usuário e o
+    // remoto não, então o merge a tratava como novidade local).
+    if (merged && merged !== payload) {
+      if (Array.isArray(merged.removedUsers)) {
+        this.db.removedUsers = [...merged.removedUsers];
+        for (const id of merged.removedUsers) this._removedUsers.add(id);
+        this._applyRemovedUsers();
+      }
+    }
     const res = await fetch(`${cfg.url}/rest/v1/cafe_game_state?on_conflict=id`, {
       method: 'POST',
       headers: {
@@ -182,6 +214,12 @@ class Store {
   _mergeWithRemote(remote, local) {
     const base = this._baseline || {};
     const out = {};
+    // Túmulos de conta: da instância atual e do snapshot remoto. Conta
+    // excluída não volta, mesmo que outra instância ainda a tenha na memória.
+    const removedIds = new Set(this._removedUsers || []);
+    for (const src of [local, remote]) {
+      if (src && Array.isArray(src.removedUsers)) for (const id of src.removedUsers) removedIds.add(id);
+    }
     const keys = new Set([...Object.keys(local || {}), ...Object.keys(remote || {})]);
     for (const key of keys) {
       const lv = local ? local[key] : undefined;
@@ -189,11 +227,13 @@ class Store {
       const bv = base ? base[key] : undefined;
       // tickets agora são assinados (sem estado); não precisam ir para o banco.
       if (key === 'tickets') { out[key] = lv || {}; continue; }
+      if (key === 'removedUsers') { out[key] = [...removedIds]; continue; }
       if (lv === undefined) { out[key] = rv; continue; }
-      if (Array.isArray(lv) && Array.isArray(rv)) out[key] = mergeArray(lv, rv, Array.isArray(bv) ? bv : [], key === 'users' ? this._removedUsers : null);
+      if (Array.isArray(lv) && Array.isArray(rv)) out[key] = mergeArray(lv, rv, Array.isArray(bv) ? bv : [], key === 'users' ? removedIds : null);
       else if (lv && rv && typeof lv === 'object' && typeof rv === 'object' && !Array.isArray(lv) && !Array.isArray(rv)) out[key] = mergeObject(lv, rv, bv);
       else out[key] = JSON.stringify(lv) !== JSON.stringify(bv) ? lv : (rv !== undefined ? rv : lv);
     }
+    if (Array.isArray(out.users) && removedIds.size) out.users = out.users.filter(u => !removedIds.has(u.id));
     return out;
   }
   _saveRemote(fromInit = false) {
@@ -269,6 +309,8 @@ class Store {
   removeUser(id) {
     const user = this.db.users.find(u => u.id === id);
     this._removedUsers.add(id);
+    if (!Array.isArray(this.db.removedUsers)) this.db.removedUsers = [];
+    if (!this.db.removedUsers.includes(id)) this.db.removedUsers.push(id);
     this.db.users = this.db.users.filter(u => u.id !== id);
     this.db.sessions = this.db.sessions.filter(s => s.userId !== id);
     this.db.notices = this.db.notices.filter(n => n.userId !== id);

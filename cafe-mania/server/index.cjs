@@ -99,9 +99,72 @@ function parseCookies(req) {
   }
   return out;
 }
+// Sessão assinada (sem estado): o token vale em qualquer instância, não só
+// na que criou o login. Formato: base64url({u,v,e}).hmac. O cookie e o
+// Authorization continuam funcionando; tokens antigos de 64 hex são
+// aceitos pela tabela de sessões por compatibilidade.
+const SESSION_SECRET = process.env.CAFE_SSO_SECRET || 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6';
+const SESSION_TTL = 30 * 24 * 3600e3;
+function makeSessionToken(user) {
+  const body = Buffer.from(JSON.stringify({
+    u: user.id, v: Number(user.sessionEpoch || 0), e: now() + SESSION_TTL,
+    s: user.ssoSub || null, m: user.email || null, n: user.name || null,
+  })).toString('base64url');
+  return `${body}.${crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('hex').slice(0, 40)}`;
+}
+// Instância que ainda não viu a conta (login recém-criado em outra instância)
+// materializa o jogador a partir dos dados assinados do token, com id estável.
+function materializeSessionUser(p) {
+  if (!p || !p.s) return null;
+  const email = String(p.m || '').toLowerCase().trim();
+  if (!email) return null;
+  const id = systemUserId(p.s);
+  let u = store.userById(id) || store.userByEmail(email);
+  if (u) {
+    if (!u.ssoSub) { u.ssoSub = p.s; store.touch(); }
+    return u;
+  }
+  const name = String(p.n || email.split('@')[0]).trim();
+  const baseHandle = handleBase(name);
+  let handle = baseHandle, n = 1;
+  while (store.userByHandle(handle)) { n++; handle = baseHandle + n; }
+  u = newUserFromSignup({ email, name, handle, password: crypto.randomBytes(32).toString('hex'), ageConfirmed: true });
+  u.id = id;
+  u.ssoSub = p.s;
+  u.systemUser = true;
+  ensureAllUsersAreNeighbors(u);
+  store.touch();
+  console.log('[sess] conta materializada nesta instância:', handle);
+  return u;
+}
+function readSessionToken(token) {
+  if (!token) return null;
+  if (/^[a-f0-9]{64}$/i.test(token)) return store.userBySession(token);
+  const dot = token.indexOf('.');
+  if (dot <= 0) return null;
+  const body = token.slice(0, dot);
+  const given = Buffer.from(token.slice(dot + 1));
+  const want = Buffer.from(crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('hex').slice(0, 40));
+  if (given.length !== want.length || !crypto.timingSafeEqual(given, want)) return null;
+  let p;
+  try { p = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')); } catch { return null; }
+  if (!p || !p.u || !(Number(p.e) > now())) return null;
+  let u = store.userById(p.u);
+  if (!u) u = materializeSessionUser(p);
+  if (!u || u.active === false) return null;
+  if (Number(p.v || 0) !== Number(u.sessionEpoch || 0)) return null;
+  return u;
+}
 function currentUser(req) {
-  const token = parseCookies(req).coffe_session;
-  return token ? store.userBySession(token) : null;
+  const cookieUser = readSessionToken(parseCookies(req).coffe_session);
+  if (cookieUser) return cookieUser;
+  // Fallback sem cookie: sessão via Authorization: Bearer <token>. Necessário
+  // quando o jogo roda em iframe de outro site e o navegador bloqueia cookie
+  // de terceiros (o token chega no #sess= do link do SSO).
+  const auth = String(req.headers.authorization || '');
+  const m = /^Bearer\s+(\S+)$/i.exec(auth);
+  if (m) return readSessionToken(m[1]);
+  return null;
 }
 function requireUser(req, res) {
   const u = currentUser(req);
@@ -143,11 +206,86 @@ function ensureAllUsersAreNeighbors(user) {
   if (changed) store.touch();
   return changed;
 }
+// ---------- vizinhos = contas do GestãoSucena (Supabase Auth) ----------
+// Todo mundo que já tem conta no sistema ganha um café no jogo e entra como
+// vizinho de todos, mesmo antes do primeiro acesso. Quem já tinha jogador
+// vinculado (ssoSub/e-mail) só é reaproveitado.
+function handleBase(text) {
+  return String(text || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) || 'jogador';
+}
+// Id estável por conta do sistema: duas instâncias criando o mesmo jogador
+// chegam ao mesmo id, então o merge do snapshot não duplica ninguém.
+function systemUserId(authId) {
+  return 'u_' + crypto.createHash('sha1').update(String(authId)).digest('hex').slice(0, 18);
+}
+let systemSyncRunning = false;
+async function syncSystemUsers() {
+  if (systemSyncRunning) return { skipped: 'em andamento' };
+  const base = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+  if (!base || !key) return { skipped: 'sem Supabase' };
+  systemSyncRunning = true;
+  const summary = { total: 0, created: [], linked: [] };
+  try {
+    const res = await fetch(`${base}/auth/v1/admin/users?per_page=1000`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!res.ok) throw new Error('admin/users HTTP ' + res.status);
+    const body = await res.json();
+    const accounts = (Array.isArray(body.users) ? body.users : [])
+      .filter(a => a && a.id && a.email)
+      .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    summary.total = accounts.length;
+    let changed = false;
+    for (const acc of accounts) {
+      const email = String(acc.email).toLowerCase().trim();
+      const meta = acc.user_metadata || {};
+      const name = String(meta.full_name || meta.name || email.split('@')[0]).trim();
+      let user = db.users.find(u => u.ssoSub === acc.id);
+      if (!user) {
+        user = store.userByEmail(email);
+        if (user) { user.ssoSub = acc.id; changed = true; summary.linked.push(user.handle); }
+      }
+      if (!user) {
+        if (store.userByEmail(email)) continue;
+        const baseHandle = handleBase(name);
+        let handle = baseHandle, n = 1;
+        while (db.users.some(u => u.handle === handle)) { n++; handle = baseHandle + n; }
+        user = newUserFromSignup({ email, name, handle, password: crypto.randomBytes(32).toString('hex'), ageConfirmed: true });
+        user.id = systemUserId(acc.id);
+        user.ssoSub = acc.id;
+        changed = true;
+        summary.created.push(handle);
+      }
+      if (!user.systemUser) { user.systemUser = true; changed = true; }
+    }
+    // Todos os jogadores viram vizinhos entre si (mútuo e idempotente).
+    let linkedAll = false;
+    for (const u of db.users) if (ensureAllUsersAreNeighbors(u)) linkedAll = true;
+    if (changed || linkedAll) store.touch();
+    if (summary.created.length || summary.linked.length) {
+      console.log('[sync] contas do sistema:', summary.total,
+        'criadas:', summary.created.join(', ') || '-',
+        'vinculadas:', summary.linked.join(', ') || '-');
+    }
+    return summary;
+  } catch (e) {
+    console.error('[sync] falhou:', e.message);
+    return { error: e.message };
+  } finally {
+    systemSyncRunning = false;
+  }
+}
 function setSession(res, user) {
-  const token = crypto.randomBytes(32).toString('hex');
+  const token = makeSessionToken(user);
+  // Registro local só para métricas/logout legado; quem autentica é a
+  // assinatura acima, então o token vale em qualquer instância.
+  db.sessions = db.sessions.filter(s => s.createdAt > now() - SESSION_TTL);
   db.sessions.push({ token, userId: user.id, createdAt: now() });
   store.touch();
-  res.setHeader('Set-Cookie', `coffe_session=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=${60 * 60 * 24 * 30}`);
+  res.setHeader('Set-Cookie', `coffe_session=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=${Math.floor(SESSION_TTL / 1000)}`);
   return token;
 }
 function clearSessionCookie(res) {
@@ -294,11 +432,18 @@ async function handleApi(req, res, url) {
         email, name: payload.name || baseHandle, handle,
         password: crypto.randomBytes(32).toString('hex'), ageConfirmed: true,
       });
+      // Id estável pela conta do sistema: qualquer instância resolve o mesmo
+      // jogador (e o merge do snapshot não duplica a conta).
+      user.id = systemUserId(payload.sub);
       user.ssoSub = payload.sub;
     }
     if (user.active === false) return fail(403, user.suspendedReason || 'Esta conta não pode entrar agora.');
-    setSession(res, user);
-    res.writeHead(302, { Location: '/play' });
+    const sessionToken = setSession(res, user);
+    ensureAllUsersAreNeighbors(user);
+    // A sessão vai também no fragmento: dentro de um iframe de outra origem o
+    // navegador pode bloquear o cookie e o cliente cairia na tela de login.
+    // public/session-bridge.js lê o #sess= e manda Authorization nas chamadas.
+    res.writeHead(302, { Location: `/play#sess=${sessionToken}` });
     return res.end();
   }
   if (p === '/api/coffe/login' && method === 'POST') {
@@ -320,7 +465,11 @@ async function handleApi(req, res, url) {
   }
   if (p === '/api/coffe/logout-all' && method === 'POST') {
     const u = currentUser(req);
-    if (u) { db.sessions = db.sessions.filter(s => s.userId !== u.id); store.touch(); }
+    if (u) {
+      u.sessionEpoch = Number(u.sessionEpoch || 0) + 1;
+      db.sessions = db.sessions.filter(s => s.userId !== u.id);
+      store.touch();
+    }
     clearSessionCookie(res);
     return sendJson(res, 200, { ok: true });
   }
@@ -416,7 +565,7 @@ async function handleApi(req, res, url) {
     if (!r) return sendJson(res, 404, { message: 'Link inválido ou expirado.', status: 404 });
     if (body.password !== body.passwordConfirm) return sendJson(res, 400, { message: 'As senhas não conferem.', status: 400 });
     const u = store.userByEmail(r.email);
-    if (u) { const { salt, hash } = hashPassword(body.password); u.salt = salt; u.passHash = hash; db.sessions = db.sessions.filter(s => s.userId !== u.id); }
+    if (u) { const { salt, hash } = hashPassword(body.password); u.salt = salt; u.passHash = hash; u.sessionEpoch = Number(u.sessionEpoch || 0) + 1; db.sessions = db.sessions.filter(s => s.userId !== u.id); }
     db.passwordResets = db.passwordResets.filter(x => x.token !== body.token);
     store.touch();
     return sendJson(res, 200, { ok: true });
@@ -429,7 +578,9 @@ async function handleApi(req, res, url) {
       if (!verifyPassword(body.current, u)) return sendJson(res, 401, { message: 'Senha atual inválida.', status: 401 });
       if (body.password !== body.passwordConfirm) return sendJson(res, 400, { message: 'As senhas não conferem.', status: 400 });
       const { salt, hash } = hashPassword(body.password); u.salt = salt; u.passHash = hash;
-      db.sessions = db.sessions.filter(s => s.userId === u.id && s.token === parseCookies(req).coffe_session);
+      u.sessionEpoch = Number(u.sessionEpoch || 0) + 1;
+      db.sessions = db.sessions.filter(s => s.userId !== u.id);
+      setSession(res, u); // mantém este aparelho logado com o novo token
       store.touch(); return sendJson(res, 200, { ok: true });
     }
     if (p === '/api/coffe/account/name' && method === 'POST') {
@@ -1322,6 +1473,8 @@ async function handleAdminAction(req, res, action, body, admin) {
     return done({ ok: true });
   }
   if (action === 'players/kick') {
+    const target = store.userById(body.userId);
+    if (target) target.sessionEpoch = Number(target.sessionEpoch || 0) + 1;
     db.sessions = db.sessions.filter(s => s.userId !== body.userId); store.touch();
     return done({ ok: true });
   }
@@ -1459,6 +1612,10 @@ const MIRROR_EXT = /\.(js|mjs|css|json|png|jpe?g|webp|avif|svg|gif|mp3|opus|ogg|
 const DEV_PROBE = process.env.DEV_PROBE === '1';
 // O Proxy de leitura é caro (cria stack em cada acesso); só entra com DEV_PROBE_WRAP=1.
 const DEV_PROBE_WRAP = process.env.DEV_PROBE_WRAP === '1';
+// Ponte de sessão: o jogo é embutido em outro site, onde cookie de terceiros
+// pode ser bloqueado. O script lê o token do link (#sess=) e o reenvia como
+// Authorization nas chamadas /api/coffe/*. Injetado em todas as páginas HTML.
+const SESSION_BRIDGE = '<script src="/session-bridge.js"></script>';
 const PROBE_SCRIPT = `<script>(function(){
   window.__probeWrap=${DEV_PROBE_WRAP ? 'true' : 'false'};
   if(!location.hostname.match(/^(localhost|127\\.0\\.0\\.1)$/))return;
@@ -1527,12 +1684,16 @@ async function serveStatic(req, res, url) {
   if (DEV_PROBE && ext === '.html') headers['Content-Security-Policy'] = SECURITY['Content-Security-Policy'].replace("script-src 'self'", "script-src 'self' 'unsafe-inline'");
   if (ext === '.html') headers['Cache-Control'] = 'no-store';
   else if (['.js', '.css'].includes(ext)) headers['Cache-Control'] = 'no-cache';
+  if (ext === '.html') {
+    // Toda página do jogo carrega a ponte de sessão antes dos módulos do
+    // cliente (funciona com ou sem cookie de terceiros).
+    res.writeHead(200, headers);
+    if (req.method === 'HEAD') return res.end();
+    const html = fs.readFileSync(file || path.join(PUBLIC_DIR, 'index.html'), 'utf8');
+    return res.end(html.replace('</head>', SESSION_BRIDGE + (DEV_PROBE ? PROBE_SCRIPT : '') + '</head>'));
+  }
   res.writeHead(200, headers);
   if (req.method === 'HEAD') return res.end();
-  if (DEV_PROBE && ext === '.html') {
-    const html = fs.readFileSync(file || path.join(PUBLIC_DIR, 'index.html'), 'utf8');
-    return res.end(html.replace('</head>', PROBE_SCRIPT + '</head>'));
-  }
   if (buf) return res.end(buf);
   fs.createReadStream(file).pipe(res);
 }
@@ -1692,6 +1853,11 @@ if (require.main === module) {
   store.whenReady().then(() => {
     server.listen(PORT, HOST, () => {
       console.log(`Café Mania (clone) em http://${HOST}:${PORT}  versão ${VERSION}  devMailbox=${DEV_MAILBOX} manutenção=${MAINTENANCE}`);
+      // Vizinhos = contas do GestãoSucena: sincroniza no boot e de tempos em
+      // tempos (conta nova no sistema vira café/vizinho sem reinstalar nada).
+      syncSystemUsers().catch(() => {});
+      const syncTimer = setInterval(() => { syncSystemUsers().catch(() => {}); }, 10 * 60 * 1000);
+      if (syncTimer.unref) syncTimer.unref();
     });
   });
 }

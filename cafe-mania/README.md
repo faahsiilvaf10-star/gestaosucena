@@ -46,10 +46,11 @@ arquivo brigam pelo último save.
 
 O jogo é um app separado (`public/` + este servidor, zero dependências) e entra em
 qualquer sistema como **iframe numa aba**, publicado num **subdomínio do mesmo
-domínio** (ex.: `jogo.meusistema.com` — os caminhos do cliente são absolutos
-`/api/coffe/...` e `/assets/...`, então montar em subpasta não funciona; e o cookie
-de sessão é `SameSite=Lax`, que não atravessa domínio diferente). Atrás de um proxy
-com HTTPS (nginx/Caddy) repassando o upgrade de WebSocket, basta:
+domínio** (ex.: `jogo.meusistema.com`). Os caminhos do cliente são absolutos
+(`/api/coffe/...` e `/assets/...`), então montar em subpasta não funciona. O cookie
+de sessão vai com `SameSite=None; Secure` e a CSP libera o iframe do anfitrião
+(`CAFE_FRAME_ANCESTORS`). Atrás de um proxy com HTTPS (nginx/Caddy) repassando o
+upgrade de WebSocket, basta:
 
 ```html
 <iframe src="https://jogo.meusistema.com/play" style="width:100%;height:100%;border:0"
@@ -61,13 +62,25 @@ com HTTPS (nginx/Caddy) repassando o upgrade de WebSocket, basta:
 (e nunca no bundle do cliente) e abre
 `GET /api/coffe/sso?token=...` no iframe. Este servidor valida assinatura/validade/
 uso único, cria ou localiza o jogador pelo `sub` (vinculando pelo e-mail na primeira
-vez), abre a sessão própria e redireciona para `/play`. O mesmo segredo vai nas
+vez), abre a sessão e redireciona para `/play#sess=<token>`. O mesmo segredo vai nas
 variáveis dos dois lados (`CAFE_SSO_SECRET`); no anfitrião, `CAFE_GAME_URL` aponta
 para este servidor. A integração de referência está no **GestãoSucena**
 (`feat/cafe-mania-aba`: rota `/cafe-mania`, item na sidebar e
 `src/lib/cafe-sso.ts`, que valida o token do Supabase antes de assinar).
-`node tools/test-sso.cjs` confere a ponte (requer o jogo no ar com o segredo,
-`PORT=3001`).
+
+**Sem depender de cookie de terceiros:** dentro de um iframe de outra origem o
+navegador pode bloquear o cookie. Por isso `public/session-bridge.js` (injetado em
+todas as páginas HTML) lê o `#sess=` do link, guarda o token no `localStorage` e
+acrescenta `Authorization: Bearer <token>` nas chamadas `/api/coffe/*`. A sessão é
+**assinada e sem estado** (`base64url({u,v,e,s,m,n}).HMAC`), então vale em qualquer
+instância do container; se a instância ainda não viu a conta, ela materializa o
+jogador a partir dos dados assinados do token (id estável por `sub`).
+
+**Vizinhos = contas do sistema:** no boot (e a cada 10 min) o servidor lê
+`GET /auth/v1/admin/users` do Supabase (`SUPABASE_SERVICE_ROLE_KEY`) e cria/localiza
+um café para cada conta, deixando todos como vizinhos mútuos. Conta nova no sistema
+aparece sem reinstalar nada; remoções ficam gravadas em `removedUsers` no snapshot
+e não voltam no merge.
 
 ## Contas e dados de teste
 

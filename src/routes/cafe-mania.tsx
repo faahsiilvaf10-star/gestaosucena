@@ -95,6 +95,10 @@ function CafeManiaComponent() {
         <p style={{ color: '#C9C9D2', fontSize: 15, maxWidth: 460, margin: 0 }}>
           Você entra com a sua conta do GestãoSucena — sem senha nova.
         </p>
+        <p style={{ color: '#8F8F9B', fontSize: 13, maxWidth: 460, margin: 0 }}>
+          No primeiro acesso o jogo pede só o nome do seu Café. Seus vizinhos são as
+          pessoas já cadastradas no sistema.
+        </p>
         {erro && (
           <p style={{ color: '#fca5a5', fontSize: 14, maxWidth: 460, margin: 0 }}>{erro}</p>
         )}
