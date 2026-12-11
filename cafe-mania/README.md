@@ -374,3 +374,24 @@ trocas, Academia (viagem, aula, utensílio), pedido de luz entre duas contas
 - Sem servidor de produção o "espelho sob demanda" depende do site no ar; assets já
   baixados funcionam offline.
 - Não há múltiplos mundos: cada jogador tem um café e as visitas leem o café do vizinho.
+
+## Deploy online + persistência no Supabase
+
+O servidor do jogo salva todo o estado num snapshot JSONB na tabela
+`public.cafe_game_state` do Supabase (migration
+`supabase/migrations/20261211150000_create_cafe_game_state.sql`) quando
+`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` estão definidos — sem elas,
+ele cai pro arquivo local `data/db.json` (dev). Com `CAFE_DATA_DIR` definido
+(modo de teste), o Supabase fica desligado de propósito.
+
+Pra deixar o jogo no ar de verdade:
+
+1. Publique este servidor (`cafe-mania/Dockerfile`, porta `PORT`) em qualquer
+   host Node/HTTPS (VPS, Render, Fly, Railway…) — o WebSocket do jogo exige
+   upgrade de conexão no host.
+2. No host do jogo, configure `CAFE_SSO_SECRET` (segredo longo) e
+   `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
+3. No GestãoSucena em produção (Cloudflare), configure o **mesmo**
+   `CAFE_SSO_SECRET` e `CAFE_GAME_URL` com a URL pública do jogo.
+4. O spawn local do jogo (`src/server.ts`) só vale em servidor Node próprio;
+   no Workers quem entrega o jogo é o `CAFE_GAME_URL` externo.

@@ -1,0 +1,5 @@
+.env
+data/db.json
+data/mailbox.json
+data/*.bak
+node_modules

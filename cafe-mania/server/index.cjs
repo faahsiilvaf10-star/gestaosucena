@@ -1631,8 +1631,11 @@ function startGuestSim() {
   if (guestTimer.unref) guestTimer.unref();
 }
 startGuestSim();
-server.listen(PORT, HOST, () => {
-  console.log(`Café Mania (clone) em http://${HOST}:${PORT}  versão ${VERSION}  devMailbox=${DEV_MAILBOX} manutenção=${MAINTENANCE}`);
+// Só escuta depois que o snapshot do Supabase foi carregado (se houver).
+store.whenReady().then(() => {
+  server.listen(PORT, HOST, () => {
+    console.log(`Café Mania (clone) em http://${HOST}:${PORT}  versão ${VERSION}  devMailbox=${DEV_MAILBOX} manutenção=${MAINTENANCE}`);
+  });
 });
 // Persiste ao desligar e de tempos em tempos (uma instância por db.json!)
 for (const sig of ['SIGTERM', 'SIGINT']) {

@@ -42,6 +42,74 @@ class Store {
     this.normalize();
     this.dirty = false;
     this.timer = null;
+    this._remote = null;
+    this._remoteSaving = false;
+    this._remotePending = false;
+    this._remoteReady = this._initRemote();
+  }
+  // Persistência no Supabase (tabela cafe_game_state, snapshot JSONB):
+  // com SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY no ambiente, o snapshot
+  // remoto é a fonte da verdade e cada save local também sobe pra lá.
+  // Sem as variáveis (ex.: testes com CAFE_DATA_DIR), segue só o db.json.
+  _remoteConfig() {
+    if (process.env.CAFE_DATA_DIR) return null; // modo isolado de testes
+    const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+    return url && key ? { url, key } : null;
+  }
+  whenReady() { return this._remoteReady || Promise.resolve(false); }
+  async _initRemote() {
+    const cfg = this._remoteConfig();
+    this._remote = cfg;
+    if (!cfg) return false;
+    try {
+      const res = await fetch(`${cfg.url}/rest/v1/cafe_game_state?id=eq.main&select=data`, {
+        headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}` },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      const remote = rows && rows[0] && rows[0].data;
+      if (remote && typeof remote === 'object' && Array.isArray(remote.users)) {
+        // Troca o conteúdo mantendo a identidade do objeto (index.cjs guarda a referência).
+        for (const k of Object.keys(this.db)) delete this.db[k];
+        Object.assign(this.db, emptyDb(), remote);
+        this.normalize();
+        console.log('[store] db do jogo carregado do Supabase (cafe_game_state)');
+      } else {
+        console.log('[store] Supabase ativo: enviando snapshot inicial do db local…');
+        await this._saveRemote(true);
+      }
+      return true;
+    } catch (e) {
+      console.error('[store] Supabase indisponível, seguindo com db.json local:', e.message);
+      this._remote = null;
+      return false;
+    }
+  }
+  async _saveRemoteNow(payload) {
+    const cfg = this._remote;
+    if (!cfg) return;
+    const res = await fetch(`${cfg.url}/rest/v1/cafe_game_state?on_conflict=id`, {
+      method: 'POST',
+      headers: {
+        apikey: cfg.key, Authorization: `Bearer ${cfg.key}`,
+        'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify({ id: 'main', data: payload, updated_at: new Date().toISOString() }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  }
+  _saveRemote(fromInit = false) {
+    if (!this._remote) return Promise.resolve();
+    if (this._remoteSaving) { this._remotePending = true; return Promise.resolve(); }
+    this._remoteSaving = true;
+    const payload = JSON.parse(JSON.stringify(this.db));
+    return this._saveRemoteNow(payload)
+      .catch(e => console.error('[store] falha ao salvar no Supabase:', e.message))
+      .finally(() => {
+        this._remoteSaving = false;
+        if (this._remotePending) { this._remotePending = false; this._saveRemote(); }
+      });
   }
   /** Preenche `kind`/`tiles` dos itens salvos apenas com o id numérico do catálogo. */
   normalize() {
@@ -84,6 +152,7 @@ class Store {
     try { fs.writeFileSync(MAILBOX_FILE, JSON.stringify(this.db.mailbox, null, 1)); } catch {}
     this.dirty = false;
     this.dirtyAt = 0;
+    this._saveRemote();
   }
   touch() {
     this.dirty = true;
