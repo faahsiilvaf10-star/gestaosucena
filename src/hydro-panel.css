@@ -2049,7 +2049,7 @@ body.is-ios .btn-requisicao-rapida-mobile {
 /* Sidebar acima da titlebar fixa (24px, z-9998): a faixa fica atrás
    da lateral no desktop e nunca corta o nome HYDRO no topo. */
 @media (min-width: 901px) {
-  .sidebar {
-    z-index: 10000;
+  .electron-titlebar {
+    z-index: 59 !important;
   }
 }
