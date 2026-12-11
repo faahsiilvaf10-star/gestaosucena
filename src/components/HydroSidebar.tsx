@@ -1,4 +1,3 @@
-import { ModalCacaPalavras } from './caca-palavras/ModalCacaPalavras'
 import React, { useEffect, useRef, useState, useMemo } from 'react'
 import { useNavigate, useLocation, useRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
@@ -168,7 +167,6 @@ interface HydroSidebarProps {
 
 export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: HydroSidebarProps) {
   const router = useRouter()
-  const [isJogoAberto, setIsJogoAberto] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const path = location.pathname
@@ -352,35 +350,8 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
         </nav>
 
         {/* Rodapé da sidebar: cartão amarelo com cantos arredondados */}
-                {/* Jogos: Palavras Cruzadas */}
+        {/* Jogos: Café Mania (mesmo tamanho do antigo card de palavras cruzadas) */}
         <div className="sidebar-games">
-          <button
-            className={`games-item ${isJogoAberto ? 'active' : ''}`}
-            id="gamesBtn"
-            type="button"
-            aria-label="Jogos: abrir palavras cruzadas"
-            aria-expanded={isJogoAberto}
-            onClick={() => {
-              setIsJogoAberto(true)
-              if (typeof window !== 'undefined' && window.innerWidth <= 900) {
-                setIsSidebarCollapsed(true)
-              }
-            }}
-          >
-            <span className="game-icon" aria-hidden="true">
-              <i>C</i><i>R</i><i>U</i><i>Z</i><i className="blk"></i><i>A</i><i>D</i><i>A</i><i>S</i>
-            </span>
-            <span className="games-text">
-              <b>Jogos</b>
-              <small>Palavras cruzadas</small>
-            </span>
-            <span className="games-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z"/>
-              </svg>
-            </span>
-          </button>
-          {/* Jogos: Café Mania (mesma origem, login único) */}
           <button
             className="games-item"
             id="cafeManiaBtn"
@@ -392,18 +363,33 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
                 setIsSidebarCollapsed(true)
               }
             }}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+              width: '100%', padding: '10px 12px', borderRadius: 999,
+              background: 'linear-gradient(180deg,#0f8496,#075e6e)',
+              border: '3px solid #f7b731',
+              boxShadow: 'inset 0 2px 0 rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.35)',
+              cursor: 'pointer',
+            }}
           >
-            <span className="game-icon" aria-hidden="true">
-              <i>C</i><i>M</i>
-            </span>
-            <span className="games-text">
-              <b>Café Mania</b>
-              <small>Gerencie seu café</small>
-            </span>
-            <span className="games-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z"/>
-              </svg>
+            <img
+              src="/cafe-mania-logo.png"
+              alt="Café Mania"
+              style={{ height: 46, width: 'auto', maxWidth: '46%', objectFit: 'contain', display: 'block' }}
+            />
+            <span aria-hidden="true" style={{ width: 3, alignSelf: 'stretch', borderRadius: 99, background: '#f7b731', boxShadow: '0 0 8px #f7b731' }} />
+            <span style={{
+              display: 'flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap',
+              background: 'linear-gradient(180deg,#ffb703,#fb8500)', color: '#fff',
+              fontWeight: 900, fontSize: 13, letterSpacing: '.02em',
+              padding: '8px 10px 8px 12px', borderRadius: 999, border: '2px solid #ffe29a',
+              textShadow: '0 1px 2px rgba(0,0,0,.35)',
+            }}>
+              🎮 JOGAR AGORA
+              <span style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                width: 22, height: 22, borderRadius: '50%', background: '#ffdf6b', color: '#7c4a00', fontSize: 11,
+              }}>▶</span>
             </span>
           </button>
         </div>
@@ -417,11 +403,6 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
           />
         </div>
       </aside>
-      <ModalCacaPalavras
-        aberto={isJogoAberto}
-        aoFechar={() => setIsJogoAberto(false)}
-        modoInicial="cruzada"
-      />
 
 
       {/* ==========================================================
