@@ -16,8 +16,9 @@ export const getCafeSsoUrl = createServerFn({ method: 'POST' })
   .validator((data: { accessToken: string }) => data)
   .handler(async ({ data }) => {
     const { createHmac, randomUUID } = await import('node:crypto')
-    // Segredo: ambiente -> arquivo .env (servidor) -> reserva de DESENVOLVIMENTO.
-    // Em produção (NODE_ENV=production) o reserva não vale: sem segredo, erro.
+    // Segredo: ambiente -> arquivo .env (servidor) -> padrão embutido do jogo.
+    // O padrão é o mesmo nos dois lados (host e servidor do jogo); definir
+    // CAFE_SSO_SECRET no ambiente tem precedência sobre ele.
     let secret = process.env.CAFE_SSO_SECRET || ''
     if (!secret) {
       try {
@@ -28,8 +29,8 @@ export const getCafeSsoUrl = createServerFn({ method: 'POST' })
         if (m) secret = m[1].trim().replace(/^["']|["']$/g, '')
       } catch {}
     }
-    if (!secret && process.env.NODE_ENV !== 'production') {
-      secret = 'dev-cafe-sso-secret-change-me'
+    if (!secret) {
+      secret = 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6'
     }
     if (!secret) {
       throw new Error('CAFE_SSO_SECRET não configurado no servidor. Defina a variável de ambiente.')

@@ -234,7 +234,7 @@ async function handleApi(req, res, url) {
   // o navegador abre este endereço no iframe da aba do jogo.
   if (p === '/api/coffe/sso' && method === 'GET') {
     const fail = (status, message) => sendJson(res, status, { message, status });
-    const secret = process.env.CAFE_SSO_SECRET || '';
+    const secret = process.env.CAFE_SSO_SECRET || 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6';
     if (!secret) return fail(500, 'SSO não configurado no servidor do jogo.');
     const token = url.searchParams.get('token') || '';
     const dot = token.indexOf('.');

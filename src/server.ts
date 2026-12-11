@@ -122,15 +122,15 @@ async function ensureCafeChild(): Promise<string | null> {
       if (m) secret = m[1].trim().replace(/^["']|["']$/g, '');
     } catch {}
   }
-  if (!secret && process.env.NODE_ENV !== 'production') {
-    secret = 'dev-cafe-sso-secret-change-me';
+  if (!secret) {
+    secret = 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6';
   }
   if (!secret) {
     console.warn('[cafe-mania] CAFE_SSO_SECRET não definido — processo do jogo não será iniciado.');
     return null;
   }
   if (!process.env.CAFE_SSO_SECRET) {
-    console.warn('[cafe-mania] CAFE_SSO_SECRET via .env/reserva de desenvolvimento. Defina a variável em produção.');
+    console.warn('[cafe-mania] CAFE_SSO_SECRET via .env/padrão embutido do Café Mania.');
   }
   const spawnChild = () => {
     try {

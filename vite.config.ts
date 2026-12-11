@@ -30,7 +30,7 @@ const cafeEmbeddedPlugin = () => ({
           if (m) secret = m[1].trim().replace(/^["']|["']$/g, '');
         } catch {}
       }
-      return secret || 'dev-cafe-sso-secret-change-me';
+      return secret || 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6';
     };
     const spawnGame = () => {
       if (g.__cafeChild && g.__cafeChild.exitCode === null) return;
