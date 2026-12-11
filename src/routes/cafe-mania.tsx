@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { getCafeSsoUrl } from '../lib/cafe-sso'
@@ -8,8 +8,42 @@ export const Route = createFileRoute('/cafe-mania')({
 })
 
 function CafeManiaComponent() {
+  const navigate = useNavigate()
   const [src, setSrc] = useState('')
   const [erro, setErro] = useState('')
+
+  // X no canto superior direito: fecha o jogo e volta ao dashboard
+  // (sair da rota também restaura a sidebar pelo efeito do AppLayout).
+  const fechar = (
+    <button
+      type="button"
+      aria-label="Fechar Café Mania"
+      title="Fechar Café Mania"
+      onClick={() => navigate({ to: '/dashboard' as any })}
+      style={{
+        position: 'absolute',
+        top: 12,
+        right: 12,
+        zIndex: 50,
+        width: 40,
+        height: 40,
+        borderRadius: '50%',
+        border: '2px solid rgba(255,255,255,0.9)',
+        background: 'rgba(200,30,45,0.92)',
+        color: '#fff',
+        fontSize: 20,
+        fontWeight: 700,
+        lineHeight: 1,
+        cursor: 'pointer',
+        boxShadow: '0 2px 10px rgba(0,0,0,0.35)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      ✕
+    </button>
+  )
 
   useEffect(() => {
     let ativo = true
@@ -34,7 +68,8 @@ function CafeManiaComponent() {
 
   if (erro) {
     return (
-      <div style={{ padding: 24 }}>
+      <div style={{ position: 'relative', padding: 24 }}>
+        {fechar}
         <h2 style={{ marginBottom: 8 }}>Café Mania</h2>
         <p>{erro}</p>
       </div>
@@ -42,11 +77,17 @@ function CafeManiaComponent() {
   }
 
   if (!src) {
-    return <div style={{ padding: 24 }}>Abrindo Café Mania…</div>
+    return (
+      <div style={{ position: 'relative', padding: 24 }}>
+        {fechar}
+        Abrindo Café Mania…
+      </div>
+    )
   }
 
   return (
-    <div style={{ height: 'calc(100dvh - 104px)', minHeight: 520 }}>
+    <div style={{ position: 'relative', height: 'calc(100dvh - 104px)', minHeight: 520 }}>
+      {fechar}
       <iframe
         src={src}
         title="Café Mania"
