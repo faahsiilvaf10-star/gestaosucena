@@ -260,6 +260,8 @@ async function syncSystemUsers() {
         summary.created.push(handle);
       }
       if (!user.systemUser) { user.systemUser = true; changed = true; }
+      // Todo café começa aberto e com porta (mesmo contas antigas/fixtures).
+      if (G.ensureCafeReady(user.state)) changed = true;
     }
     // Todos os jogadores viram vizinhos entre si (mútuo e idempotente).
     let linkedAll = false;
@@ -438,6 +440,7 @@ async function handleApi(req, res, url) {
       user.ssoSub = payload.sub;
     }
     if (user.active === false) return fail(403, user.suspendedReason || 'Esta conta não pode entrar agora.');
+    if (G.ensureCafeReady(user.state)) store.touch();
     const sessionToken = setSession(res, user);
     ensureAllUsersAreNeighbors(user);
     // A sessão vai também no fragmento: dentro de um iframe de outra origem o
@@ -454,6 +457,7 @@ async function handleApi(req, res, url) {
     if (u.active === false) return sendJson(res, 403, { message: u.suspendedReason || 'Esta conta não pode entrar agora.', status: 403 });
     const ts = await turnstileOk(body.turnstile);
     if (!ts.ok) return sendJson(res, 403, { message: 'Confirme que você não é um robô.', siteKey: TURNSTILE_SITE_KEY, status: 403 });
+    if (G.ensureCafeReady(u.state)) store.touch();
     setSession(res, u);
     return sendJson(res, 200, { data: sessionUser(u), status: 200 });
   }

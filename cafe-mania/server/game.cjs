@@ -1243,10 +1243,78 @@ function limitsForLevel(level, cfg) {
 }
 
 // ---------- Estado inicial ----------
+/** Garante o café pronto para receber clientes: porta instalada na parede de
+ * cima (mesma fileira das paredes) e café aberto. Idempotente. */
+function ensureCafeReady(state) {
+  if (!state || typeof state !== 'object') return false;
+  let changed = false;
+  if (state.cafeOpen !== true) { state.cafeOpen = true; changed = true; }
+  const room = state.room || (state.room = { revision: 1, expansions: 0, patio: false, items: [] });
+  const items = Array.isArray(room.items) ? room.items : (room.items = []);
+  const hasDoor = items.some(u => u && u.placed && (
+    u.kind === 'door' || (u.itemId && (itemById.get(resolveItemId(u.itemId)) || {}).kind === 'door')
+  ));
+  if (!hasDoor) {
+    const door = addUnit(state, 3010000, 3, 0, true);
+    door.rot = 1;
+    door.rotation = 1;
+    changed = true;
+  }
+  if (ensureStarterSeats(state)) changed = true;
+  return changed;
+}
+
+/** Mesa + duas cadeiras para o café receber clientes desde o primeiro minuto.
+ * Só age quando não existe nenhuma cadeira na sala (não mexe em café montado). */
+function ensureStarterSeats(state) {
+  const items = state.room && Array.isArray(state.room.items) ? state.room.items : null;
+  if (!items) return false;
+  const kindOfUnit = u => (u.kind || (itemById.get(resolveItemId(u.itemId)) || {}).kind);
+  if (items.some(u => u && u.placed && kindOfUnit(u) === 'chair')) return false;
+  const { tilesX, tilesY } = EXPANSION.currentTiles(state);
+  const used = new Set();
+  for (const u of items) {
+    if (!u || !u.placed) continue;
+    const def = itemById.get(resolveItemId(u.itemId)) || {};
+    // Piso e papel de parede ocupam o tile, mas não bloqueiam móveis.
+    if (def.type === 0 || def.type === 1 || kindOfUnit(u) === 'wall') continue;
+    const fp = unitFootprint(u);
+    for (let dx = 0; dx < fp.sizeX; dx++) {
+      for (let dy = 0; dy < fp.sizeY; dy++) used.add(`${u.x + dx},${u.y + dy}`);
+    }
+  }
+  const free = (x, y) => x >= 1 && y >= 1 && x < tilesX && y < tilesY && !used.has(`${x},${y}`);
+  let changed = false;
+  const put = (itemId, x, y) => {
+    if (!free(x, y)) return false;
+    addUnit(state, itemId, x, y, true);
+    used.add(`${x},${y}`);
+    changed = true;
+    return true;
+  };
+  const tableSpot = [[3, 4], [4, 4], [3, 5], [2, 4], [5, 4], [4, 5]].find(([x, y]) => free(x, y));
+  let tx, ty;
+  const existingTable = items.find(u => u && u.placed && kindOfUnit(u) === 'table');
+  if (existingTable) {
+    tx = existingTable.x; ty = existingTable.y;
+  } else {
+    if (!tableSpot) return false;
+    tx = tableSpot[0]; ty = tableSpot[1];
+    put(3030010, tx, ty);
+  }
+  const chairSpots = [[tx - 1, ty], [tx + 1, ty], [tx, ty - 1], [tx, ty + 1], [tx - 1, ty + 1], [tx + 1, ty + 1]];
+  let chairs = 0;
+  for (const [x, y] of chairSpots) {
+    if (chairs >= 2) break;
+    if (put(3040001, x, y)) chairs++;
+  }
+  return changed;
+}
+
 function newPlayerState(name) {
   const s = {
     gold: 500, cash: 100, xp: 0, energy: 30, supplies: 10, popularity: 0,
-    cafeOpen: false, energyUpdatedAt: now(),
+    cafeOpen: true, energyUpdatedAt: now(),
     room: { revision: 1, expansions: 0, patio: false, items: [] },
     stoves: {}, counters: {}, machines: {},
     spices: { rapido: 0, lucro: 0, xp: 0 },
@@ -1263,6 +1331,9 @@ function newPlayerState(name) {
   // Café inicial: 1 fogão + 1 balcão já colocados
   addUnit(s, 3070000, 3, 2, true);
   addUnit(s, 3020069, 5, 2, true);
+  // Porta já instalada: o cliente mostra a placa de aberto/fechado nela e os
+  // clientes entram por aqui (mesmo tile do fallback do servidor).
+  ensureCafeReady(s);
   return s;
 }
 function addUnit(state, itemId, x, y, placed) {
@@ -1902,6 +1973,7 @@ function cleanNeighbor(user, targetId, cfg) {
 module.exports = {
   RECIPES, recipeById, ITEMS, itemById, SPICES, COFFEE_FLAVORS, JUICE_FLAVORS,
   MISSIONS, ACHIEVEMENTS, newPlayerState, addUnit, removeUnit, tick,
+  ensureCafeReady,
   levelFromXp, xpNeeded, limitsForLevel, fortalezaDate, err,
   startCooking, serveStove, cancelCooking, cleanStove, applySpice, discardCounter,
   serveClient, clickMachine, buyItem, roomMutate, missionView, claimReward,
