@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { getCafeSsoUrl } from '../lib/cafe-sso'
 
@@ -11,6 +11,8 @@ function CafeManiaComponent() {
   const navigate = useNavigate()
   const [src, setSrc] = useState('')
   const [erro, setErro] = useState('')
+  const [iniciado, setIniciado] = useState(false)
+  const [carregando, setCarregando] = useState(false)
 
   // X no canto superior direito: fecha o jogo e volta ao dashboard
   // (sair da rota também restaura a sidebar pelo efeito do AppLayout).
@@ -45,33 +47,81 @@ function CafeManiaComponent() {
     </button>
   )
 
-  useEffect(() => {
-    let ativo = true
-    ;(async () => {
-      try {
-        const { data } = await supabase.auth.getSession()
-        const accessToken = data.session?.access_token
-        if (!accessToken) {
-          if (ativo) setErro('Faça login no GestãoSucena para jogar Café Mania.')
-          return
-        }
-        const r = await getCafeSsoUrl({ data: { accessToken } })
-        if (ativo) setSrc(r.url)
-      } catch (e: any) {
-        if (ativo) setErro(e?.message || 'Não foi possível entrar no jogo.')
+  // Tela inicial: o login único só roda no clique em "Iniciar jogo",
+  // usando a sessão já aberta do GestãoSucena (sem login próprio do jogo).
+  const iniciar = async () => {
+    setCarregando(true)
+    setErro('')
+    try {
+      const { data } = await supabase.auth.getSession()
+      const accessToken = data.session?.access_token
+      if (!accessToken) {
+        setErro('Faça login no GestãoSucena para jogar Café Mania.')
+        return
       }
-    })()
-    return () => {
-      ativo = false
+      const r = await getCafeSsoUrl({ data: { accessToken } })
+      setSrc(r.url)
+      setIniciado(true)
+    } catch (e: any) {
+      setErro(e?.message || 'Não foi possível entrar no jogo.')
+    } finally {
+      setCarregando(false)
     }
-  }, [])
+  }
 
-  if (erro) {
+  if (!iniciado) {
     return (
-      <div style={{ position: 'relative', padding: 24 }}>
+      <div
+        style={{
+          position: 'relative',
+          height: 'calc(100dvh - 104px)',
+          minHeight: 520,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 22,
+          padding: 24,
+          textAlign: 'center',
+          background: 'radial-gradient(90% 70% at 50% 0%, #123a42 0%, #17171B 72%)',
+        }}
+      >
         {fechar}
-        <h2 style={{ marginBottom: 8 }}>Café Mania</h2>
-        <p>{erro}</p>
+        <img
+          src="/cafe-mania-logo.png"
+          alt="Café Mania"
+          style={{ width: 'min(420px, 82%)', height: 'auto', display: 'block' }}
+        />
+        <p style={{ color: '#C9C9D2', fontSize: 15, maxWidth: 460, margin: 0 }}>
+          Você entra com a sua conta do GestãoSucena — sem senha nova.
+        </p>
+        {erro && (
+          <p style={{ color: '#fca5a5', fontSize: 14, maxWidth: 460, margin: 0 }}>{erro}</p>
+        )}
+        <button
+          type="button"
+          onClick={iniciar}
+          disabled={carregando}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 10,
+            padding: '14px 34px',
+            borderRadius: 999,
+            border: '2px solid rgba(255,255,255,0.85)',
+            background: 'linear-gradient(180deg,#ffb703,#fb8500)',
+            color: '#fff',
+            fontSize: 16,
+            fontWeight: 900,
+            letterSpacing: '.02em',
+            cursor: carregando ? 'wait' : 'pointer',
+            opacity: carregando ? 0.75 : 1,
+            boxShadow: '0 10px 26px rgba(251,133,0,0.35)',
+            textShadow: '0 1px 2px rgba(0,0,0,.35)',
+          }}
+        >
+          {carregando ? 'Entrando…' : '▶ Iniciar jogo'}
+        </button>
       </div>
     )
   }
