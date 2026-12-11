@@ -221,4 +221,10 @@ describe('Matriz de Responsabilidades - Regras e Definições', () => {
     expect(getMasterConfigKey('barcarena')).toBe('matriz_master_config_barcarena')
     expect(getMasterConfigKey('belem')).toBe('matriz_master_config_belem')
   })
+
+  it('não define ícones nos cargos padrão da matriz', () => {
+    for (const c of CARGOS_MATRIZ) {
+      expect(c.icone).toBeUndefined()
+    }
+  })
 })

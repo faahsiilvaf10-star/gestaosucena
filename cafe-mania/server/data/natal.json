@@ -1,0 +1,556 @@
+{
+  "localObjectives": false,
+  "edition": {
+    "id": "natal-2026",
+    "title": "Natal no Café",
+    "status": "active",
+    "enabled": true,
+    "startsAt": 1796094000000,
+    "endsAt": 1798772400000,
+    "exchangeEndsAt": 1799031600000,
+    "revision": 3,
+    "limits": {
+      "elfDaily": {
+        "blue": 32,
+        "green": 24,
+        "yellow": 18
+      },
+      "giftLightsDaily": 0
+    }
+  },
+  "now": 1796939554541,
+  "lights": 0,
+  "keys": {
+    "blue": 0,
+    "green": 0,
+    "yellow": 0
+  },
+  "trenoStage": 0,
+  "litToday": 0,
+  "lightLimit": 8,
+  "energyPerLight": 5,
+  "packs": [
+    {
+      "id": "luzes_5",
+      "lights": 5,
+      "cash": 5
+    },
+    {
+      "id": "luzes_20",
+      "lights": 20,
+      "cash": 10
+    },
+    {
+      "id": "luzes_50",
+      "lights": 50,
+      "cash": 20
+    },
+    {
+      "id": "luzes_150",
+      "lights": 150,
+      "cash": 50
+    }
+  ],
+  "prizes": [
+    {
+      "id": "energia",
+      "name": "Pacote de Energia (+10)",
+      "lights": 2,
+      "keys": {
+        "yellow": 6
+      },
+      "reward": {
+        "kind": "energy",
+        "quantity": 10
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "stored": false,
+      "exclusive": false
+    },
+    {
+      "id": "temperos",
+      "name": "3 Sais Turbinados",
+      "lights": 3,
+      "keys": {
+        "green": 12
+      },
+      "reward": {
+        "kind": "spice",
+        "target": "salt",
+        "quantity": 3
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "stored": false,
+      "exclusive": false
+    },
+    {
+      "id": "fogao_prateado",
+      "name": "Fogão Prateado com Guirlanda",
+      "lights": 25,
+      "keys": {
+        "yellow": 70
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9070202",
+        "quantity": 1
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "classname": "acervo_stove_silver_garland",
+      "stored": true,
+      "buffs": [
+        {
+          "itemId": 9070202,
+          "kind": "time",
+          "percent": 10,
+          "scope": "stove",
+          "info": false,
+          "permanent": false,
+          "title": "−10% de tempo",
+          "text": "Os pratos feitos neste fogão ficam prontos 10% mais rápido."
+        }
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "globo",
+      "name": "Globo de Neve Café Mania",
+      "lights": 30,
+      "keys": {
+        "blue": 100
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9190204",
+        "quantity": 1
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "classname": "behance_decor_christmas_snowglobe",
+      "stored": false,
+      "buffs": [
+        {
+          "itemId": 9190204,
+          "kind": "xp",
+          "percent": 10,
+          "scope": "special",
+          "info": false,
+          "permanent": false,
+          "title": "+10% de XP",
+          "text": "Os pratos especiais de Natal dão 10% mais XP enquanto o Globo estiver no seu Café."
+        }
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "trem",
+      "name": "Trem de Natal",
+      "lights": 180,
+      "keys": {
+        "green": 150,
+        "yellow": 150,
+        "blue": 200
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9190202",
+        "quantity": 1
+      },
+      "limit": 1,
+      "minCampaignMissions": 10,
+      "taken": 0,
+      "locked": true,
+      "classname": "behance_decor_christmas_train",
+      "stored": false,
+      "buffs": [
+        {
+          "itemId": 9190202,
+          "kind": "profit",
+          "percent": 5,
+          "scope": "all",
+          "info": false,
+          "permanent": true,
+          "title": "+5% de caféOuros",
+          "text": "Cada porção servida paga 5% mais caféOuros enquanto o Trem estiver no seu Café, também depois do Natal."
+        }
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "fogao_presente",
+      "name": "Fogão de Presente",
+      "lights": 45,
+      "keys": {
+        "blue": 150
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9070207",
+        "quantity": 1
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "classname": "acervo_stove_gift",
+      "stored": true,
+      "buffs": [
+        {
+          "itemId": 9070207,
+          "kind": "portions",
+          "percent": 10,
+          "scope": "stove",
+          "info": false,
+          "permanent": false,
+          "title": "+10% de porções",
+          "text": "Os pratos feitos neste fogão rendem 10% mais porções."
+        }
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "lareira_noel",
+      "name": "Lareira com Papai Noel",
+      "lights": 60,
+      "keys": {
+        "yellow": 180
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9190207",
+        "quantity": 1
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "classname": "behance_decor_christmas_santa_fireplace",
+      "stored": false,
+      "buffs": [
+        {
+          "itemId": 9190207,
+          "kind": "portions",
+          "percent": 10,
+          "scope": "all",
+          "info": false,
+          "permanent": false,
+          "title": "+10% de porções",
+          "text": "Todos os pratos rendem 10% mais porções enquanto a Lareira estiver no seu Café."
+        }
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "boneco_neve",
+      "name": "Boneco de Neve com Cerca",
+      "lights": 6,
+      "keys": {
+        "green": 20
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9190205",
+        "quantity": 1
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "classname": "behance_decor_christmas_snowman",
+      "stored": false,
+      "exclusive": false
+    },
+    {
+      "id": "lareira_natal",
+      "name": "Lareira de Natal",
+      "lights": 10,
+      "keys": {
+        "yellow": 30
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9200634",
+        "quantity": 1
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "classname": "behance_decor_christmas_brick_fireplace",
+      "stored": false,
+      "exclusive": false
+    },
+    {
+      "id": "barraca",
+      "name": "Barraca Natalina",
+      "lights": 10,
+      "keys": {
+        "blue": 30
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9190203",
+        "quantity": 1
+      },
+      "limit": 0,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "classname": "behance_decor_christmas_stall",
+      "stored": false,
+      "exclusive": false
+    },
+    {
+      "id": "pisca_pisca",
+      "name": "Fogão Pisca-pisca",
+      "lights": 100,
+      "keys": {
+        "green": 160,
+        "blue": 120,
+        "yellow": 60
+      },
+      "reward": {
+        "kind": "item",
+        "target": "9600602",
+        "quantity": 1
+      },
+      "limit": 1,
+      "minCampaignMissions": 11,
+      "taken": 0,
+      "locked": true,
+      "classname": "natal_stove_pisca",
+      "stored": true,
+      "buffs": [
+        {
+          "itemId": 9600602,
+          "kind": "burners",
+          "percent": 0,
+          "info": true,
+          "permanent": false,
+          "title": "2 bocas",
+          "text": "Cozinha dois pratos ao mesmo tempo, ocupando uma vaga de fogão."
+        },
+        {
+          "itemId": 9600602,
+          "kind": "time",
+          "percent": 50,
+          "scope": "stove",
+          "info": true,
+          "permanent": false,
+          "title": "½ tempo nos especiais",
+          "text": "Os pratos especiais de Natal ficam prontos na metade do tempo."
+        }
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "granas",
+      "name": "5 caféGranas",
+      "lights": 20,
+      "keys": {
+        "yellow": 20,
+        "blue": 20,
+        "green": 20
+      },
+      "reward": {
+        "kind": "cash",
+        "quantity": 5
+      },
+      "limit": 4,
+      "minCampaignMissions": 0,
+      "taken": 0,
+      "locked": false,
+      "stored": false,
+      "exclusive": false
+    }
+  ],
+  "mission": {
+    "id": "natal_01",
+    "number": 1,
+    "title": "O trenó caiu!",
+    "text": "Os duendes Roberto, Erasmo e Carlos pegaram o trenó do Papai Noel sem pedir e caíram no meio do caminho! Cozinhe Chocotone para o Roberto vir ao Café.",
+    "opensAt": 1796094000000,
+    "open": true,
+    "ready": false,
+    "goals": [
+      {
+        "key": "cook",
+        "event": "cook",
+        "target": "chocotone",
+        "text": "Cozinhe 3 Chocotones",
+        "total": 3,
+        "count": 0
+      },
+      {
+        "key": "keys",
+        "event": "key",
+        "target": "blue",
+        "text": "Pegue 6 chaves azuis",
+        "total": 6,
+        "count": 0
+      }
+    ],
+    "prizes": [
+      {
+        "kind": "item",
+        "target": "9600601",
+        "quantity": 1
+      },
+      {
+        "kind": "natal_light",
+        "quantity": 5
+      }
+    ],
+    "trenoStage": 1
+  },
+  "missionCount": 12,
+  "completed": 0,
+  "reindeerMissions": [
+    {
+      "id": "rena_renan",
+      "number": 0,
+      "title": "Encontre Renan",
+      "text": "Prepare Chocotones e procure a primeira rena nos cafés da vizinhança.",
+      "opensAt": 1796439600000,
+      "open": true,
+      "ready": false,
+      "goals": [
+        {
+          "key": "cook",
+          "event": "cook",
+          "target": "chocotone",
+          "text": "Cozinhe 8 Chocotones",
+          "total": 8,
+          "count": 0
+        },
+        {
+          "key": "keys",
+          "event": "key",
+          "target": "blue",
+          "text": "Pegue 30 chaves azuis",
+          "total": 30,
+          "count": 0
+        }
+      ],
+      "prizes": [],
+      "trenoStage": 0
+    },
+    {
+      "id": "rena_ronaldo",
+      "number": 0,
+      "title": "Encontre Ronaldo",
+      "text": "Encha o balcão de Biscoitos Natalinos para manter a busca.",
+      "opensAt": 1796785200000,
+      "open": true,
+      "ready": false,
+      "goals": [
+        {
+          "key": "serve",
+          "event": "serve",
+          "target": "biscoitos_natalinos",
+          "text": "Sirva 2.500 porções de Biscoitos Natalinos",
+          "total": 2500,
+          "count": 0
+        }
+      ],
+      "prizes": [],
+      "trenoStage": 0
+    },
+    {
+      "id": "rena_rodolfo",
+      "number": 0,
+      "title": "Encontre Rodolfo",
+      "text": "Prepare a ceia para encontrar a última rena.",
+      "opensAt": 1797130800000,
+      "open": false,
+      "ready": false,
+      "goals": [
+        {
+          "key": "serve",
+          "event": "serve",
+          "target": "arroz_a_grega",
+          "text": "Sirva 5.100 porções de Arroz à Grega",
+          "total": 5100,
+          "count": 0
+        }
+      ],
+      "prizes": [],
+      "trenoStage": 0
+    }
+  ],
+  "reindeerClaimed": false,
+  "elves": {
+    "green": {
+      "name": "Erasmo",
+      "key": "Chave verde"
+    },
+    "yellow": {
+      "name": "Carlos",
+      "key": "Chave amarela"
+    },
+    "blue": {
+      "name": "Roberto",
+      "key": "Chave azul"
+    }
+  },
+  "dishes": {
+    "chocotone": {
+      "color": "blue",
+      "keys": 2
+    },
+    "biscoitos_natalinos": {
+      "color": "green",
+      "keys": 3
+    },
+    "arroz_a_grega": {
+      "color": "yellow",
+      "keys": 3
+    }
+  },
+  "trenoMinutes": [
+    200,
+    140,
+    100,
+    60,
+    20
+  ],
+  "minLevel": 5,
+  "pendingVisits": 0,
+  "converted": false,
+  "giftLightsToday": 0,
+  "giftLightsLimit": 0,
+  "treePlaced": false,
+  "treeOwned": false,
+  "treeEligible": false,
+  "satisfied": [],
+  "day": "2026-12-10",
+  "elfToday": {
+    "blue": {
+      "limit": 32,
+      "scheduled": 0,
+      "pending": 0
+    },
+    "green": {
+      "limit": 24,
+      "scheduled": 0,
+      "pending": 0
+    },
+    "yellow": {
+      "limit": 18,
+      "scheduled": 0,
+      "pending": 0
+    }
+  },
+  "dayEndsAt": 1796958000000
+}

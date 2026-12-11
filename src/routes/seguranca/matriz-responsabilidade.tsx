@@ -33,24 +33,15 @@ import {
   Trash2,
   Check,
   Search,
-  ShieldCheck,
   Edit3,
   CopyPlus,
   UserPlus,
   X,
-  Palette,
-  Layers,
-  Sparkles,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/seguranca/matriz-responsabilidade')({
   component: MatrizResponsabilidadeComponent,
 })
-
-const EMOJI_SUGESTOES = [
-  '🏛️', '⚛️', '⛑️', '🪖', '🛡️', '🏗️', '📋', '🚜', '⚡', '👷', '🔧', '🎯',
-  '📑', '⭐', '⚙️', '🚀', '📦', '💡', '🏭', '🏷️', '🛠️', '🚛', '🌲', '🦺'
-]
 
 const CORES_SUGESTOES = [
   '#3b82f6', '#a855f7', '#f97316', '#22c55e', '#f43f5e', '#ec4899',
@@ -75,7 +66,6 @@ export function MatrizResponsabilidadeComponent() {
   const [atribuidoSelecionado, setAtribuidoSelecionado] = useState<string | null>(null)
   const [cargos, setCargos] = useState<CargoMatrizDef[]>(CARGOS_MATRIZ)
   const [tituloMatriz, setTituloMatriz] = useState<string>('Matriz de Responsabilidades')
-  const [iconeMatriz, setIconeMatriz] = useState<string>('📋')
   const [atribuicoesManual, setAtribuicoesManual] = useState<Record<string, string>>({})
   const [atribuicoesAtividades, setAtribuicoesAtividades] = useState<Record<string, string[]>>({})
 
@@ -104,18 +94,16 @@ export function MatrizResponsabilidadeComponent() {
     isOpen: boolean
     cargoId?: string
     nome: string
-    icone: string
     cor: string
     isGeneralTitle?: boolean
-  }>({ isOpen: false, nome: '', icone: '📋', cor: '#3b82f6' })
+  }>({ isOpen: false, nome: '', cor: '#3b82f6' })
 
   const [modalDuplicar, setModalDuplicar] = useState<{
     isOpen: boolean
     cargoBaseId?: string
     nome: string
-    icone: string
     cor: string
-  }>({ isOpen: false, nome: '', icone: '📋', cor: '#3b82f6' })
+  }>({ isOpen: false, nome: '', cor: '#3b82f6' })
 
   const [modalAtribuirColab, setModalAtribuirColab] = useState<{
     isOpen: boolean
@@ -199,9 +187,6 @@ export function MatrizResponsabilidadeComponent() {
         }
         if (matrizDb.tituloMatriz) {
           setTituloMatriz(matrizDb.tituloMatriz)
-        }
-        if (matrizDb.iconeMatriz) {
-          setIconeMatriz(matrizDb.iconeMatriz)
         }
       }
 
@@ -354,7 +339,7 @@ export function MatrizResponsabilidadeComponent() {
     novasAtribuicoesManual?: Record<string, string>,
     novasAtribuicoesAtiv?: Record<string, string[]>,
     novoTitulo?: string,
-    novoIcone?: string,
+    _novoIcone?: string,
     msgToast?: string | null,
     novasPorAtribuido?: Record<string, AtividadeMatriz[]>
   ) => {
@@ -365,7 +350,6 @@ export function MatrizResponsabilidadeComponent() {
     const manualFinal = novasAtribuicoesManual || atribuicoesManual
     const ativsAtribuicoesFinal = novasAtribuicoesAtiv || atribuicoesAtividades
     const tituloFinal = novoTitulo || tituloMatriz
-    const iconeFinal = novoIcone || iconeMatriz
 
     setAtividadesPorCargo(ativFinal)
     if (novasPorAtribuido) setAtividadesPorAtribuido(porAtribuidoFinal)
@@ -374,7 +358,6 @@ export function MatrizResponsabilidadeComponent() {
     if (novasAtribuicoesManual) setAtribuicoesManual(manualFinal)
     if (novasAtribuicoesAtiv) setAtribuicoesAtividades(ativsAtribuicoesFinal)
     if (novoTitulo) setTituloMatriz(tituloFinal)
-    if (novoIcone) setIconeMatriz(iconeFinal)
 
     const payload: MatrizDbRecord = {
       cargos: cargosFinal,
@@ -384,7 +367,6 @@ export function MatrizResponsabilidadeComponent() {
       atribuicoesManual: manualFinal,
       atribuicoesAtividades: ativsAtribuicoesFinal,
       tituloMatriz: tituloFinal,
-      iconeMatriz: iconeFinal,
     }
 
     await salvarDadosMatriz(payload, mesAtualKey, env)
@@ -598,7 +580,6 @@ export function MatrizResponsabilidadeComponent() {
       setModalEditar({
         isOpen: true,
         nome: tituloMatriz,
-        icone: iconeMatriz,
         cor: '#3b82f6',
         isGeneralTitle: true,
       })
@@ -607,7 +588,6 @@ export function MatrizResponsabilidadeComponent() {
         isOpen: true,
         cargoId: c.id,
         nome: c.nome,
-        icone: c.icone,
         cor: c.cor,
         isGeneralTitle: false,
       })
@@ -617,9 +597,8 @@ export function MatrizResponsabilidadeComponent() {
   const handleSalvarEdicao = () => {
     if (modalEditar.isGeneralTitle) {
       const novoTit = modalEditar.nome.trim() || 'Matriz de Responsabilidades'
-      const novoIco = modalEditar.icone.trim() || '📋'
-      persistirMatriz(atividadesPorCargo, undefined, undefined, undefined, undefined, novoTit, novoIco, '✅ Título e ícone da Matriz atualizados!')
-      setModalEditar({ isOpen: false, nome: '', icone: '📋', cor: '' })
+      persistirMatriz(atividadesPorCargo, undefined, undefined, undefined, undefined, novoTit, undefined, '✅ Título da Matriz atualizado!')
+      setModalEditar({ isOpen: false, nome: '', cor: '' })
       return
     }
 
@@ -635,7 +614,6 @@ export function MatrizResponsabilidadeComponent() {
         return {
           ...c,
           nome: novoNomeTrim,
-          icone: modalEditar.icone || c.icone,
           cor: modalEditar.cor || c.cor,
         }
       }
@@ -643,7 +621,7 @@ export function MatrizResponsabilidadeComponent() {
     })
 
     persistirMatriz(atividadesPorCargo, undefined, novosCargos, undefined, undefined, undefined, undefined, `✅ Matriz/Cargo "${novoNomeTrim}" atualizado com sucesso!`)
-    setModalEditar({ isOpen: false, nome: '', icone: '📋', cor: '' })
+    setModalEditar({ isOpen: false, nome: '', cor: '' })
   }
 
   const handleAbrirDuplicar = (cargoBase?: CargoMatrizDef) => {
@@ -652,7 +630,6 @@ export function MatrizResponsabilidadeComponent() {
       isOpen: true,
       cargoBaseId: base ? base.id : '',
       nome: base ? `${base.nome} (Cópia)` : 'Nova Matriz',
-      icone: base ? base.icone : '📋',
       cor: base ? base.cor : '#3b82f6',
     })
   }
@@ -673,7 +650,6 @@ export function MatrizResponsabilidadeComponent() {
     const novoCargoObj: CargoMatrizDef = {
       id: novoId,
       nome: nomeTrim,
-      icone: modalDuplicar.icone || '📋',
       cor: modalDuplicar.cor || '#3b82f6',
       total: baseAtividades.length,
       atividades: baseAtividades,
@@ -691,7 +667,7 @@ export function MatrizResponsabilidadeComponent() {
     }
 
     persistirMatriz(novoAtivMap, undefined, novosCargos, undefined, undefined, undefined, undefined, `✨ Nova Matriz "${nomeTrim}" criada e duplicada com sucesso!`)
-    setModalDuplicar({ isOpen: false, nome: '', icone: '📋', cor: '' })
+    setModalDuplicar({ isOpen: false, nome: '', cor: '' })
   }
 
   const handleExcluirCargoMatriz = (cargoId: string, cargoNome: string) => {
@@ -922,7 +898,7 @@ export function MatrizResponsabilidadeComponent() {
       const ativs = atividadesPorCargo[c.id] || []
       const m = getMetricasCargoComAtribuidos(c, ativs, colaboradoresPorCargo[c.id] || [], atividadesPorAtribuido)
       const nomes = nomesPorCargo[c.nome] || []
-      s += `${c.icone} ${c.nome}: ${m.marcacoesFeitas}/${m.totalMarcacoesPossiveis} marcações — ${m.concluidas}/${m.totalAtividades} atividades (${m.porcentagem}%)\n`
+      s += `${c.nome}: ${m.marcacoesFeitas}/${m.totalMarcacoesPossiveis} marcações — ${m.concluidas}/${m.totalAtividades} atividades (${m.porcentagem}%)\n`
       if (m.detalhes.length > 0) {
         for (const d of m.detalhes) {
           s += `  👤 ${d.nome}: ${d.metricas.marcacoesFeitas}/${d.metricas.totalMarcacoesPossiveis} marcações — ${d.metricas.concluidas}/${d.metricas.totalAtividades} atividades (${d.metricas.porcentagem}%)\n`
@@ -987,7 +963,7 @@ export function MatrizResponsabilidadeComponent() {
           : ativs.map(linhaAtividade).join('<br>')
       conteudoHtml += `
         <div style="border-top:1px solid #ccc; padding:12px 0; line-height:1.6">
-          <b style="font-size:16px">${c.icone} ${c.nome}</b> — ${m.marcacoesFeitas} de ${m.totalMarcacoesPossiveis} marcações • ${m.concluidas} de ${m.totalAtividades} atividades concluídas — <b>${m.porcentagem}%</b><br>
+          <b style="font-size:16px">${c.nome}</b> — ${m.marcacoesFeitas} de ${m.totalMarcacoesPossiveis} marcações • ${m.concluidas} de ${m.totalAtividades} atividades concluídas — <b>${m.porcentagem}%</b><br>
           ${nomes.length && m.detalhes.length === 0 ? `Colaborador(es): <b>${nomes.join(', ')}</b><br>` : ''}
           ${corpoAtividades}
         </div>
@@ -1072,7 +1048,7 @@ export function MatrizResponsabilidadeComponent() {
                   onClick={() => handleAbrirEditar(cargoAtivo)}
                   className="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-black text-xs sm:text-sm rounded-xl px-3.5 py-2 transition cursor-pointer"
                 >
-                  <Edit3 className="w-4 h-4 text-amber-700" /> Editar Título e Ícone
+                  <Edit3 className="w-4 h-4 text-amber-700" /> Editar Título
                 </button>
                 <button
                   type="button"
@@ -1088,11 +1064,6 @@ export function MatrizResponsabilidadeComponent() {
           {/* Cabeçalho do Detalhe */}
           <div className="flex flex-wrap items-center gap-4 mt-5 justify-between">
             <div className="flex items-center gap-3.5">
-              <div
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-50 border border-gray-300 flex items-center justify-center text-3xl sm:text-4xl shadow-inner shrink-0"
-              >
-                {cargoAtivo.icone}
-              </div>
               <div>
                 <h2
                   className="font-bold text-black text-2xl sm:text-4xl tracking-tight leading-tight flex items-center gap-2"
@@ -1464,7 +1435,6 @@ export function MatrizResponsabilidadeComponent() {
           <div className="flex flex-wrap items-start justify-between gap-4 mt-2">
             <div>
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-3xl sm:text-4xl">{iconeMatriz}</span>
                 <h1
                   className="font-bold italic text-black text-3xl sm:text-5xl tracking-tight leading-tight"
                   style={{ fontFamily: 'Georgia, Times New Roman, serif' }}
@@ -1475,7 +1445,7 @@ export function MatrizResponsabilidadeComponent() {
                   <button
                     type="button"
                     onClick={() => handleAbrirEditar(undefined, true)}
-                    title="Editar título e ícone da matriz"
+                    title="Editar título da matriz"
                     className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer"
                   >
                     <Edit3 className="w-4 h-4" />
@@ -1510,7 +1480,6 @@ export function MatrizResponsabilidadeComponent() {
                         isOpen: true,
                         cargoBaseId: '',
                         nome: 'Nova Matriz / Cargo',
-                        icone: '📋',
                         cor: '#3b82f6',
                       })
                     }}
@@ -1551,11 +1520,7 @@ export function MatrizResponsabilidadeComponent() {
                 >
                   <div>
                     {/* Botões de Ação Admin no Topo do Card */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-14 h-14 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-center text-3xl shadow-inner">
-                        {c.icone}
-                      </div>
-
+                    <div className="flex items-center justify-end mb-4">
                       <div className="flex items-center gap-1">
                         {isUserAdmin && (
                           <>
@@ -1565,7 +1530,7 @@ export function MatrizResponsabilidadeComponent() {
                                 e.stopPropagation()
                                 handleAbrirEditar(c)
                               }}
-                              title="Editar Ícone e Título"
+                              title="Editar Título"
                               className="w-8 h-8 rounded-full bg-gray-100 hover:bg-amber-100 text-gray-700 hover:text-amber-900 flex items-center justify-center transition cursor-pointer"
                             >
                               <Edit3 className="w-4 h-4" />
@@ -1795,7 +1760,6 @@ export function MatrizResponsabilidadeComponent() {
                           <td className="py-3 px-4">
                             {cargoMatriz ? (
                               <div className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs rounded-full px-3 py-1">
-                                <span>{cargoMatriz.icone}</span>
                                 <b>{cargoMatriz.nome}</b>
                                 {ativsAtribuidas.length > 0 && (
                                   <span className="bg-purple-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">
@@ -1868,7 +1832,7 @@ export function MatrizResponsabilidadeComponent() {
                     <option value="">— Selecione o cargo —</option>
                     {cargos.map((c) => (
                       <option key={c.id} value={c.nome}>
-                        {c.icone} {c.nome}
+                        {c.nome}
                       </option>
                     ))}
                   </select>
@@ -1977,7 +1941,7 @@ export function MatrizResponsabilidadeComponent() {
                 return (
                   <div key={c.id} className="py-3.5 leading-relaxed text-sm">
                     <div className="text-black font-extrabold text-base">
-                      {c.icone} {c.nome} —{' '}
+                      {c.nome} —{' '}
                       <span className="font-bold text-gray-800">
                         {m.marcacoesFeitas} de {m.totalMarcacoesPossiveis} marcações • {m.concluidas}{' '}
                         de {m.totalAtividades} atividade(s) concluída(s) —{' '}
@@ -2080,7 +2044,7 @@ export function MatrizResponsabilidadeComponent() {
       )}
 
       {/* ============================================================== */}
-      {/* MODAL 1: EDITAR ÍCONE E TÍTULO                                  */}
+      {/* MODAL 1: EDITAR TÍTULO                                          */}
       {/* ============================================================== */}
       {modalEditar.isOpen && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200">
@@ -2088,11 +2052,11 @@ export function MatrizResponsabilidadeComponent() {
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-xl font-black text-black flex items-center gap-2">
                 <Edit3 className="w-5 h-5 text-amber-500" />
-                {modalEditar.isGeneralTitle ? 'Editar Matriz Principal' : 'Editar Ícone e Título'}
+                {modalEditar.isGeneralTitle ? 'Editar Matriz Principal' : 'Editar Título'}
               </h3>
               <button
                 type="button"
-                onClick={() => setModalEditar({ isOpen: false, nome: '', icone: '📋', cor: '' })}
+                onClick={() => setModalEditar({ isOpen: false, nome: '', cor: '' })}
                 className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -2111,34 +2075,6 @@ export function MatrizResponsabilidadeComponent() {
                   placeholder="Nome do cargo ou matriz..."
                   className="w-full border-2 border-gray-300 rounded-xl px-4 py-2.5 text-sm font-bold text-black outline-none focus:border-amber-400"
                 />
-              </div>
-
-              <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-black mb-1.5">
-                  Ícone Atual ({modalEditar.icone})
-                </label>
-                <input
-                  type="text"
-                  value={modalEditar.icone}
-                  onChange={(e) => setModalEditar({ ...modalEditar, icone: e.target.value })}
-                  className="w-full border-2 border-gray-300 rounded-xl px-4 py-2 text-2xl text-center mb-2 outline-none focus:border-amber-400"
-                />
-                <div className="flex flex-wrap gap-1.5 p-2 bg-gray-50 rounded-xl border border-gray-200 max-h-24 overflow-y-auto">
-                  {EMOJI_SUGESTOES.map((emoji) => (
-                    <button
-                      key={emoji}
-                      type="button"
-                      onClick={() => setModalEditar({ ...modalEditar, icone: emoji })}
-                      className={`w-9 h-9 text-lg rounded-lg flex items-center justify-center transition cursor-pointer ${
-                        modalEditar.icone === emoji
-                          ? 'bg-amber-400 border-2 border-amber-600 scale-110 shadow-xs'
-                          : 'hover:bg-gray-200'
-                      }`}
-                    >
-                      {emoji}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               {!modalEditar.isGeneralTitle && (
@@ -2166,7 +2102,7 @@ export function MatrizResponsabilidadeComponent() {
             <div className="mt-6 flex items-center justify-end gap-2.5 pt-3 border-t border-gray-100">
               <button
                 type="button"
-                onClick={() => setModalEditar({ isOpen: false, nome: '', icone: '📋', cor: '' })}
+                onClick={() => setModalEditar({ isOpen: false, nome: '', cor: '' })}
                 className="px-4 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-xl transition cursor-pointer"
               >
                 Cancelar
@@ -2197,7 +2133,7 @@ export function MatrizResponsabilidadeComponent() {
               </h3>
               <button
                 type="button"
-                onClick={() => setModalDuplicar({ isOpen: false, nome: '', icone: '📋', cor: '' })}
+                onClick={() => setModalDuplicar({ isOpen: false, nome: '', cor: '' })}
                 className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -2217,7 +2153,6 @@ export function MatrizResponsabilidadeComponent() {
                       ...modalDuplicar,
                       cargoBaseId: e.target.value,
                       cor: base ? base.cor : modalDuplicar.cor,
-                      icone: base ? base.icone : modalDuplicar.icone,
                     })
                   }}
                   className="w-full border-2 border-gray-300 rounded-xl px-4 py-2.5 text-sm font-bold text-black outline-none focus:border-amber-400 bg-white cursor-pointer"
@@ -2225,7 +2160,7 @@ export function MatrizResponsabilidadeComponent() {
                   <option value="">— Criar em branco (atividades padrão) —</option>
                   {cargos.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.icone} {c.nome} ({c.atividades.length} atividades)
+                      {c.nome} ({c.atividades.length} atividades)
                     </option>
                   ))}
                 </select>
@@ -2242,28 +2177,6 @@ export function MatrizResponsabilidadeComponent() {
                   placeholder="Ex.: Líder de Frente, Manutenção, etc."
                   className="w-full border-2 border-gray-300 rounded-xl px-4 py-2.5 text-sm font-bold text-black outline-none focus:border-amber-400"
                 />
-              </div>
-
-              <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-black mb-1.5">
-                  Ícone Escolhido ({modalDuplicar.icone})
-                </label>
-                <div className="flex flex-wrap gap-1.5 p-2 bg-gray-50 rounded-xl border border-gray-200 max-h-24 overflow-y-auto">
-                  {EMOJI_SUGESTOES.map((emoji) => (
-                    <button
-                      key={emoji}
-                      type="button"
-                      onClick={() => setModalDuplicar({ ...modalDuplicar, icone: emoji })}
-                      className={`w-9 h-9 text-lg rounded-lg flex items-center justify-center transition cursor-pointer ${
-                        modalDuplicar.icone === emoji
-                          ? 'bg-purple-600 text-white border-2 border-purple-800 scale-110 shadow-xs'
-                          : 'hover:bg-gray-200'
-                      }`}
-                    >
-                      {emoji}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               <div>
@@ -2289,7 +2202,7 @@ export function MatrizResponsabilidadeComponent() {
             <div className="mt-6 flex items-center justify-end gap-2.5 pt-3 border-t border-gray-100">
               <button
                 type="button"
-                onClick={() => setModalDuplicar({ isOpen: false, nome: '', icone: '📋', cor: '' })}
+                onClick={() => setModalDuplicar({ isOpen: false, nome: '', cor: '' })}
                 className="px-4 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-xl transition cursor-pointer"
               >
                 Cancelar
@@ -2351,7 +2264,7 @@ export function MatrizResponsabilidadeComponent() {
                   <option value="">— Não atribuído a nenhum cargo —</option>
                   {cargos.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.icone} {c.nome} ({c.atividades.length} atividades)
+                      {c.nome} ({c.atividades.length} atividades)
                     </option>
                   ))}
                 </select>

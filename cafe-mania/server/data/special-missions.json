@@ -1,0 +1,24 @@
+{
+  "board": {
+    "localObjectives": false,
+    "enabled": false,
+    "now": 1796939554806,
+    "level": 0,
+    "minLevel": 5,
+    "maxActive": 3,
+    "running": 0,
+    "nextFlashAt": 0,
+    "weekEndsAt": 0,
+    "weeklyCap": {
+      "gold": 0,
+      "xp": 0,
+      "energy": 0
+    },
+    "weeklyPaid": {
+      "gold": 0,
+      "xp": 0,
+      "energy": 0
+    },
+    "missions": []
+  }
+}

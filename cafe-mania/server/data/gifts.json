@@ -1,0 +1,17 @@
+{
+  "source": "Captura real: GET /api/coffe/gifts (conta de produção)",
+  "maxRecipients": 30,
+  "maxMessage": 60,
+  "gifts": [
+    { "id": "material_drill", "name": "Furadeira", "kind": "machine_material", "quantity": 1, "target": "drill", "gold": 0 },
+    { "id": "material_spray", "name": "Aerossol", "kind": "machine_material", "quantity": 1, "target": "spray", "gold": 0 },
+    { "id": "material_wood", "name": "Madeira", "kind": "machine_material", "quantity": 1, "target": "wood", "gold": 0 },
+    { "id": "energy", "name": "Pacote de Energia", "kind": "energy", "quantity": 10, "gold": 50 },
+    { "id": "nachos", "name": "Nachos", "kind": "food", "quantity": 10, "target": "nachos", "gold": 25 },
+    { "id": "crate", "name": "Caixote de Madeira", "kind": "item", "quantity": 1, "target": "9190223", "gold": 100 },
+    { "id": "natal_lights", "name": "Luzes de Natal", "kind": "natal_light", "quantity": 1, "gold": 0 },
+    { "id": "travel_bag", "name": "Bagagem", "kind": "travel_item", "quantity": 1, "target": "bag", "gold": 0 },
+    { "id": "travel_passport", "name": "Passaporte", "kind": "travel_item", "quantity": 1, "target": "passport", "gold": 0 },
+    { "id": "travel_ticket", "name": "Passagem", "kind": "travel_item", "quantity": 1, "target": "ticket", "gold": 0 }
+  ]
+}

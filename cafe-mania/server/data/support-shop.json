@@ -1,0 +1,83 @@
+{
+  "bonusReturnsInBeta": true,
+  "testMode": false,
+  "adminPreview": false,
+  "enabled": true,
+  "orders": [],
+  "supportedCents": 0,
+  "betaCash": 0,
+  "tierLevel": 0,
+  "title": "Apoie o projeto",
+  "bonusPercent": 15,
+  "rewardsBySum": true,
+  "tier": "",
+  "message": "O Café Mania é feito por fãs. Seu apoio paga o servidor, o domínio e a arte nova. Como agradecimento, você recebe caféGranas e recompensas que continuam com você no beta.",
+  "packs": [
+    {
+      "id": "apoiador",
+      "name": "Apoiador",
+      "priceCents": 1000,
+      "cash": 25,
+      "items": [],
+      "perk": "Selo de Apoiador",
+      "active": true,
+      "bonus": 3,
+      "level": 1,
+      "itemNames": [],
+      "rewards": []
+    },
+    {
+      "id": "patrocinador",
+      "name": "Patrocinador",
+      "priceCents": 2500,
+      "cash": 70,
+      "items": [
+        9600401
+      ],
+      "perk": "Selo e quadro exclusivo Café Apoiador",
+      "active": true,
+      "bonus": 10,
+      "level": 2,
+      "itemNames": [
+        "Quadro Café Apoiador"
+      ],
+      "rewards": [
+        {
+          "classname": "support_wall_cafe_apoiador",
+          "name": "Quadro Café Apoiador",
+          "owned": false
+        }
+      ]
+    },
+    {
+      "id": "fundador",
+      "name": "Fundador",
+      "priceCents": 6000,
+      "cash": 180,
+      "items": [
+        9600402,
+        9600401
+      ],
+      "perk": "Selo dourado, quadro Café Apoiador, fogão em vaga extra com +5% de porções e nome nos créditos",
+      "active": true,
+      "bonus": 27,
+      "level": 3,
+      "itemNames": [
+        "Fogão do Fundador",
+        "Quadro Café Apoiador"
+      ],
+      "rewards": [
+        {
+          "classname": "support_stove_fundador",
+          "name": "Fogão do Fundador",
+          "owned": false
+        },
+        {
+          "classname": "support_wall_cafe_apoiador",
+          "name": "Quadro Café Apoiador",
+          "owned": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "unlocked": false,
+  "expansions": 0,
+  "unlockLevel": 40,
+  "maximumSlots": 16,
+  "expansion": null,
+  "serverNow": 1796939554375,
+  "slots": 4,
+  "kinds": [
+    {
+      "id": "express",
+      "name": "Express",
+      "seconds": 600,
+      "quantity": 4,
+      "gold": 3000,
+      "level": 1,
+      "rushGranas": 1,
+      "source": "4 suprimentos em 10 min por 3.000 caféOuros [Com. 2011-04-12, 2011-04-13]. Nível e entrega imediata: balanceamento do projeto."
+    },
+    {
+      "id": "media",
+      "name": "Gourmet",
+      "seconds": 7200,
+      "quantity": 15,
+      "gold": 20000,
+      "level": 2,
+      "rushGranas": 2,
+      "source": "Nome Gourmet informado no guia de 2011 enviado pelo responsável em 26/10/2026. Quantidade, tempo, preço e nível são balanceamento provisório do projeto entre Express e Premium; identificador media preservado por compatibilidade."
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "seconds": 43200,
+      "quantity": 40,
+      "gold": 75000,
+      "level": 4,
+      "rushGranas": 3,
+      "source": "40 suprimentos em 12 h por 75.000 caféOuros [Com. 2011-04-09, 2011-09-24]. Nível e entrega imediata: balanceamento do projeto."
+    },
+    {
+      "id": "jumbo",
+      "name": "Jumbo",
+      "seconds": 86400,
+      "quantity": 60,
+      "gold": 125000,
+      "level": 6,
+      "rushGranas": 4,
+      "source": "60 suprimentos em 24 h por 125.000 caféOuros; terminar na hora por 4 caféGranas [Com. 2011-04-09, 2011-04-12, 2011-04-14]. Nível: balanceamento do projeto."
+    }
+  ],
+  "orders": [],
+  "playerState": {
+    "levelUps": [],
+    "waiterSlots": 1,
+    "spiceInventory": {},
+    "appearance": "{\"version\":1,\"itemIds\":[1050022,1060025,1000021,1020056,1030000,1040016,1090000,1080000,1070012],\"skinColour\":15718301,\"hairColour\":4924943}",
+    "cafeName": "LE_RESTAUR",
+    "cafeNameChosen": true,
+    "tutorialDone": true,
+    "cash": 95,
+    "customerGold": 0,
+    "gold": 9012,
+    "level": 1,
+    "experience": {
+      "current": 0,
+      "maximum": 7,
+      "minimum": 0
+    },
+    "energy": {
+      "current": 50,
+      "maximum": 50,
+      "minimum": 0
+    },
+    "crates": {
+      "current": 4,
+      "maximum": 4,
+      "minimum": 0
+    },
+    "satisfaction": {
+      "current": 35,
+      "maximum": 105,
+      "minimum": 0
+    }
+  },
+  "saveGranas": 1,
+  "collectEnergy": 1,
+  "lastOrder": null
+}

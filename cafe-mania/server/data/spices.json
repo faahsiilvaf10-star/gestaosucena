@@ -1,0 +1,56 @@
+[
+  {
+    "id": "salt",
+    "name": "Sal Turbinado",
+    "granas": 1,
+    "effect": "portions",
+    "shortcutSeconds": 0,
+    "bonusPercent": 6,
+    "source": "Efeito: painel Temperos fornecido pelo responsável. Preço: balanceamento escolhido pelo responsável em 2026-10-09."
+  },
+  {
+    "id": "pepper",
+    "name": "Pimenta Poderosa",
+    "granas": 2,
+    "effect": "portions",
+    "shortcutSeconds": 0,
+    "bonusPercent": 12,
+    "source": "Efeito: painel Temperos fornecido pelo responsável. Preço: balanceamento escolhido pelo responsável em 2026-10-09."
+  },
+  {
+    "id": "thyme",
+    "name": "Tomilho Acelerador",
+    "granas": 1,
+    "effect": "speed",
+    "shortcutSeconds": 3600,
+    "bonusPercent": 0,
+    "source": "Efeito: referência histórica de 2010-07-13 e painel fornecido. Preço: balanceamento preexistente do projeto."
+  },
+  {
+    "id": "thyme_ultra",
+    "name": "Tomilho Ultrarrápido",
+    "granas": 3,
+    "effect": "speed",
+    "shortcutSeconds": 21600,
+    "bonusPercent": 0,
+    "source": "Efeito: referência histórica de 2010-07-13 e painel fornecido. Preço: balanceamento preexistente do projeto."
+  },
+  {
+    "id": "instant",
+    "name": "Condimento Instantâneo",
+    "granas": 5,
+    "effect": "instant",
+    "shortcutSeconds": 0,
+    "bonusPercent": 0,
+    "source": "Efeito: painel Temperos fornecido. Preço: balanceamento preexistente do projeto."
+  },
+  {
+    "id": "sage",
+    "name": "Sálvia Salvadora",
+    "granas": 1,
+    "effect": "recover",
+    "shortcutSeconds": 0,
+    "bonusPercent": 0,
+    "source": "Efeito: painel Temperos fornecido. Preço: balanceamento preexistente do projeto."
+  }
+]

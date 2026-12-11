@@ -1,0 +1,67 @@
+{
+  "id": 3010000,
+  "classname": "mafia_door",
+  "name": "Porta Máfia",
+  "type": 2,
+  "kind": "door",
+  "priceGold": 1300,
+  "purchasable": true,
+  "legacyClassName": "Door",
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 176,
+  "parts": [
+    {
+      "file": "mafia-door-art.png",
+      "width": 92,
+      "height": 218,
+      "left": -87,
+      "top": -179
+    }
+  ],
+  "wall_cutter_index": 0.85,
+  "door": {
+    "sourceRotation": 0,
+    "hinge": {
+      "x": 87,
+      "y": 179
+    },
+    "baseSlope": -0.5,
+    "motion": "swing",
+    "thickness": 4,
+    "leafHeight": 178.4,
+    "leafSpan": {
+      "left": 7,
+      "right": 87
+    },
+    "opening": {
+      "left": 7,
+      "right": 87,
+      "height": 176
+    }
+  },
+  "collectionId": "italy",
+  "collectionBadge": true,
+  "source": {
+    "collectionOrganization": {
+      "revision": "2026-11",
+      "reason": "Associação visual pelo conjunto documentado ou tema explícito do nome.",
+      "historicalExpansionConfirmed": false
+    },
+    "provisionalRules": {
+      "priceGold": {
+        "value": 1300,
+        "reason": "Era 1 (valor de teste). 1.300 é o preço da porta mais barata da loja."
+      }
+    },
+    "doorArt": {
+      "method": "Reconstrução com ImageGen. Folha exportada em 3× com base, inclinação e altura registradas na geometria da folha anterior.",
+      "master": "artes-geradas/porta-mafia/porta-mafia-master.png",
+      "sha256": "13ecd55699e5becf97cbd3467819cd15ef866520cadc0d0415a1e2e310963b6b",
+      "references": [
+        "game/public/assets/indoor/mafia_door.png"
+      ]
+    }
+  },
+  "textureResolution": 3
+}

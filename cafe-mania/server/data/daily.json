@@ -1,0 +1,79 @@
+{
+  "eligible": false,
+  "version": "2013-v1-local",
+  "calendar": "America/Fortaleza (UTC-03)",
+  "date": "2026-12-10",
+  "serverNow": 1796939555091,
+  "nextAt": 1796958000000,
+  "day": 1,
+  "credited": false,
+  "justGranted": false,
+  "reset": false,
+  "days": [
+    {
+      "day": 1,
+      "name": "caféOuros",
+      "kind": "gold",
+      "quantity": 100,
+      "saleGold": 0,
+      "provisional": true,
+      "source": "Tipo: captura 033, 31/07/2013. Quantidade 100: provisória do projeto."
+    },
+    {
+      "day": 2,
+      "name": "Sálvia Salvadora",
+      "kind": "spice",
+      "target": "sage",
+      "quantity": 1,
+      "saleGold": 0,
+      "provisional": true,
+      "source": "Tipo: captura 033, 31/07/2013. Quantidade 1: provisória; legenda 2014 também mostra 1 Sálvia."
+    },
+    {
+      "day": 3,
+      "name": "Carga Pequena",
+      "kind": "energy",
+      "quantity": 50,
+      "saleGold": 0,
+      "provisional": true,
+      "source": "Tipo: captura 033, 31/07/2013. 50 energia legível em P142_03/2014; provisório para este ciclo de 2013."
+    },
+    {
+      "day": 4,
+      "name": "Pimenta Poderosa",
+      "kind": "spice",
+      "target": "pepper",
+      "quantity": 1,
+      "saleGold": 0,
+      "provisional": true,
+      "source": "Tipo: colher vermelha da captura 033, 31/07/2013. Quantidade 1: provisória do projeto."
+    },
+    {
+      "day": 5,
+      "name": "caféGrana",
+      "kind": "cash",
+      "quantity": 1,
+      "saleGold": 0,
+      "provisional": true,
+      "source": "Tipo: captura 033, 31/07/2013. Quantidade 1: provisória, não legível sob o visto."
+    },
+    {
+      "day": 6,
+      "name": "caféGrana",
+      "kind": "cash",
+      "quantity": 1,
+      "saleGold": 0,
+      "provisional": false,
+      "source": "Captura 033, 31/07/2013, dia Hoje e comprovante 1 caféGrana."
+    },
+    {
+      "day": 7,
+      "name": "caféGranas",
+      "kind": "cash",
+      "quantity": 2,
+      "saleGold": 0,
+      "provisional": false,
+      "source": "Captura 033, 31/07/2013: Dia 7 com caféGranas x2."
+    }
+  ]
+}

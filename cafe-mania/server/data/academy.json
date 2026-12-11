@@ -1,0 +1,171 @@
+{
+  "localObjectives": false,
+  "minLevel": 40,
+  "level": 1,
+  "countries": [
+    {
+      "id": "japao",
+      "name": "Japão",
+      "level": 40,
+      "chef": "Hiro Pudinawa",
+      "chefId": "hiro",
+      "restaurant": "Restaurante do Hiro",
+      "travel": false,
+      "utensil": {
+        "name": "Wok",
+        "plural": "Woks"
+      },
+      "color": "#c42a1f",
+      "flag": "japao",
+      "dishes": [
+        "sopa_miso",
+        "frango_teriyaki",
+        "sushi_pudinawa",
+        "mega_pudim"
+      ],
+      "book": false,
+      "unlocked": [],
+      "utensils": 0,
+      "purchasedUtensils": 0,
+      "maxUtensils": 4,
+      "busy": 0,
+      "nextPrice": 10000,
+      "done": false,
+      "current": true,
+      "chefCafeId": "hiro6032a6c1d4f"
+    },
+    {
+      "id": "espanha",
+      "name": "Espanha",
+      "level": 50,
+      "chef": "Manolo Pudinez",
+      "chefId": "manolo",
+      "restaurant": "La Taberna de Manolo",
+      "travel": true,
+      "utensil": {
+        "name": "Paellera",
+        "plural": "Paelleras"
+      },
+      "color": "#8e1f5c",
+      "flag": "espanha",
+      "dishes": [
+        "gazpacho",
+        "fideua_mariscos",
+        "tortilla",
+        "churros"
+      ],
+      "book": false,
+      "unlocked": [],
+      "utensils": 0,
+      "purchasedUtensils": 0,
+      "maxUtensils": 4,
+      "busy": 0,
+      "nextPrice": 10000,
+      "done": false,
+      "current": false,
+      "chefCafeId": "manolo6fe230026"
+    },
+    {
+      "id": "eua",
+      "name": "EUA",
+      "level": 60,
+      "chef": "Jack Puddingman",
+      "chefId": "jack",
+      "restaurant": "Academia de Jack Puddingman",
+      "travel": true,
+      "utensil": {
+        "name": "Grill",
+        "plural": "Grills"
+      },
+      "color": "#1795b8",
+      "flag": "eua",
+      "dishes": [
+        "batata_recheada",
+        "frango_especial_papa",
+        "bbq_baby_beef",
+        "brownie_nozes"
+      ],
+      "book": false,
+      "unlocked": [],
+      "utensils": 0,
+      "purchasedUtensils": 0,
+      "maxUtensils": 4,
+      "busy": 0,
+      "nextPrice": 10000,
+      "done": false,
+      "current": false,
+      "chefCafeId": "jackca5606cdcd4"
+    },
+    {
+      "id": "franca",
+      "name": "França",
+      "level": 70,
+      "chef": "Pierre le Poudin",
+      "chefId": "pierre",
+      "restaurant": "Bistrô de Le Poudin",
+      "travel": true,
+      "utensil": {
+        "name": "Frigideira de Cobre",
+        "plural": "Frigideiras de Cobre"
+      },
+      "color": "#2457b8",
+      "flag": "franca",
+      "dishes": [
+        "sufle_queijo",
+        "bife_bourguignon",
+        "ratatouille",
+        "crepe_suzette"
+      ],
+      "book": false,
+      "unlocked": [],
+      "utensils": 0,
+      "purchasedUtensils": 0,
+      "maxUtensils": 4,
+      "busy": 0,
+      "nextPrice": 10000,
+      "done": false,
+      "current": false,
+      "chefCafeId": "pierred38fb9eaf"
+    }
+  ],
+  "items": {},
+  "travelItems": [
+    {
+      "id": "bag",
+      "name": "Bagagem",
+      "art": "mala"
+    },
+    {
+      "id": "passport",
+      "name": "Passaporte",
+      "art": "passaporte"
+    },
+    {
+      "id": "ticket",
+      "name": "Passagem",
+      "art": "passagem"
+    }
+  ],
+  "travelSkipCash": 4,
+  "maxUtensils": 4,
+  "mission": {
+    "id": "jp-convite",
+    "country": "japao",
+    "speaker": "chef",
+    "title": "Academia Internacional",
+    "text": "Konnichiwa! Sou Hiro Pudinawa, da Academia Internacional de Culinária. Venha dar a volta ao mundo e destravar livros de receitas especiais. A primeira parada é o meu restaurante, no Japão!",
+    "hint": "A Academia abre no nível 40. Os pratos especiais gastam Suprimentos e 1 de energia.",
+    "scene": "travel",
+    "unlocks": [
+      "supply_delivery"
+    ],
+    "prizes": [],
+    "number": 1,
+    "open": false,
+    "ready": false,
+    "goals": []
+  },
+  "missionCount": 29,
+  "completed": 0,
+  "claimed": []
+}

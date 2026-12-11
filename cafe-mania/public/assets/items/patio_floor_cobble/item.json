@@ -1,0 +1,58 @@
+{
+  "id": 9200026,
+  "classname": "patio_floor_cobble",
+  "name": "Paralelepípedos",
+  "type": 0,
+  "kind": "decor",
+  "priceGold": 60,
+  "purchasable": true,
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 0,
+  "textureResolution": 3,
+  "parts": [
+    {
+      "file": "tile-hd3.png",
+      "width": 164,
+      "height": 84,
+      "left": -82,
+      "top": -2
+    }
+  ],
+  "source": {
+    "batch": "patio-set-2026-11-02",
+    "reference": "tools/patio-set/references/user-sheet.jpg",
+    "referenceSha256": "e2d2706487e00e473c1cadba7eb165614206e97816f19b893cda8d8df738bc2b",
+    "referenceCrop": [
+      30,
+      1129,
+      175,
+      1211
+    ],
+    "method": "Reconstrução individual ImageGen baseada na prancha histórica do Pátio; não é PNG original recuperado.",
+    "prompts": "tools/patio-set/pieces.json",
+    "theme": "Pátio; uso dentro e fora do café permitido.",
+    "name": "Nome legível na prancha do conjunto.",
+    "provisionalRules": {
+      "priceGold": {
+        "value": 60,
+        "reason": "Preço provisório do projeto; a prancha não mostra preço."
+      }
+    },
+    "views": {},
+    "planeCrop": [
+      0,
+      0,
+      500,
+      500
+    ],
+    "projection": "Plano ImageGen convertido em 2:1, tile 160×80, margem de cobertura 2 px; resolução física 3×.",
+    "collectionOrganization": {
+      "revision": "2026-11",
+      "reason": "Conjunto Pátio documentado em docs/fontes/patio-conjunto-original.md.",
+      "historicalExpansionConfirmed": false
+    }
+  },
+  "collectionId": "garden",
+  "collectionBadge": true
+}

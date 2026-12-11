@@ -1,0 +1,3359 @@
+{
+  "version": 1,
+  "maxSize": 192,
+  "items": {
+    "acervo_chair_50_red": {
+      "file": "acervo_chair_50_red-2c1457ae4222.webp",
+      "width": 142,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "639571bf124d9fa567f73539d6ebedbde48429e2bfafa79e35d4b842df2e1ad7"
+    },
+    "acervo_chair_yellow_black": {
+      "file": "acervo_chair_yellow_black-877461cd74d0.webp",
+      "width": 192,
+      "height": 175,
+      "rotation": 0,
+      "sourceHash": "340b8fe81f6c6d43fbdcddd55c6b9cf2f66e4437270b45b4e90a2bd820f9f320"
+    },
+    "acervo_counter_50": {
+      "file": "acervo_counter_50-d498d4c84457.webp",
+      "width": 192,
+      "height": 131,
+      "rotation": 0,
+      "sourceHash": "cf345df7397fe4432784140187ee5151ec4bab642462bd761c6fcc8a5abf3b19"
+    },
+    "acervo_counter_italy": {
+      "file": "acervo_counter_italy-b2ed1cf443b1.webp",
+      "width": 192,
+      "height": 131,
+      "rotation": 0,
+      "sourceHash": "4fa5a1ec49c3a35a0130a55376e5435a1de77072f314f59d413765694d0bb61a"
+    },
+    "acervo_lote02_chair_italy_green": {
+      "file": "acervo_lote02_chair_italy_green-378efe0d5398.webp",
+      "width": 120,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "21fa1deb606dd8f5d07a396a8c4ea8441f242c8c114a7f1d62e41c6e3bcc513c"
+    },
+    "acervo_lote02_chair_italy_red": {
+      "file": "acervo_lote02_chair_italy_red-a5a2fcb5e76e.webp",
+      "width": 121,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6981f9af7407f9ea763e1c1bdc8a3a7cc933cda0f99f06702ae37278da21be1c"
+    },
+    "acervo_lote02_table_italian_red": {
+      "file": "acervo_lote02_table_italian_red-e9b08fddd3ae.webp",
+      "width": 192,
+      "height": 130,
+      "rotation": 0,
+      "sourceHash": "1ff1046583b289f298eff6dc5406118b11d52294993aa49cfc818278de813c1a"
+    },
+    "acervo_lote02_table_italy_green_check": {
+      "file": "acervo_lote02_table_italy_green_check-084b1580bc07.webp",
+      "width": 192,
+      "height": 172,
+      "rotation": 0,
+      "sourceHash": "524667d8d9455c5c28a5955d74689884592e90e315fb6816464532569f4761d1"
+    },
+    "acervo_lote02_table_italy_red_check": {
+      "file": "acervo_lote02_table_italy_red_check-e5580c8d737f.webp",
+      "width": 192,
+      "height": 171,
+      "rotation": 0,
+      "sourceHash": "234bd73a57946c91d2197c8655ea56e6b5d5c2801b42cd555044e1cd3341ed02"
+    },
+    "acervo_stove_black_red": {
+      "file": "acervo_stove_black_red-697718926d7d.webp",
+      "width": 192,
+      "height": 134,
+      "rotation": 1,
+      "sourceHash": "1e527795015ae2984752495084127f4a71127675f17807f28ce928d650b4e104"
+    },
+    "acervo_stove_futuristic": {
+      "file": "acervo_stove_futuristic-56f1dd63ec22.webp",
+      "width": 192,
+      "height": 128,
+      "rotation": 1,
+      "sourceHash": "11716ea4733799de384ff9678852cccc1ea34aee16e11712b0cb843bffd7204c"
+    },
+    "acervo_stove_gift": {
+      "file": "acervo_stove_gift-49d127202b21.webp",
+      "width": 192,
+      "height": 140,
+      "rotation": 0,
+      "sourceHash": "4df52afb12a5152c1139aa42b76ce54c9c779ac8e36d3f7c71ca3e17415df2e1"
+    },
+    "acervo_stove_red_gold": {
+      "file": "acervo_stove_red_gold-a8ac8979b616.webp",
+      "width": 192,
+      "height": 146,
+      "rotation": 0,
+      "sourceHash": "6b1c3d3d09da8eacbe0981792fa73bd4a1f04a651635c045e42701b6fb1a9a1d"
+    },
+    "acervo_stove_silver_garland": {
+      "file": "acervo_stove_silver_garland-fec7e19de49f.webp",
+      "width": 192,
+      "height": 151,
+      "rotation": 0,
+      "sourceHash": "9cf8507839b516ae154ff8479aec3bb31b9b8de8478aa7aa4353e2a64503c4ba"
+    },
+    "acervo_stove_silver_grill": {
+      "file": "acervo_stove_silver_grill-77412b0a133e.webp",
+      "width": 192,
+      "height": 134,
+      "rotation": 0,
+      "sourceHash": "b49d43e673f2eb63b0e9aff7a55b9633f1bf7afed9508c712186d14dfee0439c"
+    },
+    "acervo_stove_white_gold": {
+      "file": "acervo_stove_white_gold-04aadd75bad0.webp",
+      "width": 192,
+      "height": 138,
+      "rotation": 0,
+      "sourceHash": "dd0e3dc5083e3915dac44e4a1ebeb36d5e5e830ccaa41bfb5483470033973fa6"
+    },
+    "acervo_table_50_red": {
+      "file": "acervo_table_50_red-24ffb0cfe531.webp",
+      "width": 192,
+      "height": 152,
+      "rotation": 0,
+      "sourceHash": "97eed0c4feca8237de961fa3c9b174c3b374919582dd53e692028c199edbaf03"
+    },
+    "acervo_table_50_round": {
+      "file": "acervo_table_50_round-674b9a71fe8c.webp",
+      "width": 192,
+      "height": 141,
+      "rotation": 0,
+      "sourceHash": "259f9f12e3b143e1d8d67db89703f50e5bc604599a506ce8c1bdefdd35cb14e0"
+    },
+    "achievement_panel": {
+      "file": "achievement_panel-c5a545a568ef.webp",
+      "width": 95,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8cfc557ffbb018d760639834b1e75cc738ca8d127c5dda1ef8455e21524eaa18"
+    },
+    "basic_window": {
+      "file": "basic_window-4126a3524869.webp",
+      "width": 104,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "be3ab2177b52226d06028350fe2aa97916b3b6770e6742e50dfee4ed85bf81c8"
+    },
+    "behance_ace_door": {
+      "file": "behance_ace_door-f5a8227456f0.webp",
+      "width": 77,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "fe3a336518952886c7347bec87aa40975bb8e559f929af5180747a69c887563b"
+    },
+    "behance_beads_door": {
+      "file": "behance_beads_door-6903e06d8305.webp",
+      "width": 82,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c8d17ab73eecff8740254e09210314c7080c8b346eb84c2f38f42308abe492be"
+    },
+    "behance_christmas_door": {
+      "file": "behance_christmas_door-2af97b22acb2.webp",
+      "width": 77,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "4fed9741a4b3fbac9bf61ce9d2bd6f4f0dc5baadccab8936fcab7015b9a04c43"
+    },
+    "behance_christmas_window": {
+      "file": "behance_christmas_window-f8d39c28022d.webp",
+      "width": 94,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3a3cacfa9f56fe91743dbf86af2773152c87a43fc911002a979fa5746d4a5f7f"
+    },
+    "behance_decor_beach_pineapple": {
+      "file": "behance_decor_beach_pineapple-96a9c77acf63.webp",
+      "width": 192,
+      "height": 145,
+      "rotation": 0,
+      "sourceHash": "d04d03e85ed6fc15b852e2dee154563b417e181e33c52b6f9b37fd614564ce9c"
+    },
+    "behance_decor_candle_sconce": {
+      "file": "behance_decor_candle_sconce-5f613221412d.webp",
+      "width": 192,
+      "height": 185,
+      "rotation": 0,
+      "sourceHash": "b49ee1826dc9b5126537a11846e8f61f8964868418cf826b36654863fb1dee55"
+    },
+    "behance_decor_christmas_brick_fireplace": {
+      "file": "behance_decor_christmas_brick_fireplace-e71f738a13fc.webp",
+      "width": 147,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9d4a5c7ee66b3b8ce3c4f492e34b8e244e4b65f7bbc416f36b0187035fdfff3e"
+    },
+    "behance_decor_christmas_fence": {
+      "file": "behance_decor_christmas_fence-2dbbb5887c35.webp",
+      "width": 192,
+      "height": 152,
+      "rotation": 0,
+      "sourceHash": "33db40a53f00fd9435527a68fde27a25842712c31005b7f6fac68957fe4b5193"
+    },
+    "behance_decor_christmas_santa_fireplace": {
+      "file": "behance_decor_christmas_santa_fireplace-1c1d9db13796.webp",
+      "width": 144,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "1fd98697570b63fcb00e3253dd5cb14fc21fc9f6b4a9342fdd8edca51f1858c5"
+    },
+    "behance_decor_christmas_snowglobe": {
+      "file": "behance_decor_christmas_snowglobe-a2521d8f19f1.webp",
+      "width": 137,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ff933893335476fdb20b102c82e894e1ef9e13bf64327abc856927a9bbf6eb6a"
+    },
+    "behance_decor_christmas_snowman": {
+      "file": "behance_decor_christmas_snowman-952f8b91b982.webp",
+      "width": 192,
+      "height": 157,
+      "rotation": 0,
+      "sourceHash": "de75e5767bcc5953542f83f598e797bd677e4487e68cf904834c136ae3e9f707"
+    },
+    "behance_decor_christmas_stall": {
+      "file": "behance_decor_christmas_stall-e127e99a2718.webp",
+      "width": 170,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "24caa7d059b9e8f6fc27a65f1af0603f77f00a42349192eb2025de154b36e3fb"
+    },
+    "behance_decor_christmas_train": {
+      "file": "behance_decor_christmas_train-3be8d40b153b.webp",
+      "width": 185,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9e71b75807459decbd525a84891ea410fab123f7300709d0e2274aa578597971"
+    },
+    "behance_decor_christmas_tree": {
+      "file": "behance_decor_christmas_tree-02c801440f34.webp",
+      "width": 140,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "22fe55027d55ee5de0fefa227c7a990cff44c5713bd4f90b5046a15a4c1ef181"
+    },
+    "behance_decor_cinema_barrier": {
+      "file": "behance_decor_cinema_barrier-477671668418.webp",
+      "width": 192,
+      "height": 180,
+      "rotation": 0,
+      "sourceHash": "0e911cefc8c45d82583d70dc5cd5f292b6cc1ef8692b76665f49b1ead1ebc054"
+    },
+    "behance_decor_cinema_camera": {
+      "file": "behance_decor_cinema_camera-67ca39adc5bd.webp",
+      "width": 90,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ef7452dfe0f1b38e47f4c96577a78bd3a2de72dd9b1b3790f8bddadc18964c14"
+    },
+    "behance_decor_easter_casement_window": {
+      "file": "behance_decor_easter_casement_window-2b82d02385aa.webp",
+      "width": 166,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "62c11783fb9b6810456359c1c9d193fa4120fa519c2da75dc751009220fed09b"
+    },
+    "behance_decor_easter_curtain_door": {
+      "file": "behance_decor_easter_curtain_door-a4be5a818b98.webp",
+      "width": 76,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b6b5f6b439870434543749fcde169fc403d625dc7249f7eac2ceff3b505bd919"
+    },
+    "behance_decor_easter_curtain_window": {
+      "file": "behance_decor_easter_curtain_window-b4ec23495447.webp",
+      "width": 108,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a256ad83b7a4d6d7778e5ea6aa7c2e32e5ce0152b7e63e274c415f00f060c936"
+    },
+    "behance_decor_easter_egg_tree": {
+      "file": "behance_decor_easter_egg_tree-0d7bb5c9e9d3.webp",
+      "width": 159,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "1077998f1b88261d9b303a07026be3d3094dda5054f4a714a0e6e22334761078"
+    },
+    "behance_decor_easter_flower_door": {
+      "file": "behance_decor_easter_flower_door-8ccf643437da.webp",
+      "width": 77,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8b031dede18331bc9e0a09246ffaee01380c25cdf349c8d9faa13259861d6766"
+    },
+    "behance_decor_easter_garden_cart": {
+      "file": "behance_decor_easter_garden_cart-fa75e9c9832e.webp",
+      "width": 192,
+      "height": 171,
+      "rotation": 1,
+      "sourceHash": "f59da32a7530796473d68664f4ad95b61524cf6b74990d4276fcdb8940dda741"
+    },
+    "behance_decor_easter_hay_bale": {
+      "file": "behance_decor_easter_hay_bale-14bf0f1f9450.webp",
+      "width": 180,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ef874757a8288d3c0882422f52e503aed61b9a23486068b9ee428f5724690fcc"
+    },
+    "behance_decor_easter_rabbit_fireplace": {
+      "file": "behance_decor_easter_rabbit_fireplace-9210182c09ca.webp",
+      "width": 159,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "6eebc0232f4d7fdc1d239cfecf963411190f692c35ed35ae1aa145ab426e822c"
+    },
+    "behance_decor_easter_rabbit_planter": {
+      "file": "behance_decor_easter_rabbit_planter-6860336e4191.webp",
+      "width": 192,
+      "height": 174,
+      "rotation": 1,
+      "sourceHash": "857cfbd356595db8b8520738dc68439445e8b4fb9f928b3b02d74733c71cf627"
+    },
+    "behance_decor_easter_rustic_door": {
+      "file": "behance_decor_easter_rustic_door-b5488bae0143.webp",
+      "width": 79,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "318ce9bc2897d124a92a5d3e91577d1e66a9cc22b2f4749e2100f5107116d9ec"
+    },
+    "behance_decor_egypt_anubis": {
+      "file": "behance_decor_egypt_anubis-f2a9841ceb37.webp",
+      "width": 90,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "a1a0cb31e626b767a1b89fabdb0f0f62972d250259a94e08e4e8dc91c016da37"
+    },
+    "behance_decor_egypt_gold_statue": {
+      "file": "behance_decor_egypt_gold_statue-bc3cb6fd4931.webp",
+      "width": 73,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b0640ebad07af6ee0500a68fc89598432ad2b9152607e0a4cc8dac2bee8d6c76"
+    },
+    "behance_decor_egypt_horus_panel": {
+      "file": "behance_decor_egypt_horus_panel-5e50260ed983.webp",
+      "width": 115,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "54177aa2853b70feb3edcb37b09183c185f823f07c42958a8204e5af252bbf5c"
+    },
+    "behance_decor_egypt_obelisk": {
+      "file": "behance_decor_egypt_obelisk-8d0ce1a9a389.webp",
+      "width": 112,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9afac1e88f9df1966e82b6b4736f7aae69d07c281bcbbe324b02398cd404c27f"
+    },
+    "behance_decor_egypt_sarcophagus": {
+      "file": "behance_decor_egypt_sarcophagus-de63ce8857ae.webp",
+      "width": 86,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3d32c4cbb3332dc917f099ddf60146d382e8312654b65e223fef5cb2296a5a6e"
+    },
+    "behance_decor_fox_statue": {
+      "file": "behance_decor_fox_statue-7db5a3ac2dc1.webp",
+      "width": 123,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "40c8f7fe3431b59e4fd49fd106551ff4ddc306ca6a3e8d897e32eaafdb841a3d"
+    },
+    "behance_decor_gold_candelabrum": {
+      "file": "behance_decor_gold_candelabrum-72ff6a0b8d6c.webp",
+      "width": 123,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9903e1c8ea3119a9c887fe44175daa579b1dfa4d0fd4d8c9e7047c063523e4f0"
+    },
+    "behance_decor_guardian_bell": {
+      "file": "behance_decor_guardian_bell-758726ffc19c.webp",
+      "width": 147,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "fb8793e1905e8b4d344358b0a2d0b20775c12a630585e574c93bc76e85df19f7"
+    },
+    "behance_decor_italia_menu_board": {
+      "file": "behance_decor_italia_menu_board-ac44551ed091.webp",
+      "width": 106,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "aec66ad8714d743789e1f62aeb171018bd1c34748d4fd13751f01b432e8cdd35"
+    },
+    "behance_decor_italia_sign_window": {
+      "file": "behance_decor_italia_sign_window-c3dba5ed971a.webp",
+      "width": 136,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a7cc5f064f075689e599fd0f7bfc1b0a26c2877fec5a6590e9226d14d5f65fc4"
+    },
+    "behance_decor_italia_wall_lantern": {
+      "file": "behance_decor_italia_wall_lantern-6294ac779e97.webp",
+      "width": 106,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "468a3c01a7cba1380b9e55d80437dbefe7892f8d8d4582c7cb3faf25f325b4a5"
+    },
+    "behance_decor_lucky_cat_gold": {
+      "file": "behance_decor_lucky_cat_gold-edf205d434fb.webp",
+      "width": 142,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "07306439901a503ef388518cc43641576b683b6054fc9a8193bee5a2d1ceca8a"
+    },
+    "behance_decor_lucky_cat_white": {
+      "file": "behance_decor_lucky_cat_white-611391e2718e.webp",
+      "width": 142,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "32ba55d90ae7745bf2ae77f4825c73a78d5367fa64606be74f9c9a1d56d4012c"
+    },
+    "behance_decor_medieval_eagle_banner": {
+      "file": "behance_decor_medieval_eagle_banner-c41a975bc00b.webp",
+      "width": 104,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "93ca787fc403d71afea3b6464fa9c09ed67713a67b1216bf4285a58aa4e95c81"
+    },
+    "behance_decor_medieval_knight_picture": {
+      "file": "behance_decor_medieval_knight_picture-62973b71ae61.webp",
+      "width": 99,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8922f6918b6988f5be85603553e001a40c95bbf51a72c0931bb0592e081cb9be"
+    },
+    "behance_decor_medieval_night_window": {
+      "file": "behance_decor_medieval_night_window-9357eef36c8b.webp",
+      "width": 126,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5fef4848700679378c63824a8d7603890ae0fd1d9fa0dcb04b9ba0a3e82e7e8b"
+    },
+    "behance_decor_medieval_purple_mask": {
+      "file": "behance_decor_medieval_purple_mask-eb6445a7958e.webp",
+      "width": 112,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ab98d34d565bb3f628179d5e22f098896b3c47cd367ea25031eefa7aa8fbcb31"
+    },
+    "behance_decor_medieval_red_dragon": {
+      "file": "behance_decor_medieval_red_dragon-a89ed677fbd6.webp",
+      "width": 160,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "1aa6d53525ccdf9c356f6ab73cab047bdd8110d3ba3ce8fb8d2e5f6337e316ce"
+    },
+    "behance_decor_medieval_spoon_shield": {
+      "file": "behance_decor_medieval_spoon_shield-91c0f143a2c8.webp",
+      "width": 135,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "518196ae5d3502586094ecddb39c0e20949cd5bf85bb6b15ac3d26a4ba7bb2b9"
+    },
+    "behance_decor_medieval_sun_window": {
+      "file": "behance_decor_medieval_sun_window-f9e2a30a34b2.webp",
+      "width": 116,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b5254b7c0e5f7a033aed8a1289a78f75b1e9865ad97ec03c803ac8611add22ac"
+    },
+    "behance_decor_medieval_target": {
+      "file": "behance_decor_medieval_target-91d30e84f9c9.webp",
+      "width": 102,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "def24a6a5a826ea5abe9ecc31b3d1eca6b0b0aa20b4dabd21b906d770a95f857"
+    },
+    "behance_decor_medieval_unicorn": {
+      "file": "behance_decor_medieval_unicorn-cefe86828465.webp",
+      "width": 192,
+      "height": 173,
+      "rotation": 1,
+      "sourceHash": "c5b62df4a48d9695cacaa4f32dcf94334aee26ec4c4f571c9f975d192f90a0ba"
+    },
+    "behance_decor_mexico_bottle_shelf": {
+      "file": "behance_decor_mexico_bottle_shelf-848fc7ddabdf.webp",
+      "width": 192,
+      "height": 175,
+      "rotation": 0,
+      "sourceHash": "ad29c3850c8775cae5eea11ac4e9f0c40a81881983d4b896b16cbde7a6e43a47"
+    },
+    "behance_decor_mexico_chili_garland": {
+      "file": "behance_decor_mexico_chili_garland-9eca88af5f6f.webp",
+      "width": 54,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3ec60387efe550afb916b528b6db59866ecdecb1340628b21fb8f37623108d91"
+    },
+    "behance_decor_mexico_papel_picado": {
+      "file": "behance_decor_mexico_papel_picado-ecf2e0d480dc.webp",
+      "width": 192,
+      "height": 128,
+      "rotation": 0,
+      "sourceHash": "079d6f55ecbceac9ceac69d5b5665a0f87238d057ae8137e293e8cd77ac5c69d"
+    },
+    "behance_decor_mexico_pinata": {
+      "file": "behance_decor_mexico_pinata-6e7cf19d68de.webp",
+      "width": 115,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3b9655780e4afa76d7ab76f97edf870432444efcb6e36068e8551e9e5ac5b220"
+    },
+    "behance_decor_mexico_well": {
+      "file": "behance_decor_mexico_well-3ca5427f052f.webp",
+      "width": 107,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8b408deb5505ca1a0d68e401de7b1e94ab8b2e8af6d085372e91dc6b34ab095b"
+    },
+    "behance_decor_musketeer_cherry_tree": {
+      "file": "behance_decor_musketeer_cherry_tree-30746b0ce35a.webp",
+      "width": 192,
+      "height": 186,
+      "rotation": 0,
+      "sourceHash": "2aea3163f435478165357166e0d7c4abc3fc9147787a4833656ad4dc1641a488"
+    },
+    "behance_decor_musketeer_gargoyle": {
+      "file": "behance_decor_musketeer_gargoyle-de09d5daf53b.webp",
+      "width": 133,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5a127752250f75f12d4f3462070488999b272c1b9b02238b62827ac20fe3ba98"
+    },
+    "behance_decor_musketeer_lamp": {
+      "file": "behance_decor_musketeer_lamp-cb9b36299d40.webp",
+      "width": 46,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "39ba9ac27072a8787118c98d7bd2b6d5f515afc13d65cd70305cd01cb3ca88fa"
+    },
+    "behance_decor_musketeer_landscape_picture": {
+      "file": "behance_decor_musketeer_landscape_picture-02c665991911.webp",
+      "width": 108,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "19a16fe04ec40c84864e71895b09526e6c049e8f7c8ee1d57bea13e7c3c89ed6"
+    },
+    "behance_decor_musketeer_purple_window": {
+      "file": "behance_decor_musketeer_purple_window-f13ac523bd8a.webp",
+      "width": 99,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c0b7791c43c45dd98e305478e8e2ea125ae2339a8736eeec027f5e1c4057253d"
+    },
+    "behance_decor_musketeer_riverside_picture": {
+      "file": "behance_decor_musketeer_riverside_picture-65d420636c31.webp",
+      "width": 192,
+      "height": 185,
+      "rotation": 0,
+      "sourceHash": "fa92cba72093632a24ec2af47efc322030b91f27afafc603f8b0a81f9185f723"
+    },
+    "behance_decor_musketeer_round_tree": {
+      "file": "behance_decor_musketeer_round_tree-b0f080b8c79c.webp",
+      "width": 161,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "0f84e1233893328d3598c6ec8d9a2338cad76d02d05c66a8b518bb680c78e16f"
+    },
+    "behance_decor_musketeer_stone_statue": {
+      "file": "behance_decor_musketeer_stone_statue-b603f130494d.webp",
+      "width": 100,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "428b3fe391a47436153d797c35e9a853f197873f414bb9704f39389d1dec0f5a"
+    },
+    "behance_decor_musketeer_wine_rack": {
+      "file": "behance_decor_musketeer_wine_rack-bbc0c18fd63c.webp",
+      "width": 144,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "d3849399cafb7ae31679da2b2bb2ee337c7e8d6e130ff11630100e0ba8a8bb7b"
+    },
+    "behance_decor_octagonal_mirror": {
+      "file": "behance_decor_octagonal_mirror-ca4419fa26f6.webp",
+      "width": 105,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "aa27e113f7189f7f6c8b651e0f358e9e96d96f511a84ee74be0a8878b3ebf4af"
+    },
+    "behance_decor_oriental_cabinet": {
+      "file": "behance_decor_oriental_cabinet-feac53c82329.webp",
+      "width": 138,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "2e65ab9530c154e59b8f023d59bc88250a6797f5f792716df6f2f664f8a2138a"
+    },
+    "behance_decor_oriental_mailbox": {
+      "file": "behance_decor_oriental_mailbox-7d76279aa40e.webp",
+      "width": 118,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "49e1608da1e24115f198479ca8ac6f3235893aef12bdaa4aad763645ed32bf53"
+    },
+    "behance_decor_paris_cherub_fountain": {
+      "file": "behance_decor_paris_cherub_fountain-bf23a639c20c.webp",
+      "width": 169,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "91db10144a3cb8660bbfdf472efab4d6ab50f6d687a441ad25a399c6c8380236"
+    },
+    "behance_decor_paris_porcelain_vase": {
+      "file": "behance_decor_paris_porcelain_vase-1fb2c831ebbe.webp",
+      "width": 83,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b378ca7ba4580a8f2e2f49ac8f64943a538a67078a4047eff3f039ac04f104a8"
+    },
+    "behance_decor_party_balloons": {
+      "file": "behance_decor_party_balloons-bd1056eea8bf.webp",
+      "width": 110,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "4ee8909c312bb02ff52e1fe12fa3061797e9f8b11b2bd7998ef7883415f1d894"
+    },
+    "behance_decor_party_cupcake": {
+      "file": "behance_decor_party_cupcake-27215c7728e9.webp",
+      "width": 144,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "49c2831c292ba481de8f09e86dd3dea33854374c6207163abde541f4a7fc1c5c"
+    },
+    "behance_decor_party_gift": {
+      "file": "behance_decor_party_gift-242a3c7be2bd.webp",
+      "width": 192,
+      "height": 149,
+      "rotation": 0,
+      "sourceHash": "d378b296366dad71f2904c89d139bc136aa1fffe7c1a912b0b98494cdc144c5a"
+    },
+    "behance_decor_party_hat": {
+      "file": "behance_decor_party_hat-8ab06275bff1.webp",
+      "width": 142,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "da024085145213801b37b3952a196cea75c9d09680c09080b76c049d7a170d21"
+    },
+    "behance_decor_party_round_gift": {
+      "file": "behance_decor_party_round_gift-af0455802db7.webp",
+      "width": 175,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "0b703c1091524ddf210d06e68bbae001d406a9f8b3c7f3b51f2bc5836725b4df"
+    },
+    "behance_decor_pharaoh_mask": {
+      "file": "behance_decor_pharaoh_mask-aaf31a55eef7.webp",
+      "width": 137,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6af45018d3b94e54bfe7106a2e1bcc762538cda93833ccbbf3f4da78d0c5970f"
+    },
+    "behance_decor_shoji_screen": {
+      "file": "behance_decor_shoji_screen-1d5062c2bb32.webp",
+      "width": 54,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6babfc4a22e7abe0a907b15202be13d385f410bf9115d4f5ae6cadc8eefe8f25"
+    },
+    "behance_decor_spain_bull_sign": {
+      "file": "behance_decor_spain_bull_sign-37f41def32ae.webp",
+      "width": 176,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "7c9be846626a5752597a222c80bad19a60e74656f66ecc7d0ac1851364180d2f"
+    },
+    "behance_decor_spain_candle_pedestal": {
+      "file": "behance_decor_spain_candle_pedestal-ec0ddd851fb3.webp",
+      "width": 148,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "99c0f831fc0dbc868567f6dce8fd21855624837cbd840689694cdcb7bf4145af"
+    },
+    "behance_decor_spain_fans": {
+      "file": "behance_decor_spain_fans-e01bb31bd4e9.webp",
+      "width": 192,
+      "height": 190,
+      "rotation": 0,
+      "sourceHash": "2d0c84ddd0cdd97b18c27520bb9fdc6f313d7d643e2c6b734d0913ea481e19a8"
+    },
+    "behance_decor_spain_hanging_pots": {
+      "file": "behance_decor_spain_hanging_pots-692c2bd136d0.webp",
+      "width": 147,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "472a0a2fccd3fe1d05481e9d8de90075440855925686c5daf255e3cfdd00da15"
+    },
+    "behance_decor_stage_case": {
+      "file": "behance_decor_stage_case-16e2a13c10f1.webp",
+      "width": 192,
+      "height": 145,
+      "rotation": 0,
+      "sourceHash": "91f2bafd98bdbe047db240d897f22c5b16294050e8ca4679beccda928e4082ce"
+    },
+    "behance_decor_stone_well": {
+      "file": "behance_decor_stone_well-dc80fa3daf22.webp",
+      "width": 115,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "bcb6c48d75e8f1f4beab5e69023a3430fb1798d80cd23b458c269d6d64791168"
+    },
+    "behance_decor_vegas_chips": {
+      "file": "behance_decor_vegas_chips-6daf46e1429a.webp",
+      "width": 152,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c4424846c88bfceff3e21184e3ef3dee91321382f411bb144ae82b9bf9ea3ba4"
+    },
+    "behance_decor_vegas_diamond_tree": {
+      "file": "behance_decor_vegas_diamond_tree-90a9f819e59f.webp",
+      "width": 182,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "22027e0f032f7904025103c584481963097e2caea0cb962813fabe250239ac7b"
+    },
+    "behance_decor_vegas_dice": {
+      "file": "behance_decor_vegas_dice-1ca7f9bbe6d1.webp",
+      "width": 192,
+      "height": 171,
+      "rotation": 0,
+      "sourceHash": "697e357176bcf81b90d2fba282e3557752644a9f19a7ba9f4654307e592fa851"
+    },
+    "behance_decor_vegas_roulette": {
+      "file": "behance_decor_vegas_roulette-b21ae084e9f1.webp",
+      "width": 192,
+      "height": 175,
+      "rotation": 0,
+      "sourceHash": "dd06059ae136f543fbcd2af6e814809f782e59d47fd8951a27643e2e8408d15a"
+    },
+    "behance_decor_vegas_sign": {
+      "file": "behance_decor_vegas_sign-d2bcefa00e74.webp",
+      "width": 192,
+      "height": 148,
+      "rotation": 0,
+      "sourceHash": "e687339167e86489fbf54e83cec50b17107aeafdc7be0493a9400b11bb288278"
+    },
+    "behance_decor_wall_phone": {
+      "file": "behance_decor_wall_phone-701f4c607377.webp",
+      "width": 107,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c0cf8ed6d428fe242b056922dcea0f62756f061ff23d489326317ba8d9e6b40e"
+    },
+    "behance_decor_winged_cm_emblem": {
+      "file": "behance_decor_winged_cm_emblem-ec828431596a.webp",
+      "width": 141,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9a2c7914c94a982f8807a922ce430111e2fe4a23175e50b126d241007a7dcbcd"
+    },
+    "behance_decor_wood_crate": {
+      "file": "behance_decor_wood_crate-f1f83ec3ec50.webp",
+      "width": 185,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "18477c685526c894125bd61c5c0bc69e1dced2f55a62f7469ea7d200fcef8852"
+    },
+    "behance_decor_work_barrier": {
+      "file": "behance_decor_work_barrier-ac6f5f494cc5.webp",
+      "width": 192,
+      "height": 188,
+      "rotation": 0,
+      "sourceHash": "cc645365a7002aa855a1d18c7b52f8e4085fe3f0a3cbd62c782bdb93babfbc04"
+    },
+    "behance_egypt_door": {
+      "file": "behance_egypt_door-728499b9420e.webp",
+      "width": 76,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8bdd223cac9ede5a17ce692fc14fb0e26e7a9f6356e79b45a8178cddac63edd8"
+    },
+    "behance_egypt_window": {
+      "file": "behance_egypt_window-afe3d71d2799.webp",
+      "width": 100,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "575ae44e827d7b0bb8c220581f5ba5685ac847c7b652430ff7cb37fe13c12de7"
+    },
+    "behance_floor_balloons": {
+      "file": "behance_floor_balloons-3b74149e4ded.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "db0123d9b91226977d9d2b362b0b07c9e43f42fa290a4dca9c9ad7a41c696276"
+    },
+    "behance_floor_blue_tiles": {
+      "file": "behance_floor_blue_tiles-0702d32d3b4d.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "a2b19e09309f9bcc5f706e1f376db9a542bd8e8cc1073dbeeb7f44925ad2708b"
+    },
+    "behance_floor_cards": {
+      "file": "behance_floor_cards-f5ec033ff691.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "243a971a4b77c91539ec39259f82d5ad009d7b4c19cc0af982ca829e957b69e8"
+    },
+    "behance_floor_christmas": {
+      "file": "behance_floor_christmas-d559ff8e7340.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "a44aa7f125c69b84c3c864876a9cd68d11577f56f4f8367f93917802fba4f7af"
+    },
+    "behance_floor_circus": {
+      "file": "behance_floor_circus-8848f1aff1ce.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "cf8f02e1b0fc034c8c7eafd2d2a38ab28f7402394bc386232d0f915981b3f950"
+    },
+    "behance_floor_circus_deluxe": {
+      "file": "behance_floor_circus_deluxe-bd6e6579ff09.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "53e60aa606b559ee944dda895d8318c7ec45bf7d4449c02cbfba9337fd2f9ce8"
+    },
+    "behance_floor_classic": {
+      "file": "behance_floor_classic-4180a4cad23a.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "5bf3995562962db8eba13b6f4fbcbdf986b6269039dcb5a355f760afcca2b58c"
+    },
+    "behance_floor_confetti": {
+      "file": "behance_floor_confetti-ab7df5fa2552.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "9362bd2d4a818f20b6703025f4ce85fbe0a895f5754fc9f7a9f2d1535612d8c0"
+    },
+    "behance_floor_easter_grass": {
+      "file": "behance_floor_easter_grass-5fd25e2801d4.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "67eb83f7379e2667c896c052602f72622e45c61af8a231b4077319406447676c"
+    },
+    "behance_floor_easter_star": {
+      "file": "behance_floor_easter_star-b50ff6ef9666.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "fa0627b6c6cef70d2c1477528dafb1d2e1f3d3d125bb851c7a4d4d782366b16a"
+    },
+    "behance_floor_egypt": {
+      "file": "behance_floor_egypt-d7353b0d6101.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "42cd9cb6e3617a4f34b86d4a2e385df9189ccadd5bcd594919ad248996b3a051"
+    },
+    "behance_floor_games_checker": {
+      "file": "behance_floor_games_checker-cd7072e364a6.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "9bec9d977e0fc54557a29dd1a81e46b2873b10c25c4c5cb7e408ff1c7950fc10"
+    },
+    "behance_floor_games_grid": {
+      "file": "behance_floor_games_grid-c8fdae9c47bc.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "a68fe11eae8f9ccb8035ca38150bd934ad36ef0e836fc247d639d5be6d5ccb48"
+    },
+    "behance_floor_june_festival": {
+      "file": "behance_floor_june_festival-f060b81260de.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "3ff10f84e4443cd8195a12a1fc27c6c3038c02cb4d19eb7a1a5370857d51be6b"
+    },
+    "behance_floor_medieval_grass": {
+      "file": "behance_floor_medieval_grass-445f2b0c652f.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "6873aef29e044c202f3d0dd211cad3ab42f7a110f4f857aa1f9cde4972924bb8"
+    },
+    "behance_floor_medieval_stone": {
+      "file": "behance_floor_medieval_stone-5a6dc7b3734d.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "81f40cd93a69f08ca2bcbc82f0a3aad5a75a154d70139ff7852459be8e6e0ea3"
+    },
+    "behance_floor_mexico_talavera": {
+      "file": "behance_floor_mexico_talavera-c2c9487d9efb.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "ea18af9f27133d53356cc6865fda0a4abffb0bd88809627d5a178f6c2faeef75"
+    },
+    "behance_floor_mexico_terracotta": {
+      "file": "behance_floor_mexico_terracotta-2878f54cf3e3.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "1eb494dafa840cb761499b5e40f94cbcc39bd85b8270231b785cd85ab25a7343"
+    },
+    "behance_floor_musketeer_brown": {
+      "file": "behance_floor_musketeer_brown-70d2f71dff5f.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "3a11192894a7bd902a36bc1766b44b48e346d256f9c9b6d9203aad85ae95b904"
+    },
+    "behance_floor_musketeer_star": {
+      "file": "behance_floor_musketeer_star-2ae9a40c6f1b.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "0a859e45f6b277a11e27c3a2a3f2f14dca4a1d3ee6eeae271ba04b37d1cf9446"
+    },
+    "behance_floor_night": {
+      "file": "behance_floor_night-d02f29ee8a76.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "7ec1c72707295412980829df3a721c1ae12add26f91f5e7a267d8a6b7c9b1df1"
+    },
+    "behance_floor_oriental": {
+      "file": "behance_floor_oriental-4a7f3502755b.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "97ef6505ed01ce5ec2dede33a4887eac96a4588557504743de7668d222bd4385"
+    },
+    "behance_floor_paris_blue": {
+      "file": "behance_floor_paris_blue-a4bd4c4c929d.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "4ea1b29da6e42d46691edb5549056479ec999b3b3579e9c2c29863ed76d7c6a7"
+    },
+    "behance_floor_paris_brown": {
+      "file": "behance_floor_paris_brown-61c68e3e338f.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "f88a26f4e1e7c23f9361cb02175f9e881d2858efc3536b4df74a1d0a6b393e31"
+    },
+    "behance_floor_paris_star": {
+      "file": "behance_floor_paris_star-67a210594d07.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "53cb0bdebb70db6c57b88d97de61869e7d416e7ea1a219d4e374c04c0e9852fd"
+    },
+    "behance_floor_parquet": {
+      "file": "behance_floor_parquet-e09606950a1f.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "c8c87165b45ae713a6dfdcafc80c3858e6b133ace5fc4fa97ddc9f11dd22632c"
+    },
+    "behance_floor_party_lilac": {
+      "file": "behance_floor_party_lilac-8e453cdfb6a1.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "bd4588275811605740bce62a595f21c9b0c6c0ea0547cf15baca4bb42b7db7a5"
+    },
+    "behance_floor_party_teal": {
+      "file": "behance_floor_party_teal-f7b1bf10f34e.webp",
+      "width": 162,
+      "height": 82,
+      "rotation": 0,
+      "sourceHash": "ced4c62f78eeb7e34181213a5d4177e9458e74ea94614946260d5ba81825ce30"
+    },
+    "behance_floral_window": {
+      "file": "behance_floral_window-c5d9d97e4aab.webp",
+      "width": 100,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b979076ee0429357589ec1b1e0ea37d0ad810e8299dc5b663c81edd19b2cfb18"
+    },
+    "behance_gaudi_door": {
+      "file": "behance_gaudi_door-2eef8d640b9a.webp",
+      "width": 69,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "55757c57b8b55d74bab791781cbe9b2dc08c3ae62a10ec3c0a0987918244979b"
+    },
+    "behance_gaudi_window": {
+      "file": "behance_gaudi_window-23ece1249e4e.webp",
+      "width": 164,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6a17058e0e8f85a66b5fc45e3afab00fa8bb9d8e0a0d75758d40643f3b993409"
+    },
+    "behance_gold_door": {
+      "file": "behance_gold_door-08b30be4013c.webp",
+      "width": 90,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b84ec28f683055853f4fcea87a3f6ac21f4b2e0d29eb72d2417b409aa987add2"
+    },
+    "behance_theater_door": {
+      "file": "behance_theater_door-add5ef83ecbc.webp",
+      "width": 75,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "937ad002a6d9e84044a9fa17705b38bf46cc792c3b2fdaa2f9eddc6b0ed5cd9c"
+    },
+    "behance_theater_window": {
+      "file": "behance_theater_window-37835ca06c8a.webp",
+      "width": 92,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "66c81240d9f3d9e942e03a96ebce43d134653e67adf6cea05fd5ab9ab6d5f34b"
+    },
+    "behance_wall_balloons": {
+      "file": "behance_wall_balloons-1404db6ee1d3.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "bf14ca99c76155ca4ee6c15f4284674f8878e7ae12fdc746c948a8a0f85c4e94"
+    },
+    "behance_wall_blue_tiles": {
+      "file": "behance_wall_blue_tiles-11ddc3e11ca6.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9d02a2fbf1857b5ca990bc59d533f860ece9cbb485f6929758598c0bca728d25"
+    },
+    "behance_wall_cards": {
+      "file": "behance_wall_cards-5256e7c4c7c1.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a506e744c33d50ac228c64b5a1c57cff69215bda9d6184a49a4ed4004e9b6563"
+    },
+    "behance_wall_christmas_lights": {
+      "file": "behance_wall_christmas_lights-f1a0c4691a4e.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8a0b695b22f5f4c72dadfe0b1ac027dda7d14ab38eaab26e230cbb18cc1b1f37"
+    },
+    "behance_wall_circus": {
+      "file": "behance_wall_circus-f13eeca05a96.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f962143fd87d37630f5e167f9b2c1c5c568bcc850365ba53eca273ff53cff496"
+    },
+    "behance_wall_circus_deluxe": {
+      "file": "behance_wall_circus_deluxe-72a3c0df91fc.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "43a906c0f9d9b94eae84a4c268a7c90ef3f5e88b0b3901edeb3b8d26d4fac43c"
+    },
+    "behance_wall_classic": {
+      "file": "behance_wall_classic-b7c65ea56fa4.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ed23a82cdc4787680521b405d2429750c5f1e04b037f29aebf404bbfc1a7947e"
+    },
+    "behance_wall_confetti": {
+      "file": "behance_wall_confetti-b7b3ec181ad5.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "44475df0a0af0b14b07ade0da6a376f939af13b1ca730c8a22b939a27786e506"
+    },
+    "behance_wall_easter_patchwork": {
+      "file": "behance_wall_easter_patchwork-192c9f71af30.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ed0263a26cd78be435a52d84b568f134f4fb120dcf93b4542f2718d3bdd5f410"
+    },
+    "behance_wall_egypt": {
+      "file": "behance_wall_egypt-2dee3687ccd4.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "7ea15b619ef4f96d8c281f9e78ea6a487ccd593f254d40ffc5999e352d3d0298"
+    },
+    "behance_wall_games_neon": {
+      "file": "behance_wall_games_neon-3453a26bbbed.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "47af588d061e9980e91934e6a8d5509645e502e01e75b7e279b537ae67362e22"
+    },
+    "behance_wall_games_sky": {
+      "file": "behance_wall_games_sky-e76f2adaaaf7.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ebbb304eca4bb49a123e1e480f85c33b9ce7d6872dc355f19f6848e6fa87ea21"
+    },
+    "behance_wall_italy_cantina": {
+      "file": "behance_wall_italy_cantina-82d0b8dc718e.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c8e06ee56a2db4185a7e6350cdbb28c1245f8de4273149da6f182744c722fe4d"
+    },
+    "behance_wall_june_festival": {
+      "file": "behance_wall_june_festival-7609b782028c.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "52640feec81a1e958943a079a4cf2b530d97b860f4e365d0ca40285f4f6c070b"
+    },
+    "behance_wall_mexico_arches": {
+      "file": "behance_wall_mexico_arches-4ba5b66854ef.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f6236a4a48d9fe740f6f2374d13646f3a68f216efd1a2a4472f883f786b6bd97"
+    },
+    "behance_wall_musketeer_damask": {
+      "file": "behance_wall_musketeer_damask-422f683ae8a7.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "64e0829144594ee946dcae5d95a535835fc4bf3fd40b2a65f93138dc6f4fa2a2"
+    },
+    "behance_wall_musketeer_stone": {
+      "file": "behance_wall_musketeer_stone-c7480e44bd97.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "30545f715de954ec3242daae622b15362cd6c75f6a1c7ffa03e4e0d7c3f57420"
+    },
+    "behance_wall_night": {
+      "file": "behance_wall_night-97c1d9e01463.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a685727147154ec7230b5e4b4a564544d54688390a054e703b3fb16370680d3a"
+    },
+    "behance_wall_oriental": {
+      "file": "behance_wall_oriental-ba2c43257f5a.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "d3952e12653b88f07b9952b1487870e54b2ed5b0f3aa0eaa4fbd1e3420e0c9ae"
+    },
+    "behance_wall_parquet": {
+      "file": "behance_wall_parquet-0b72ad5981f6.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5500e2c71e60dc2a27c649df48c0c163f6fe9c6a008c12a7c21417057f826fe5"
+    },
+    "behance_wood_window": {
+      "file": "behance_wood_window-e5776a399ba4.webp",
+      "width": 113,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "25cadee12fd354ae247b7e793ae28e64b93c0a2ea027b14887f8fb733fa5a92f"
+    },
+    "brasil_abaporu": {
+      "file": "brasil_abaporu-36855f106be5.webp",
+      "width": 87,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "7b1df0ec6c9233bbd71d267185f5f55c14b615bb22e6761432c55b2106e73d3e"
+    },
+    "brasil_berimbau": {
+      "file": "brasil_berimbau-2275c3581003.webp",
+      "width": 133,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "bce7436bd6b1ad02250a285a44481f5199e88163754a226ac2252ddb91c492a8"
+    },
+    "brasil_carmen_poster": {
+      "file": "brasil_carmen_poster-06e109ebbe8c.webp",
+      "width": 86,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6d133b6cd2a5eacdc5d866ec740f0e8550b91ad18a8bce044a13ba799f317cd9"
+    },
+    "brasil_carranca": {
+      "file": "brasil_carranca-47128400d6b3.webp",
+      "width": 139,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5b9ad29c528c87afaf006f13f094c39ddbe8a0835e3f73542e70379466c24b20"
+    },
+    "brasil_chair_brasil": {
+      "file": "brasil_chair_brasil-f8d8e84d2388.webp",
+      "width": 117,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5c496ba43149ab4cc1e1098730f6586c3c6433a15b1cebf02eab101ad66cb266"
+    },
+    "brasil_chair_folding": {
+      "file": "brasil_chair_folding-8a37e86528ca.webp",
+      "width": 129,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a83e9157acb180a2035883fc15545edd0fac116b30a88b7a6de1d8bb7b7e82d5"
+    },
+    "brasil_coconuts": {
+      "file": "brasil_coconuts-e2433b4712bb.webp",
+      "width": 176,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "df0a061fcab26937df4288853d4b0e8b9e1493da52c5a220c615aca20a77cc90"
+    },
+    "brasil_cristo": {
+      "file": "brasil_cristo-ca7ceab32982.webp",
+      "width": 177,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c16ef52c7c245780f88e865291a31bac0fe4a802867894d7c9ac2093b558c660"
+    },
+    "brasil_door_green": {
+      "file": "brasil_door_green-3b8b8375e22e.webp",
+      "width": 76,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "0ae5813215587ed9f97efe03ce5de2508815f6a4777d918b26744c40d05764c2"
+    },
+    "brasil_door_yellow": {
+      "file": "brasil_door_yellow-e80356544364.webp",
+      "width": 76,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "1cc3ef74d8aed07ac5868709ee5124461e1d2415a612e9dd0638fe4f02ab53e7"
+    },
+    "brasil_flag": {
+      "file": "brasil_flag-b24334e962ae.webp",
+      "width": 98,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "bae9ff044e407cf9d5cdd2f3f289158c67e08a1e32e8bb49b3285c2476f9e16f"
+    },
+    "brasil_flowers": {
+      "file": "brasil_flowers-870073a8f542.webp",
+      "width": 130,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "abe86072ec7dc4eb4182b626084f826f31cb53f7fc7d53b0ee274b9494d017a4"
+    },
+    "brasil_football": {
+      "file": "brasil_football-2a73c47c71aa.webp",
+      "width": 188,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "54f8268f8c6d1e5f8cf462a92f25868d0222906a1e5cd483f7f59d91c76fb0b3"
+    },
+    "brasil_football_king": {
+      "file": "brasil_football_king-8f32dc78f767.webp",
+      "width": 99,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e1559ec6c3b6af83a9cc4b8fca2f1ea5e62d5d27f5e7eb9b191b71f7dd64473f"
+    },
+    "brasil_gentileza": {
+      "file": "brasil_gentileza-66a19cd83ab5.webp",
+      "width": 77,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e1a0031c72b1ce17853e6769ebfd9718f33a4afcd27a957e0a16a6cb29ba0a36"
+    },
+    "brasil_jersey": {
+      "file": "brasil_jersey-656d04e8b28f.webp",
+      "width": 103,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5ff59350302ea118e131aa515dd62a571ff2bb371458326061877726f420b1c3"
+    },
+    "brasil_table_brasil": {
+      "file": "brasil_table_brasil-af50eea0d1b8.webp",
+      "width": 192,
+      "height": 131,
+      "rotation": 0,
+      "sourceHash": "d6b2393dbc4613dff50f390403f0d00dafc6a396477aac20d3a805a628c9e015"
+    },
+    "brasil_table_floripa": {
+      "file": "brasil_table_floripa-6bc7c54ad7d9.webp",
+      "width": 192,
+      "height": 152,
+      "rotation": 0,
+      "sourceHash": "ae7a8948caf98c552ae500392e967c413f8d7993821e2288f668c41b6046824c"
+    },
+    "brasil_tambourine": {
+      "file": "brasil_tambourine-46131f798287.webp",
+      "width": 180,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "884c015c3471ee5a835087e227f2f584582db94bd4315cb94bb7e36d4ff254be"
+    },
+    "brasil_team_poster": {
+      "file": "brasil_team_poster-9149253931a3.webp",
+      "width": 82,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a1ca1cfbfa5fb3a647a40bbf82a52cf309631b4772677fe5a4696e24a88bf092"
+    },
+    "brasil_vase": {
+      "file": "brasil_vase-365463d3ca94.webp",
+      "width": 130,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ff89449421c61b7c16cd71f270391406254179529f471d6bec4dfa4e521c6331"
+    },
+    "brasil_window_green": {
+      "file": "brasil_window_green-390c5ca730ef.webp",
+      "width": 78,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "75baffd45e41bba12e6ae518f4ea927cecec1f17e018acbe17be4d9a9878716b"
+    },
+    "brasil_window_yellow": {
+      "file": "brasil_window_yellow-605f3ab8b4f2.webp",
+      "width": 78,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b92f3adafe66c226fb943d73b5cad619964acd1d4b33fbd2cf7494370c061b85"
+    },
+    "brasil_world_cups": {
+      "file": "brasil_world_cups-470540941427.webp",
+      "width": 57,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "2a68281eeabe8f3ff217d37e523778e49d5ab8eff1dc1a9f10c1eda8a1b9c976"
+    },
+    "brasil_world_trophy": {
+      "file": "brasil_world_trophy-a6b622bb45e4.webp",
+      "width": 85,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5110653e0ab9d88e50dfc0b654480624af97aafe5fd7e5a2f1395aec6c6650bf"
+    },
+    "classic_chair": {
+      "file": "classic_chair-d843292420f8.webp",
+      "width": 108,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9b26c6fadbad6cd9692631e34ac90f173b6c00be4f5b7ee107929b0090295830"
+    },
+    "classic_stove_blue_purple": {
+      "file": "classic_stove_blue_purple-5835ed825310.webp",
+      "width": 192,
+      "height": 134,
+      "rotation": 0,
+      "sourceHash": "f16f0f41a328b912ec07c278c798cc90c5f4b8bbf923ca00be0b4d3c071f09d5"
+    },
+    "coffee_machine": {
+      "file": "coffee_machine-cf471ef79a24.webp",
+      "width": 136,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "eb691731bf2762d0525b430b7a0ed2fc8afeda179f3f4937ee915addec998f85"
+    },
+    "comemoracao_trofeu_100": {
+      "file": "comemoracao_trofeu_100-5efc5b9c2c75.webp",
+      "width": 141,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "0c455d68938a75943d51cb5b57f1d4fc2f13a036e1c39be195453be87d71ca35"
+    },
+    "default_tile_name": {
+      "file": "default_tile_name-dbb4a149bd02.webp",
+      "width": 164,
+      "height": 84,
+      "rotation": 0,
+      "sourceHash": "ca57d62f6b5c7415e238606c891425291d2b6297c3fecadcc80cca2a6b843910"
+    },
+    "default_wallpaper_name": {
+      "file": "default_wallpaper_name-c5e9504bb6e0.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e9decf94cd35d8dd4ed58ab393adf7efa5a7558f3483648b835fab078951c969"
+    },
+    "delicate_bush": {
+      "file": "delicate_bush-53ae0c1902df.webp",
+      "width": 86,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "375670d5ce0c9641f7a51d45fe3ad4b1d12bc19fe74cf4c6c9ff201f3de24f1d"
+    },
+    "entertainment_cachorro_quente_1": {
+      "file": "entertainment_cachorro_quente_1-47e265adf0bc.webp",
+      "width": 137,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3d73c2ffb445d8ac338d1d22f6c61dd6d494c55b2204b8da137a8d7f1bdc2791"
+    },
+    "entertainment_cachorro_quente_2": {
+      "file": "entertainment_cachorro_quente_2-b08d5ac7db1a.webp",
+      "width": 152,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "71981eaa2426322e1ab3af81de792b667d4866e277cc17a823dc4ba4a6604c8c"
+    },
+    "entertainment_cachorro_quente_3": {
+      "file": "entertainment_cachorro_quente_3-c9aa160feed7.webp",
+      "width": 142,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9234d48e8671160381c5cfda5b2b02f02932d6207dc8596101ce8c8e22056372"
+    },
+    "entertainment_cachorro_quente_4": {
+      "file": "entertainment_cachorro_quente_4-4f371a7edd40.webp",
+      "width": 188,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "d887aa314404a30fa94ce1237501a63a9fe88aacc88b5aeac8de92efe76963c2"
+    },
+    "entertainment_cachorro_quente_5": {
+      "file": "entertainment_cachorro_quente_5-0e49f57ca6d1.webp",
+      "width": 152,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f0250b74d0be8e4a25943cb1326851609ba382cfc3b0961c9dc1312667faff3c"
+    },
+    "entertainment_fliperama_1": {
+      "file": "entertainment_fliperama_1-fc923d55ac9b.webp",
+      "width": 112,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "da58cb2d4c6a8c83b40ec00b07b9ec5402f0320cc3b894584dd206151168d485"
+    },
+    "entertainment_fliperama_2": {
+      "file": "entertainment_fliperama_2-c0ffd868f965.webp",
+      "width": 112,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "038564f4141f30af34b378acd7badd690374680fd58c8a0dc71c3467b5be9e69"
+    },
+    "entertainment_fliperama_3": {
+      "file": "entertainment_fliperama_3-4e3bd953e03d.webp",
+      "width": 114,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "fc0fca396a79eb22fc3648022bd9cae1397fb5fbf79e953bba39de606008f4dc"
+    },
+    "entertainment_fliperama_4": {
+      "file": "entertainment_fliperama_4-b4070b0582b2.webp",
+      "width": 131,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "e277a72c5d19efbc8c07cacd4763ba19f0dd5b26a51b2cfb7c98e79f8c4deef5"
+    },
+    "entertainment_fliperama_5": {
+      "file": "entertainment_fliperama_5-500cda43cf7b.webp",
+      "width": 124,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "6a6a693c5a767095a1baff4b8ddbbee1bbb722e6f7568c2fce6db3aeba647cbc"
+    },
+    "entertainment_jukebox_1": {
+      "file": "entertainment_jukebox_1-749db88a736f.webp",
+      "width": 165,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "1b0a536d6e32cbaf6d226783eea4f6b96c9f3c646e360b764ac5209f27613c77"
+    },
+    "entertainment_jukebox_2": {
+      "file": "entertainment_jukebox_2-c1ae508d210a.webp",
+      "width": 155,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "a930aaa9f5cfb612db7dbdc146c0c03af73cdf2a749678d5c4147dce0a14eefd"
+    },
+    "entertainment_jukebox_3": {
+      "file": "entertainment_jukebox_3-089098a9f889.webp",
+      "width": 132,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "0d93144a4ba0d68fd5b68226f3b887d064c8553927280899a2b09e3f46a159a4"
+    },
+    "entertainment_jukebox_4": {
+      "file": "entertainment_jukebox_4-ffb08513392c.webp",
+      "width": 124,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "f3d1334cc7cebd82c6fb1f0d817f6befc3f563af7088a1339c97a898b3caf195"
+    },
+    "entertainment_jukebox_5": {
+      "file": "entertainment_jukebox_5-b4294d39ed15.webp",
+      "width": 122,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "b228e3c8017b74eba2a53a690d71dee940d6e141736d1d5dfdd8b8e462e9dd4d"
+    },
+    "entertainment_pipoca_1": {
+      "file": "entertainment_pipoca_1-9ba9c590c676.webp",
+      "width": 124,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a62b4c62c6eae19a52a190cb41c5a66ef9cde6d3df622518d621309e4a5ea380"
+    },
+    "entertainment_pipoca_2": {
+      "file": "entertainment_pipoca_2-d5519f66dce7.webp",
+      "width": 119,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "40199dc3f2f6e3aec3b79de2dc9735f73d5d1e0dafb615f721d0997c72fa4710"
+    },
+    "entertainment_pipoca_3": {
+      "file": "entertainment_pipoca_3-da70c3b5496c.webp",
+      "width": 123,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5b8b8bf5dfe851ff30f63f79901755bc52b662eff4f2f7701a016d80cac47de1"
+    },
+    "entertainment_pipoca_4": {
+      "file": "entertainment_pipoca_4-c2e17a3624df.webp",
+      "width": 129,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "81760104b0af375e024fa115fdf8d3c05a056cc4c2f4f88f28a5f9633121fa9d"
+    },
+    "entertainment_pipoca_5": {
+      "file": "entertainment_pipoca_5-737898774023.webp",
+      "width": 136,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "cc9a94670711f2dd4b376fc016313d8b7d40344bd933cbf9dd22bcb9d93863a8"
+    },
+    "entertainment_snacks_1": {
+      "file": "entertainment_snacks_1-8ffbd7beeef4.webp",
+      "width": 93,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "b4ce007caa801f470c65724e99698880c4f54b057564c793c5b006f6250f9496"
+    },
+    "entertainment_snacks_2": {
+      "file": "entertainment_snacks_2-ebb66e53365b.webp",
+      "width": 102,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "98a5653fcd2318b430ecc2649b4c27248eef125d60501daec26a2bebba080d09"
+    },
+    "entertainment_snacks_3": {
+      "file": "entertainment_snacks_3-8f6145391219.webp",
+      "width": 99,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "2f90e578f52c8ee7b9b2b97a209167262b3d691ac667dd84c4114a6ac92757c6"
+    },
+    "entertainment_snacks_4": {
+      "file": "entertainment_snacks_4-3a94b622ece9.webp",
+      "width": 76,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "665f8c441f8b583d6a49147bb00ade608b750720bfbd42548d4911cb7ff36684"
+    },
+    "entertainment_snacks_5": {
+      "file": "entertainment_snacks_5-33cf47fb490e.webp",
+      "width": 93,
+      "height": 192,
+      "rotation": 3,
+      "sourceHash": "3aab89a47b9b593662dcb420a97b671abf8ce397f2df3ca9f17f0538fec0acf4"
+    },
+    "entertainment_sorveteria_1": {
+      "file": "entertainment_sorveteria_1-6ca033340609.webp",
+      "width": 192,
+      "height": 191,
+      "rotation": 0,
+      "sourceHash": "3633acaed20110ea25178b756bbfab350575aa8dada3f30e7ac587f4f6395915"
+    },
+    "entertainment_sorveteria_2": {
+      "file": "entertainment_sorveteria_2-c01ab18f9496.webp",
+      "width": 192,
+      "height": 150,
+      "rotation": 0,
+      "sourceHash": "d36d15afadb705a890b3d6b887391e7c5ac9c9f4c713665b40918cc40c5c5b28"
+    },
+    "entertainment_sorveteria_3": {
+      "file": "entertainment_sorveteria_3-87f8bd26de06.webp",
+      "width": 192,
+      "height": 166,
+      "rotation": 0,
+      "sourceHash": "8aaf05a8858b5f8f594036aced5a0bdd490f6cd61d82b3d390ce42291fd8d513"
+    },
+    "entertainment_sorveteria_4": {
+      "file": "entertainment_sorveteria_4-f225b90db02e.webp",
+      "width": 192,
+      "height": 155,
+      "rotation": 0,
+      "sourceHash": "b4720cf906a24542e421f5964ca41cbf852ee294574a06c49d3f6f3b25bf622a"
+    },
+    "entertainment_sorveteria_5": {
+      "file": "entertainment_sorveteria_5-cd82b1d5dcc8.webp",
+      "width": 192,
+      "height": 188,
+      "rotation": 0,
+      "sourceHash": "d6e862e1a0cc4aee38eab8d846a95bd2b5c75efe01f978f7ca6fd6c8247d2435"
+    },
+    "evento_gatinho": {
+      "file": "evento_gatinho-26b7b43ec55e.webp",
+      "width": 179,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3520b2a3320a1d22cc94ce25caace605feeaf6fddaab980c215f739321987761"
+    },
+    "fast_stove_hitech": {
+      "file": "fast_stove_hitech-3a51e6dac67b.webp",
+      "width": 192,
+      "height": 162,
+      "rotation": 0,
+      "sourceHash": "2f0258fd233e98451b1490877eb653dc74b3b28eaba7d9631eb61ad7ed4a7f39"
+    },
+    "fast_stove_retro": {
+      "file": "fast_stove_retro-d7654e50a07d.webp",
+      "width": 192,
+      "height": 171,
+      "rotation": 0,
+      "sourceHash": "e4500f239c85906ad56b9f2343b5ea2900a1b6676050260271c1926a65c1f3c9"
+    },
+    "fast_stove_steam": {
+      "file": "fast_stove_steam-94473645ba1c.webp",
+      "width": 192,
+      "height": 160,
+      "rotation": 0,
+      "sourceHash": "28a86e3a2c4b5ce0341cd2587a04ec12307a590af7fb2b73e1dcdd0963fe9fac"
+    },
+    "fast_stove_turbo": {
+      "file": "fast_stove_turbo-5e5af54dea09.webp",
+      "width": 192,
+      "height": 181,
+      "rotation": 0,
+      "sourceHash": "007a81a8db36dccca3bd39505856085cabbbeda38148a8301fcf0d4749568ffb"
+    },
+    "grandma_chef": {
+      "file": "grandma_chef-033e7954d242.webp",
+      "width": 174,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "27f28188ed52aaef0bdc2e0b3c37b4c5f3838a60f447d69d2f86026d3273d496"
+    },
+    "hippie_chair_flower": {
+      "file": "hippie_chair_flower-a90a77510b95.webp",
+      "width": 192,
+      "height": 166,
+      "rotation": 0,
+      "sourceHash": "a4343b1f9ffaeeef8dac1b9b3486eae17377cda6e2acc649978553f6355a7e47"
+    },
+    "hippie_chair_hippie": {
+      "file": "hippie_chair_hippie-cfee324df355.webp",
+      "width": 192,
+      "height": 189,
+      "rotation": 0,
+      "sourceHash": "69b47dbeab44281b6332e991190a6da0b6254da2fe374475fec0d8357eeab5b6"
+    },
+    "hippie_chair_peace": {
+      "file": "hippie_chair_peace-eb879bf3b8a3.webp",
+      "width": 192,
+      "height": 125,
+      "rotation": 0,
+      "sourceHash": "63c2e91c78baac15d316686b5adf726a82a3875e4ce474e456966a662cf73a06"
+    },
+    "hippie_counter_flower": {
+      "file": "hippie_counter_flower-cde7811673dc.webp",
+      "width": 192,
+      "height": 185,
+      "rotation": 0,
+      "sourceHash": "7f7b16280ee7ed23b3bf2bd9749d595fd3fea9544aa731c208b839ccf6ce20f2"
+    },
+    "hippie_counter_psychedelic": {
+      "file": "hippie_counter_psychedelic-80b491c86231.webp",
+      "width": 192,
+      "height": 169,
+      "rotation": 0,
+      "sourceHash": "85fc6f87518a5f1e26bc82552c59d90bb08fb955695fc16c12c3983546142d67"
+    },
+    "hippie_stove_pink": {
+      "file": "hippie_stove_pink-c03f8946293f.webp",
+      "width": 192,
+      "height": 136,
+      "rotation": 1,
+      "sourceHash": "e025c90c3c53c875e76ccd2757f1231dbd1465665c1edc3821381b3ba9dfd5c9"
+    },
+    "hippie_table_dots": {
+      "file": "hippie_table_dots-b72f24af45bf.webp",
+      "width": 192,
+      "height": 184,
+      "rotation": 0,
+      "sourceHash": "30db1373b092702275c492a8d4a88751d9a5ec6f61c3f77a63a1db074371ef67"
+    },
+    "hippie_table_flower": {
+      "file": "hippie_table_flower-517203436776.webp",
+      "width": 192,
+      "height": 154,
+      "rotation": 0,
+      "sourceHash": "267fd25710e858e21d20f1b7c15982008d341ebeabf0dcd97b7ef41c19cf7eed"
+    },
+    "hippie_table_peace": {
+      "file": "hippie_table_peace-ee13f51710f7.webp",
+      "width": 192,
+      "height": 186,
+      "rotation": 0,
+      "sourceHash": "dba2135a637f8366bfa35fe692d9595e1a39c0223ece8348ba5f9eb63df7119c"
+    },
+    "hippie_table_rustic": {
+      "file": "hippie_table_rustic-e7e3148fcb9f.webp",
+      "width": 192,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "60cb3cb5b48d3510774efea309e49b35d789559c6db32a6cccf5cae9e23d386a"
+    },
+    "japan_almofada_preta": {
+      "file": "japan_almofada_preta-7b908e7d56b4.webp",
+      "width": 192,
+      "height": 141,
+      "rotation": 0,
+      "sourceHash": "1374dd58bbb2666b42c60aea4ac8e46a887c645f11303d10a6c01aec6dde39a9"
+    },
+    "japan_armadura_samurai": {
+      "file": "japan_armadura_samurai-6439907af428.webp",
+      "width": 81,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "069f34b9e2a1ec70c9570713cfdfab8a936169b1d0abecc2f3dace5e78d59075"
+    },
+    "japan_biombo_grande": {
+      "file": "japan_biombo_grande-19db67b32c84.webp",
+      "width": 51,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "926b76994a92a48a3c403e8ffebd462935f635768f4c4c0c3673422fd1353c0f"
+    },
+    "japan_biombo_peq": {
+      "file": "japan_biombo_peq-2119a01deeac.webp",
+      "width": 91,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6933213b804f968df0246042dfcc532a37c5655dad357828ea9fed85a0171a8a"
+    },
+    "japan_bonsai_green": {
+      "file": "japan_bonsai_green-c0a47a060da6.webp",
+      "width": 153,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "fb72a2799d85c7622e8c31933ad03402e0a655afde685887a638244b0a0c3f55"
+    },
+    "japan_bonsai_red": {
+      "file": "japan_bonsai_red-5159d58f10f5.webp",
+      "width": 160,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a1ea54e24cfe8de153c5d39a1a47f6d390ba4bfcd021da6801afad4a2818b0e6"
+    },
+    "japan_chair_akira": {
+      "file": "japan_chair_akira-5be86e92daba.webp",
+      "width": 192,
+      "height": 176,
+      "rotation": 0,
+      "sourceHash": "9c5dbcfb5e8b392421b08308bdab16f5d78a7ff3097a3f8af0a2814fd17ce8e4"
+    },
+    "japan_floor_lamp": {
+      "file": "japan_floor_lamp-0cf0b1092956.webp",
+      "width": 72,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b33f6454dd47b9578badf64bffe43b07feb860f66f9fe7b0133cf2ae6406fd33"
+    },
+    "japan_godzilla": {
+      "file": "japan_godzilla-91d97198811f.webp",
+      "width": 148,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "48c066380721c14b3886246f71bedcb13f7f55c70f774344fec2251e2a7d1d20"
+    },
+    "japan_gong": {
+      "file": "japan_gong-d9c19c3d3d70.webp",
+      "width": 131,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "16bf7f1fb150861365bbbca1472efd8fbd9d9e9fc305777e7b3dbc76f632086b"
+    },
+    "japan_gundam": {
+      "file": "japan_gundam-fcce87a355d0.webp",
+      "width": 90,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "337fa3267c4ea5ff954c791142173852987086b9519c817e6835eea5d4b5429d"
+    },
+    "japan_katanas": {
+      "file": "japan_katanas-1a8969a87d10.webp",
+      "width": 144,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e66fc95e31b2be1deabf7adb03c9e0006124803c6354f4b8d996792650c9cda9"
+    },
+    "japan_lcd_anime": {
+      "file": "japan_lcd_anime-8ca32180e40e.webp",
+      "width": 144,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c02bc15aa25eecc6824257bbc5908cbe99612192427fc5671cb719b86b02b2a7"
+    },
+    "japan_leques": {
+      "file": "japan_leques-56d6bf3cbd2f.webp",
+      "width": 158,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "553d88fc040fd101a0368a0b6508770e69db533485e691e4d736098abf989fac"
+    },
+    "japan_letreiro_neon": {
+      "file": "japan_letreiro_neon-ff8bb704b4bc.webp",
+      "width": 148,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "0d145c7c1dc407c81801670f4271570b9f4860b18cc0f59625551f5239c00544"
+    },
+    "japan_paper_door_blue": {
+      "file": "japan_paper_door_blue-313be01bc24f.webp",
+      "width": 72,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "89db4cafab3afdfe0b34c8cdd2aa3621b1fe99a71cbf8f6fe3a621de8a9a8966"
+    },
+    "japan_paper_door_brown": {
+      "file": "japan_paper_door_brown-025fdb25a8ce.webp",
+      "width": 73,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "b3ab29e42759e8937f4ca92a86ce34c97e772cf284a364f0c410eda1f00eaf92"
+    },
+    "japan_pink_ikebana": {
+      "file": "japan_pink_ikebana-7e2790f50744.webp",
+      "width": 192,
+      "height": 173,
+      "rotation": 0,
+      "sourceHash": "85b3f16e2c4b6c94ac46977ce6034e244542322ece8f5de921b6c3c53715580f"
+    },
+    "japan_poster_geisha": {
+      "file": "japan_poster_geisha-504a74f4c8c3.webp",
+      "width": 64,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b1693aee4d6221d16afc41f40c6d3a4e1b66d6fdff6f11e40c0a52ff9abc4557"
+    },
+    "japan_poster_rising_sun": {
+      "file": "japan_poster_rising_sun-226b89ebc905.webp",
+      "width": 64,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "83aa2e7c0afdc9400d198ae1de11c46d79a48a7e9b5dd342b759a46c4ccb965e"
+    },
+    "japan_red_fence": {
+      "file": "japan_red_fence-98326c5a8c9c.webp",
+      "width": 175,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8d600ec66a348f5dcf51e9379c247eee347cf1d3eeb485cf0114511273b5d86c"
+    },
+    "japan_salmon_pillow": {
+      "file": "japan_salmon_pillow-b85c52032cb8.webp",
+      "width": 192,
+      "height": 107,
+      "rotation": 0,
+      "sourceHash": "a3e23ee7601010d9c0bb8082a03fca6141864920c8ba1db1e20e80a4fbaf1386"
+    },
+    "japan_serving_bordo": {
+      "file": "japan_serving_bordo-96ac6c4305b2.webp",
+      "width": 192,
+      "height": 145,
+      "rotation": 0,
+      "sourceHash": "2804a0509abd1a24b4e6bf6160fb753aba7681da2093165690ec8fe789544100"
+    },
+    "japan_serving_shoji": {
+      "file": "japan_serving_shoji-383f71ce65e2.webp",
+      "width": 192,
+      "height": 144,
+      "rotation": 1,
+      "sourceHash": "9cefbb8d488013cf26203f228795c76336550c380b9bfe20b502a3f1911b7a81"
+    },
+    "japan_stove_japanese": {
+      "file": "japan_stove_japanese-3917017d8a63.webp",
+      "width": 192,
+      "height": 135,
+      "rotation": 1,
+      "sourceHash": "30f1df0ba2912c7cd68999a5694fbd8891c6a89a8bf357a3a54056b298160a31"
+    },
+    "japan_table_sushi": {
+      "file": "japan_table_sushi-4e7e4d115bca.webp",
+      "width": 192,
+      "height": 135,
+      "rotation": 1,
+      "sourceHash": "b94e0171a9b6660e178ba8cb53467fc978611be94cc5c48578a20a269e7af17e"
+    },
+    "japan_torii_gate": {
+      "file": "japan_torii_gate-02f84f195134.webp",
+      "width": 65,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "92fcf2ed2f171e57b91e46264c14c3953ba25de4ec660fa566889e2cb3a74924"
+    },
+    "japan_vaso_verde": {
+      "file": "japan_vaso_verde-d7a472e1a70b.webp",
+      "width": 155,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ba98bc045d221625c8338c751d17416b9f1ab3f67144a1398300f748608618eb"
+    },
+    "japan_wall_flower3": {
+      "file": "japan_wall_flower3-c4f25ec0507f.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "dbfd1b7246bd94dc7f7ecc1972744e1dc76cdf7740d5d36018463ae36216bcd4"
+    },
+    "japan_white_ikebana": {
+      "file": "japan_white_ikebana-27279e5dc145.webp",
+      "width": 192,
+      "height": 170,
+      "rotation": 0,
+      "sourceHash": "b765f692646ce6fb16aa297d34b41ac2d9d62d988ff1b6b54ec55c10e0177432"
+    },
+    "japan_windows_bamboo_frame": {
+      "file": "japan_windows_bamboo_frame-4f17b6e47d03.webp",
+      "width": 95,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "2455d22424c6ff00627cc44aaec07f47af0d3c1a2070cd2916fc19975eecbe69"
+    },
+    "japan_windows_ranma": {
+      "file": "japan_windows_ranma-27c38a5fc844.webp",
+      "width": 152,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c07d75f22a8ac90ffb3279e201f134572897079b984d15ead7b29068a67a8730"
+    },
+    "japan_windows_round": {
+      "file": "japan_windows_round-9429b7e2e7bb.webp",
+      "width": 178,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "12bcc1dc56102ca9f12cb80705d567f36aa67ec79dced2038d5bb8932c9134b6"
+    },
+    "juice_machine": {
+      "file": "juice_machine-714a7c1c59cd.webp",
+      "width": 130,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ae7922e72f24c7bb837fbeca1091fcfc4e0774da0abfa58c1c0e3245866e1f93"
+    },
+    "leite_gaga": {
+      "file": "leite_gaga-40c7785882d8.webp",
+      "width": 129,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6f191aba38320d6509a46ff5775b654f12a22aa2460e68dc8b4438a8e1ce9ce9"
+    },
+    "letter_box": {
+      "file": "letter_box-86e427af0f65.webp",
+      "width": 134,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "deb72c919e4cca06f0bf3c9fc6b049e454a741bbc94e2be73313e994edcbffae"
+    },
+    "luigi_diploma_ed": {
+      "file": "luigi_diploma_ed-d9d3a630a5e7.webp",
+      "width": 154,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f1d3efe923bedd4ce004707b68763c7db4150d016ee1e91b22e358bba1dc4c5b"
+    },
+    "luigi_diploma_gourmet": {
+      "file": "luigi_diploma_gourmet-d8215d6b47a8.webp",
+      "width": 154,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ceca7224203871aa23e7705883584b350a5b809d3767d2978beb8a951aa38ce9"
+    },
+    "luigi_diploma_premium": {
+      "file": "luigi_diploma_premium-6ee291b0185d.webp",
+      "width": 154,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8273d9267f5771010053eabb3e0624ac679af96d40ecc832ddc244460f82e83b"
+    },
+    "luigi_diploma_rapido": {
+      "file": "luigi_diploma_rapido-5fc4e1c3c4a4.webp",
+      "width": 154,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "4788e1a6c5ae94dcbdaa23d68bc4b0276953779d79d6d1ecfd6dcd0e4630c460"
+    },
+    "luigi_french_stove": {
+      "file": "luigi_french_stove-0df3b96cd575.webp",
+      "width": 192,
+      "height": 149,
+      "rotation": 1,
+      "sourceHash": "c5235f7a96d2a437f295b93f2e9685e0db6caa11deaa3adbb29abc917bad8469"
+    },
+    "luigi_marble_counter": {
+      "file": "luigi_marble_counter-20113ae04a3e.webp",
+      "width": 192,
+      "height": 133,
+      "rotation": 0,
+      "sourceHash": "3586a1ed25bf0b70bfe09748e933025ae466aaec11f110963a147ac00f58e38f"
+    },
+    "luigi_spice_shelf": {
+      "file": "luigi_spice_shelf-4df7a6ef8537.webp",
+      "width": 116,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ad614ee137171d844734e416ec595a4d0fc26aec7b6aa7afff16baa76c24ea85"
+    },
+    "luigi_tiki_table": {
+      "file": "luigi_tiki_table-862fd6c1b1b5.webp",
+      "width": 192,
+      "height": 127,
+      "rotation": 0,
+      "sourceHash": "50b1deb3b1724440213111143a1302edcab6b4b9c1f9f0316089c9698f26eafc"
+    },
+    "mafia_door": {
+      "file": "mafia_door-5b0362b772af.webp",
+      "width": 77,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6762b1c76262d34d110bbef24ed2ec6073c6a94b16412f3af8eaeaac2982f165"
+    },
+    "mafia_tile_floor": {
+      "file": "mafia_tile_floor-f5b2c877404d.webp",
+      "width": 164,
+      "height": 83,
+      "rotation": 0,
+      "sourceHash": "927f8224b9ad2e7ef1f6051bb774f02ea492a42d68f8114540eeb1ce2860a130"
+    },
+    "mafia_wall": {
+      "file": "mafia_wall-b933f70a29a2.webp",
+      "width": 56,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "181d4aba57f6fbbff89223f94138f423676468006110ecf0b2e2b34cb58eb345"
+    },
+    "mastery_cafe_barra_de_cafe": {
+      "file": "mastery_cafe_barra_de_cafe-ea620d23c1dc.webp",
+      "width": 162,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "9327f82aaa66d0bedaa7239f6520ced8dd8e9c422d14dc66de6de1a9992f2ed5"
+    },
+    "mastery_cafe_cartaz_duplo": {
+      "file": "mastery_cafe_cartaz_duplo-567ae07047d9.webp",
+      "width": 73,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "91b506a4da6faef10af1b886aa729433a0be7d8d4b3062a5a7389940265ea525"
+    },
+    "mastery_cafe_display_com_tacas": {
+      "file": "mastery_cafe_display_com_tacas-0d0c27a040ef.webp",
+      "width": 192,
+      "height": 187,
+      "rotation": 0,
+      "sourceHash": "0ead396213a71a9161d33ff8e80f378d534b3a8b3c920cc56b8e9b2648272889"
+    },
+    "mastery_cafe_estante_com_tacas": {
+      "file": "mastery_cafe_estante_com_tacas-0b25e16fca40.webp",
+      "width": 86,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ea874d480eee29cc175b73cdbf8977286d6ced2d6a1f5200f14ef2d927271585"
+    },
+    "mastery_cafe_mesa_com_cookies": {
+      "file": "mastery_cafe_mesa_com_cookies-de538b65d252.webp",
+      "width": 162,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "aa6c3b4a8d2712b8dbc34b59e55b597d8a6a7a6b9580561a5e9082597c79116a"
+    },
+    "mastery_cafe_mesa_com_lampada": {
+      "file": "mastery_cafe_mesa_com_lampada-89dd52b0e9cb.webp",
+      "width": 128,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e4be814e0f9f8eeca0fe4355e2790bf0519b20ab7ced3557a28bbc3c46f34205"
+    },
+    "mastery_cafe_mesa_dupla_de_cafe": {
+      "file": "mastery_cafe_mesa_dupla_de_cafe-ad793780ef23.webp",
+      "width": 192,
+      "height": 180,
+      "rotation": 0,
+      "sourceHash": "a093387d844e50c28f04d0534192b5bd0f1cac2809bf99afbf9aeed3eac71c73"
+    },
+    "mastery_cafe_poster_de_cafe": {
+      "file": "mastery_cafe_poster_de_cafe-86f95668db82.webp",
+      "width": 85,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b5e8772a48f2e9dfae673fe1d82642cb41c0c8779dc14150aba8f1eb528ddf68"
+    },
+    "mastery_cafe_relogio_de_parede": {
+      "file": "mastery_cafe_relogio_de_parede-286c30704b9e.webp",
+      "width": 180,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "2d8a4bb2b061b32ea852a4c2a7cdb15b2adbd650d7c632819962ccb863b8ec44"
+    },
+    "mastery_cafe_sofa_duplo": {
+      "file": "mastery_cafe_sofa_duplo-e7d29304901f.webp",
+      "width": 177,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "54171b36dac6da7f90e4178f51e9be0ad94382e2f9b4c376eedf6fe3aa0cbc15"
+    },
+    "mastery_cafe_vitrine_de_tortas": {
+      "file": "mastery_cafe_vitrine_de_tortas-f6208ccea882.webp",
+      "width": 192,
+      "height": 186,
+      "rotation": 0,
+      "sourceHash": "acb2cfd2f0140a5835f8391b9b90108fbae14273440abcc2f3a93814f6d38fa0"
+    },
+    "mastery_suco_balcao_de_sucos": {
+      "file": "mastery_suco_balcao_de_sucos-a77efe3f4e2f.webp",
+      "width": 180,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "063f4dd6774c1c9102e9eff43d3c7363e2b00ad7475c24b96306eea6efc7aa6e"
+    },
+    "mastery_suco_bar_de_sucos": {
+      "file": "mastery_suco_bar_de_sucos-2e3065cbf425.webp",
+      "width": 169,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "d11f41929aa3fca4f5c873fe3d3726ad8eedf3c402c078f153ed83632bd6675b"
+    },
+    "mastery_suco_carrinho_de_sucos": {
+      "file": "mastery_suco_carrinho_de_sucos-899c8848a7bf.webp",
+      "width": 190,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "7a524d0d67da2cae07bf03c1fa3b1fd908546efe9e95af6a18ce68db733c2638"
+    },
+    "mastery_suco_cartaz_de_sucos": {
+      "file": "mastery_suco_cartaz_de_sucos-0fa474d53d9a.webp",
+      "width": 140,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5eadbf78d97e7ed92bc26624a5cbfa20a6c60e7b1adc349da239332fb970aa9c"
+    },
+    "mastery_suco_cesto_de_frutas": {
+      "file": "mastery_suco_cesto_de_frutas-c555bc8bd2be.webp",
+      "width": 192,
+      "height": 172,
+      "rotation": 0,
+      "sourceHash": "2d9ea7f79693b74920eb6c1a50c38ee2ad092afd618e7a01c541a4e9663fa91d"
+    },
+    "mastery_suco_enfeite_florido": {
+      "file": "mastery_suco_enfeite_florido-de9fffda16d3.webp",
+      "width": 153,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "142437c8837b005252de8a979e60eeb5eee64b4e78e5be238f96edf147f4dd77"
+    },
+    "mastery_suco_estante_de_frutas": {
+      "file": "mastery_suco_estante_de_frutas-7c7dee3dc77b.webp",
+      "width": 105,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b1401410594969b1539be753e69a43affa40fbcc75838f27ac517942d83fa9f6"
+    },
+    "mastery_suco_garconete": {
+      "file": "mastery_suco_garconete-15f4b1a6ae61.webp",
+      "width": 118,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e28371af7d205b635cdf9b2c7a318ff2b8d0b3c2924f778d4cd77b6df0c9dd8d"
+    },
+    "mastery_suco_geladeira_de_sucos": {
+      "file": "mastery_suco_geladeira_de_sucos-9ba9c092bf08.webp",
+      "width": 120,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "33ed11ec36a8564b56da9bd1c113967a93ebde124e33e608b001eac7e760de22"
+    },
+    "mastery_suco_mini_bar_de_sucos": {
+      "file": "mastery_suco_mini_bar_de_sucos-7008ff26c419.webp",
+      "width": 141,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "8e2c6b65316a9360e1ba9951d50898084daf35774ebd4b74379cb1c7a87011d0"
+    },
+    "mastery_suco_sofa_descolado": {
+      "file": "mastery_suco_sofa_descolado-9af1de5a623f.webp",
+      "width": 192,
+      "height": 167,
+      "rotation": 0,
+      "sourceHash": "0a777fef3634614e5be35ca48fe7d8674ebb18408f0d6a3f7b54a6dd29c03d3c"
+    },
+    "mastery_suco_torre_de_abacaxis": {
+      "file": "mastery_suco_torre_de_abacaxis-2bb6fd3e1942.webp",
+      "width": 131,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5d6dd129d3152c3e6bbbd4e3b192b83a8c41be4acf36ae9d715a083f4265ab17"
+    },
+    "menu_holder": {
+      "file": "menu_holder-7b96766443a7.webp",
+      "width": 110,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "15fadc774779abc103b76c3691c2d3d94b03bbce2cc9dda9b08812191a85cea7"
+    },
+    "mission_vendedor_picoles": {
+      "file": "mission_vendedor_picoles-d3999d8e6c7f.webp",
+      "width": 186,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a3bce1660629973a1eef65d3a51e87e14fdea47e288dce73759afd13205a4539"
+    },
+    "natal_arvore_presentes": {
+      "file": "natal_arvore_presentes-c16602890028.webp",
+      "width": 128,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f44bee248877e84b58bcddaa9492cebcf14c7bd83846cb7c35bc4c676d695d45"
+    },
+    "natal_chair_ottoman": {
+      "file": "natal_chair_ottoman-7703cacc5e45.webp",
+      "width": 192,
+      "height": 139,
+      "rotation": 0,
+      "sourceHash": "4169335a25cd097da85406752d102e089521186e2b6a09332cfa419ed63bec44"
+    },
+    "natal_chair_sofa": {
+      "file": "natal_chair_sofa-95a3ee215e4b.webp",
+      "width": 192,
+      "height": 154,
+      "rotation": 0,
+      "sourceHash": "e262d0c0f58278bb0621699b1de56ad467c86420e0a9a9d297196ffb127f3bd1"
+    },
+    "natal_decor_gingerbread": {
+      "file": "natal_decor_gingerbread-8f19678b2b56.webp",
+      "width": 138,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "defbd63a92c32015079d0cdb5190f4ffb4121e2c804c3684cffd6fb20c5b66eb"
+    },
+    "natal_floor_white": {
+      "file": "natal_floor_white-d258678790d6.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "1b888b07aee922d1eac9280e5e3555f64e757a5dfd512240d58dcd7b6729a589"
+    },
+    "natal_stove_pisca": {
+      "file": "natal_stove_pisca-44a95d8cda3a.webp",
+      "width": 192,
+      "height": 127,
+      "rotation": 1,
+      "sourceHash": "21f13a00f28e5dcb5973e71f234e9679e25e155145e0f969de9c74637fe76bc2"
+    },
+    "natal_stove_treno": {
+      "file": "natal_stove_treno-df0c12aa572d.webp",
+      "width": 192,
+      "height": 134,
+      "rotation": 1,
+      "sourceHash": "47882f183a6fde26fc79002888f59825b2cb9bd7229b177634d6f8e4b3e88fb6"
+    },
+    "natal_table_oval": {
+      "file": "natal_table_oval-02487a71501d.webp",
+      "width": 192,
+      "height": 137,
+      "rotation": 0,
+      "sourceHash": "fdd751edd8215b2dcffeff1a5802b40957e4f1cee239b4c542cab45ceb442af7"
+    },
+    "natal_table_poinsettia": {
+      "file": "natal_table_poinsettia-8e2f8224b35c.webp",
+      "width": 192,
+      "height": 134,
+      "rotation": 0,
+      "sourceHash": "13ef852e5eb6ee739c8c113433f3392048bd35ea5baea676bb6ac070f7bc81a2"
+    },
+    "original_barbecue": {
+      "file": "original_barbecue-5a0831b64c88.webp",
+      "width": 192,
+      "height": 156,
+      "rotation": 1,
+      "sourceHash": "6581861df36be5b6b408b2cf971e85e67e4b1bf4bd264035bb8dff77d53f329e"
+    },
+    "original_black_piano": {
+      "file": "original_black_piano-1c4a55d8a926.webp",
+      "width": 192,
+      "height": 191,
+      "rotation": 0,
+      "sourceHash": "0b456f4096a297b78b818eb72ff469ad53a89fdf3dc8cc8b937d268fc964e0bc"
+    },
+    "original_cream_piano": {
+      "file": "original_cream_piano-7b560ceea50f.webp",
+      "width": 192,
+      "height": 191,
+      "rotation": 0,
+      "sourceHash": "a0860d87c9c50d007a2dbb608619a8b8d00e64fd30650f379af97879ffda034d"
+    },
+    "original_glass_table": {
+      "file": "original_glass_table-824a961937c8.webp",
+      "width": 192,
+      "height": 142,
+      "rotation": 0,
+      "sourceHash": "cfea815ff135d3c00f68fb6033d44c771efc1e5e6397269a08850f1d503f31c8"
+    },
+    "original_gold_armchair": {
+      "file": "original_gold_armchair-3e91631e458c.webp",
+      "width": 173,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3d25f396972f337d415802d7784b7fcb77d4d619043d6b89bf7b7117e48df1c7"
+    },
+    "original_gold_table": {
+      "file": "original_gold_table-7a99626c3d09.webp",
+      "width": 192,
+      "height": 148,
+      "rotation": 0,
+      "sourceHash": "f6430ed532c012b1a4d32f0bec13103a4dfcf50d9187a842f336794728ca0b88"
+    },
+    "original_grass_floor": {
+      "file": "original_grass_floor-ac0686d9ba07.webp",
+      "width": 160,
+      "height": 80,
+      "rotation": 0,
+      "sourceHash": "eda4db9288568bf0b3194607a577e12901592ae7a8d660adae33d1a70b0ebc4c"
+    },
+    "original_pool_floor": {
+      "file": "original_pool_floor-ffa16fe27212.webp",
+      "width": 160,
+      "height": 80,
+      "rotation": 0,
+      "sourceHash": "09e8ce98d85b84906325ff96a843ba620feb31581761e465300dc62b9845b557"
+    },
+    "original_sand_floor": {
+      "file": "original_sand_floor-514093515a59.webp",
+      "width": 160,
+      "height": 80,
+      "rotation": 0,
+      "sourceHash": "e1d9cbc924065d35c4f7dac0d8ac93efaa0419fae4e02051a967b2b09f1ae2f7"
+    },
+    "original_stone_floor": {
+      "file": "original_stone_floor-604a6c3eb014.webp",
+      "width": 160,
+      "height": 80,
+      "rotation": 0,
+      "sourceHash": "3e0c7c76da360540f823b995da3533ea80d4db5c5d60b833120bc5c2b3e25c56"
+    },
+    "original_striped_table": {
+      "file": "original_striped_table-86baefcf1b51.webp",
+      "width": 192,
+      "height": 140,
+      "rotation": 0,
+      "sourceHash": "faedfe5f3246ac3960baefa463a8edf3fa03459f85bdb684f2724fc448b659c6"
+    },
+    "original_water_floor": {
+      "file": "original_water_floor-33863ce50f9b.webp",
+      "width": 160,
+      "height": 80,
+      "rotation": 0,
+      "sourceHash": "a4b58ff4011a9491318738abd85b0e77232ed9583db3fb5c823bb65cc1b2b5b2"
+    },
+    "patio_barbecue": {
+      "file": "patio_barbecue-e7f27da0e344.webp",
+      "width": 192,
+      "height": 155,
+      "rotation": 0,
+      "sourceHash": "6003ab6bbe64812b89d93aafbdb1d798fe51efa178f26fd09920ac25c3911a49"
+    },
+    "patio_bartender": {
+      "file": "patio_bartender-8b1737ed8fba.webp",
+      "width": 96,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f9e76f03c812043dec04b0fef0a31113b7aaabd358ba57e1130d69b77ca2ccab"
+    },
+    "patio_bin": {
+      "file": "patio_bin-fe5200938a98.webp",
+      "width": 174,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "21db37105392f20c5a1830841eb62bc445f7bf66009c1a62e4c629ce73ad3904"
+    },
+    "patio_birdhouse": {
+      "file": "patio_birdhouse-2f9d07658c2c.webp",
+      "width": 116,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f07bf252a59b7d7555bfce12ddb0e70c8660964c678bbdaa29004afe17d16bdd"
+    },
+    "patio_brick_block": {
+      "file": "patio_brick_block-88b8dbfd545a.webp",
+      "width": 139,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a128facc16a34e8fa60aaea9afa6b2dc5405e8d08a85f030cff6a1d293db2ff9"
+    },
+    "patio_brick_wall": {
+      "file": "patio_brick_wall-c1b69bceb3ff.webp",
+      "width": 188,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "45608fb6e7e64c5ed9106ba6b89b8f491eb092a9fd3ca5f8694e3e19dc78f51f"
+    },
+    "patio_chair_classic": {
+      "file": "patio_chair_classic-a645180be63c.webp",
+      "width": 137,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "063c69066911b8381b46202b145442b1f3ecb184abbe04546361998014a2b15e"
+    },
+    "patio_chair_wicker": {
+      "file": "patio_chair_wicker-94304883bdef.webp",
+      "width": 151,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "161be994ae6358fadbae451097058dc557cf765fc5bb9dfdb52b745a21c32ca3"
+    },
+    "patio_fence_metal": {
+      "file": "patio_fence_metal-7ea337584422.webp",
+      "width": 167,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e5af6a4881aa6eb61534fd1f181bcc2f42dfc735243207bbf83c125cce089fba"
+    },
+    "patio_fence_metal_short": {
+      "file": "patio_fence_metal_short-b5496b38f7d5.webp",
+      "width": 105,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5120e76c00f969d0301f8f866d0cc673151a298362618ad93b0c823e75ce3cd0"
+    },
+    "patio_fence_white": {
+      "file": "patio_fence_white-c7ac78aecc18.webp",
+      "width": 189,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "168910312dd41656fee5b79c0a12fe3d94a5c89f2e9c7c1e79c0cdeac1ad0974"
+    },
+    "patio_fence_white_short": {
+      "file": "patio_fence_white_short-c00d2bd6abab.webp",
+      "width": 135,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c9e0cd59f280c01dcf1f4b33d92ab6ccd7b6a1f2e0c0a8f90a69afe7d7ba8077"
+    },
+    "patio_fence_wood": {
+      "file": "patio_fence_wood-417f5450f297.webp",
+      "width": 172,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "0b39b504c2f3cff01a1c114b89096933181fc73a5a73589c34f0d5cd2501ecbd"
+    },
+    "patio_fence_wood_short": {
+      "file": "patio_fence_wood_short-a07edc8e0241.webp",
+      "width": 114,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "062eadd5e4f4d94ff9d58aaa5593b883fd17811217579aecaacc4bfbd01f3b42"
+    },
+    "patio_floor_cobble": {
+      "file": "patio_floor_cobble-9423d41205d3.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "349b53fb147f61a469866bd0731ed344d89957fd885b553227b421f49ae44fed"
+    },
+    "patio_floor_garden_parquet": {
+      "file": "patio_floor_garden_parquet-b857975db3ae.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "339be26a91a77f673dd80009199b22d58d943b1b87ddfeeae97b13704eaa2581"
+    },
+    "patio_floor_grass": {
+      "file": "patio_floor_grass-1c61e2523d29.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "614f41cc05f16415de69505a9101ff8545b87b1709e2cbfa5371c89d06b28b11"
+    },
+    "patio_floor_sandstone": {
+      "file": "patio_floor_sandstone-54cfe82428c1.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "888a09e7d733631b674e3c166a5db2a5a4f67dd4c4791c99f445b19482ff3b0a"
+    },
+    "patio_floor_stone_circle": {
+      "file": "patio_floor_stone_circle-6e644eb4bdc5.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "b914a69fe672108941d1a7952e4071ccb8096138e5f09d6aa3333ea27328bdd5"
+    },
+    "patio_floor_stones": {
+      "file": "patio_floor_stones-333142ce24e5.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "4f0ace481b89331f18151c7346d0c525834f6fc43ea81d67ed11b056836dfe7f"
+    },
+    "patio_flower_hedge_block": {
+      "file": "patio_flower_hedge_block-a973db7bd636.webp",
+      "width": 192,
+      "height": 177,
+      "rotation": 0,
+      "sourceHash": "5d6bf68f7edd815d103702d2bb046ac31ed59f02d89b6584bcbdd66c02fa9fa9"
+    },
+    "patio_flower_hedge_wall": {
+      "file": "patio_flower_hedge_wall-6c1f68d3d7eb.webp",
+      "width": 184,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c7c0ad23f7cd9759f072493720815d63a9047546efdf1e861dc1b1628316cf4b"
+    },
+    "patio_garden_arch": {
+      "file": "patio_garden_arch-0b10ab60f748.webp",
+      "width": 95,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "77f92814888868dc635700332bfdada0c03240a4d7464828e0eddca73547707a"
+    },
+    "patio_garden_counter": {
+      "file": "patio_garden_counter-8b4fdaf0d022.webp",
+      "width": 192,
+      "height": 171,
+      "rotation": 1,
+      "sourceHash": "2d9e6c4abc8ef3699b3c55a94bebc46c656cc2168ac83cf2810cbd2715442c6b"
+    },
+    "patio_garden_torch": {
+      "file": "patio_garden_torch-1f004a66dc7d.webp",
+      "width": 91,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a5f500760f27cf5c54ccd409df67d2ba6a69c62ae880bcb14aae3dc05682fff7"
+    },
+    "patio_garden_umbrella": {
+      "file": "patio_garden_umbrella-1098b3ae60b0.webp",
+      "width": 149,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "d46c46afdc0f6101b35edd5698bcb9264fbca106add1d8b060e632d7992d2cae"
+    },
+    "patio_gardener": {
+      "file": "patio_gardener-ddbd6b714dfc.webp",
+      "width": 154,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b8ca4e5c4b146d5e5bc37bd1ea681b7203c60b9d436c0c74df1e7ae74e4d6a98"
+    },
+    "patio_harpist": {
+      "file": "patio_harpist-71ef6e5c0850.webp",
+      "width": 125,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "acf69654a54565e3f470db2720ad6dd9d57cf4febffe091b235376eca5026397"
+    },
+    "patio_hawaiian_torch": {
+      "file": "patio_hawaiian_torch-f4247d6537b5.webp",
+      "width": 51,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "310d9ab9d32344e95263ab7757302425c413904bd17823d3e3a1cf04235a8253"
+    },
+    "patio_hedge_block": {
+      "file": "patio_hedge_block-63761ff06090.webp",
+      "width": 192,
+      "height": 174,
+      "rotation": 0,
+      "sourceHash": "f44d7cebec9b59d89d47501d6d61edfa02a0e891d756565ab329aece78126cc0"
+    },
+    "patio_hedge_wall": {
+      "file": "patio_hedge_wall-cd48d469441b.webp",
+      "width": 192,
+      "height": 181,
+      "rotation": 0,
+      "sourceHash": "719dc192f1e38737db0da0db8c2fcb819f9900fe96871157f157ed71aa61e82e"
+    },
+    "patio_hibiscus_red": {
+      "file": "patio_hibiscus_red-19c3a07bd902.webp",
+      "width": 174,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b9214e7439cbbff8ceb654f2ff2966f8ce64d9a823677a8fd8a666bcd855af1e"
+    },
+    "patio_hibiscus_yellow": {
+      "file": "patio_hibiscus_yellow-139e4369bcd1.webp",
+      "width": 180,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "ac94730b2d0bca8da1654dbcffc56927a937707824cfdaceeb0fc17605a24587"
+    },
+    "patio_lamp_post": {
+      "file": "patio_lamp_post-94ac945a08fc.webp",
+      "width": 55,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f2fb722cc19e99846e740c4653f74bf9d73bb90ef8a681f78a7acfa63276859b"
+    },
+    "patio_portrait_painter": {
+      "file": "patio_portrait_painter-28e4b05f071a.webp",
+      "width": 117,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "50cac2c5a6782402da7972e5ac3b749d3f603e76375b9a24017bc3c5577d7360"
+    },
+    "patio_table_classic": {
+      "file": "patio_table_classic-0fe8d538ed00.webp",
+      "width": 192,
+      "height": 175,
+      "rotation": 0,
+      "sourceHash": "279d78b78ebf1aa5c8d726bdf6bedb1ad7ced3c3d460b3846ff156d8b1e612e7"
+    },
+    "patio_table_wicker": {
+      "file": "patio_table_wicker-09e6854d7d08.webp",
+      "width": 192,
+      "height": 171,
+      "rotation": 0,
+      "sourceHash": "cf00c73259166b35dfbb40f7d8b748cff9e61a19b9ef12624ae650460501c4cb"
+    },
+    "patio_topiary_bear": {
+      "file": "patio_topiary_bear-c1856fef02b4.webp",
+      "width": 151,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "931c3a8e9ac3b0aafaf37332cfabe8ea178bc1ddbb7a6b86f34577e45c1aebc9"
+    },
+    "patio_topiary_cone": {
+      "file": "patio_topiary_cone-88688a573c47.webp",
+      "width": 72,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "6f2cb487576d7e278f1623af3b7a6fbf7a20124bf1d3ff9357cbbdb04b363ce3"
+    },
+    "patio_topiary_flamingo": {
+      "file": "patio_topiary_flamingo-c7eec3f6ca9a.webp",
+      "width": 101,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "7d4d316431aa7e162a95d9464d78485a01340841b16dd533b0ad879c162e0800"
+    },
+    "patio_topiary_square": {
+      "file": "patio_topiary_square-274fba658637.webp",
+      "width": 96,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "640bf5dbd98a86de2839ec1fbc82c62208747311243f82f19a85c39d8f20b9b4"
+    },
+    "pink_square_chair": {
+      "file": "pink_square_chair-a7dfd1e13664.webp",
+      "width": 121,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "714370751654ef2e8e37314a08dd87dedf67c59d5987f1abd14846d53958716d"
+    },
+    "pop_chair_animal_print": {
+      "file": "pop_chair_animal_print-82607a3711c7.webp",
+      "width": 192,
+      "height": 182,
+      "rotation": 0,
+      "sourceHash": "386b0f458187dc7a43e4ac0a5050d35263cba93875ddbde23ddb4e85966f4f05"
+    },
+    "pop_chair_mirror_ball": {
+      "file": "pop_chair_mirror_ball-9d0f2337151f.webp",
+      "width": 177,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "d5cc3ddee8f9304e6460bf4eb1da06aff63559bc413134f34bcd3243690c78bf"
+    },
+    "pop_chair_pop": {
+      "file": "pop_chair_pop-a7ca2ff2c0e1.webp",
+      "width": 163,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "2731e3127717b0a7bb60e97fd466cba1e86138ee84c7bbf8f706f640b0a203fe"
+    },
+    "pop_chair_queen": {
+      "file": "pop_chair_queen-8be50bd8bb38.webp",
+      "width": 113,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "529ef9af16fb93a6882c7c1107a375800cf9a16a1a8f5e09a14b17592de7a122"
+    },
+    "pop_chair_shoe": {
+      "file": "pop_chair_shoe-850e6572e1f9.webp",
+      "width": 150,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "35b9de9a19a75d0d31d1cbd6465f750fa00be71606668ea486078ce31e4921e9"
+    },
+    "pop_counter_disco": {
+      "file": "pop_counter_disco-ad0236931a06.webp",
+      "width": 192,
+      "height": 157,
+      "rotation": 1,
+      "sourceHash": "48e68aaf1bfa91fae18ff9f0dbf21245ff4f51950a63357b3e690656d7bc2bd6"
+    },
+    "pop_stove_dj": {
+      "file": "pop_stove_dj-b43bb98f606d.webp",
+      "width": 192,
+      "height": 144,
+      "rotation": 0,
+      "sourceHash": "a2021a83f01406651d7f87e3805928829cfef47b59c8fdeb28f161b2fefd7a81"
+    },
+    "pop_table_disco": {
+      "file": "pop_table_disco-5f3064aee787.webp",
+      "width": 192,
+      "height": 170,
+      "rotation": 0,
+      "sourceHash": "be0a9f80c1366d103310b3874114f3333a73b17accdc851a6d3a54e6a6de0f0f"
+    },
+    "pop_table_mirror_ball": {
+      "file": "pop_table_mirror_ball-28038a7f1a77.webp",
+      "width": 192,
+      "height": 160,
+      "rotation": 0,
+      "sourceHash": "e2dbe3f4a80af2701e8521fe3d8807e869ee3724cc8d1e3d603c568db2c730a4"
+    },
+    "pop_table_pop": {
+      "file": "pop_table_pop-8ceed92d198d.webp",
+      "width": 192,
+      "height": 129,
+      "rotation": 0,
+      "sourceHash": "592739d1dd06e6a83e7262eddac2876c2178e7cdfaaae101a705431bb67ab0fc"
+    },
+    "pop_table_queen": {
+      "file": "pop_table_queen-58cf5f2418c1.webp",
+      "width": 192,
+      "height": 136,
+      "rotation": 0,
+      "sourceHash": "4c039cd669b4ae732a2288b16e0d6a4023d568351b754cba668df5f24a68d7f1"
+    },
+    "reconstructed_floor_black_checker": {
+      "file": "reconstructed_floor_black_checker-9c4c0c359ad2.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "2c9bee102c09c62166a3606da24c536d6cd3ae5b6452532a86b32873e5b77161"
+    },
+    "reconstructed_floor_blue_loops": {
+      "file": "reconstructed_floor_blue_loops-53bdbde7f4ea.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "adf00849ea3adb46073b2a07f2f26df7ebc99a9b0b8fbce04579a4522b78a666"
+    },
+    "reconstructed_floor_cinema_facets": {
+      "file": "reconstructed_floor_cinema_facets-21c96539defa.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "3b1e6e6849957f85e8b97050dc1ac7b0819715914f35e89f2323c2ebdb89d618"
+    },
+    "reconstructed_floor_cinema_gray": {
+      "file": "reconstructed_floor_cinema_gray-a359cd824c34.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "8daa127983c33f5bb7c65410486e52f8d82827b2cadce998be9632980e492ae8"
+    },
+    "reconstructed_floor_cinema_icons": {
+      "file": "reconstructed_floor_cinema_icons-2d70a0b0d42a.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "e3bda3fbd03c2967b62163ef9da284dbe5595857996a9d2de1373b2f60cd7378"
+    },
+    "reconstructed_floor_cinema_stars": {
+      "file": "reconstructed_floor_cinema_stars-2676678f5722.webp",
+      "width": 192,
+      "height": 98,
+      "rotation": 0,
+      "sourceHash": "c316f7abc1372785250c7aa350ed25170c8d1cea15a949cb7c65e421a3016626"
+    },
+    "reconstructed_floor_fifties": {
+      "file": "reconstructed_floor_fifties-28d5848b7b06.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "7676da07f7b5b69a967357f75e2010d2e4f27014fd1235894feab2784e86d526"
+    },
+    "reconstructed_floor_floral": {
+      "file": "reconstructed_floor_floral-6d7e2a1dfa1f.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "a76fe212c71a2de3a735a6b734efd9bcf3410317ca2581ff72073b543a3a4fd4"
+    },
+    "reconstructed_floor_gray_checker": {
+      "file": "reconstructed_floor_gray_checker-f39c569252bd.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "cbafab2c6654cee45dee23182ca6ec357ba4c24b4619f30d72791515e4c516f9"
+    },
+    "reconstructed_floor_octagon": {
+      "file": "reconstructed_floor_octagon-0629f82650d4.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "24c65e245d1050a87ee5a0953b8677432a54e0d086727faa335e632e2d6eb291"
+    },
+    "reconstructed_floor_olive_stone": {
+      "file": "reconstructed_floor_olive_stone-cfce480b9fea.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "ff51c7ede73109d36bfda756f1652dcb37255d50773e57b40adc8b01d8afc93e"
+    },
+    "reconstructed_floor_retro": {
+      "file": "reconstructed_floor_retro-4fc2bafcbc08.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "26abc0f40635df9f917a33f8135c8a941558a0e24ce906a002e6f04e9170430f"
+    },
+    "reconstructed_floor_tatami": {
+      "file": "reconstructed_floor_tatami-3a2427c650a3.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "df8707767b942a1a5cec6e6eb9e5d78a5257f29094bbe6fe2d5e257f5e1e2294"
+    },
+    "reconstructed_floor_white_marble": {
+      "file": "reconstructed_floor_white_marble-af9cf8bbd932.webp",
+      "width": 192,
+      "height": 97,
+      "rotation": 0,
+      "sourceHash": "684808c97e98867cb987992595b6aae40f345a4b6e5660e195a82702020e943c"
+    },
+    "reconstructed_wall_bamboo": {
+      "file": "reconstructed_wall_bamboo-7fcaedabdd2a.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "444b39ec98401dc9a78736103facb081717fd01e8dfa2a2cceb9583249918b36"
+    },
+    "reconstructed_wall_cinema": {
+      "file": "reconstructed_wall_cinema-e8b370004fec.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "48416074b8c9fbea4975853b27c315769667954a3e8a3a1687186ce0868a5c1e"
+    },
+    "reconstructed_wall_cinema_fans": {
+      "file": "reconstructed_wall_cinema_fans-9c05d14448a1.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "4ea59d0234267b64ebc77b124628de5b301507e10b4200af579b0c0fb8853529"
+    },
+    "reconstructed_wall_cinema_teal": {
+      "file": "reconstructed_wall_cinema_teal-dfda1d8427df.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "5b6f5cd82f15e4e77cc134210d231f2e732f6c7b06ae0f28eaa4ef64b007d722"
+    },
+    "reconstructed_wall_dark_stripes": {
+      "file": "reconstructed_wall_dark_stripes-a5ce7e6d9a2c.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "68e547a3c93095af36c280ac31ad1e9bd5ca2d6537352ca7bff7beff51bf3df2"
+    },
+    "reconstructed_wall_diner_red": {
+      "file": "reconstructed_wall_diner_red-c30985fb587a.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3c4060df360350b359166b106e7ff10a566d25d69c2d20e2b1c4435f8876ca04"
+    },
+    "reconstructed_wall_diner_teal": {
+      "file": "reconstructed_wall_diner_teal-d3bb7730c6cb.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "cb7de500fbbaf96a3de6922346a4160b797de8244d34b283554ab9e7a4f9cbeb"
+    },
+    "reconstructed_wall_grenat": {
+      "file": "reconstructed_wall_grenat-21f2a79ac637.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "a7454a0751e89a8b6e2115107c73f137f4a1f14edddfd1cbe84b33c437a6e12c"
+    },
+    "reconstructed_wall_ivy_stone": {
+      "file": "reconstructed_wall_ivy_stone-035a05465bec.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3d7a001c7e3f6dcd2df24dc1e424abfa40d3cc17e0db065b0a9721207f207d4f"
+    },
+    "reconstructed_wall_japan_navy": {
+      "file": "reconstructed_wall_japan_navy-dacc00443cf4.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "0faa71cfa6acf6ffdbf1c1afcac5f1e87bfda04b1ed40bb92d1b3ac0c101f2ef"
+    },
+    "reconstructed_wall_japan_white": {
+      "file": "reconstructed_wall_japan_white-bea515a9b4b8.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "3d29d9d53af34d531928a21f28a933db845a1cbbc896d486c490d003206115d7"
+    },
+    "reconstructed_wall_lilac_branches": {
+      "file": "reconstructed_wall_lilac_branches-ca4c1be72bdf.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "48ffb43760649645619d56c4f363f222ee50067e2400ec19cc9782a992bcc52c"
+    },
+    "reconstructed_wall_paris_lilac": {
+      "file": "reconstructed_wall_paris_lilac-c0c8a2b26784.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "272f6560cfb1a650de97b492040b1def7e3f5c7b23e676633b59e2de97b0b806"
+    },
+    "reconstructed_wall_paris_scroll": {
+      "file": "reconstructed_wall_paris_scroll-de9dad795181.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "39168d1c83548946255014bf3e7bbcb2ad5f2fe0bd48f3b88f018ceb9a81afd4"
+    },
+    "reconstructed_wall_purple_lattice": {
+      "file": "reconstructed_wall_purple_lattice-6c89ec6c176e.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "945c085d6a684200e2ec5916d43b5d8f03d79498010886942329973bf6133e24"
+    },
+    "reconstructed_wall_retro": {
+      "file": "reconstructed_wall_retro-48bb367dd3ac.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "63a1281f59071e03643c19dde60b7f6843a4ef8a2fc47b5517e31db71aee4aa4"
+    },
+    "reconstructed_wall_shoji": {
+      "file": "reconstructed_wall_shoji-194c318c1c0c.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "98486b042b0ebcdcf183af01b03d4ade20db91be32ffaac4184d2acb1b6c9fe3"
+    },
+    "reconstructed_wall_zebra": {
+      "file": "reconstructed_wall_zebra-0d09aae986a4.webp",
+      "width": 62,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "bf668e05ae1926f523d6b6c6f7bfd12e98e8c89f65ffc0ce2127c815a0fdd11d"
+    },
+    "restored_counter_aqua": {
+      "file": "restored_counter_aqua-20fabfa240b2.webp",
+      "width": 192,
+      "height": 169,
+      "rotation": 0,
+      "sourceHash": "61fef49d19408122c07fe37b81e48aae6a0424ce496843f35d50e2cfcad43f81"
+    },
+    "restored_counter_barrel": {
+      "file": "restored_counter_barrel-e41e595a0493.webp",
+      "width": 192,
+      "height": 135,
+      "rotation": 0,
+      "sourceHash": "d6a7c112b5f26f79843dd9ef432ea2633cb1a59f7ea77ba7f7bb708816823d50"
+    },
+    "restored_counter_blue_arcane": {
+      "file": "restored_counter_blue_arcane-f3c394f11ee5.webp",
+      "width": 192,
+      "height": 159,
+      "rotation": 0,
+      "sourceHash": "aec226f31f880751f6dd6bb34828fcaa76ed024cee0c088fb2549abff742e805"
+    },
+    "restored_counter_crystal": {
+      "file": "restored_counter_crystal-d4eb004f4c6c.webp",
+      "width": 192,
+      "height": 137,
+      "rotation": 0,
+      "sourceHash": "264d77ec859d653ef82e47018e30274cf0629eaf9fe72049b8d936323c7caee3"
+    },
+    "restored_counter_gold_carved": {
+      "file": "restored_counter_gold_carved-1a4c7e96730e.webp",
+      "width": 192,
+      "height": 140,
+      "rotation": 0,
+      "sourceHash": "77e486d8df90b3ef52cb59112b61f4c20df0ecce700a88bc40fa470e620d1a81"
+    },
+    "restored_counter_ice_white": {
+      "file": "restored_counter_ice_white-cee4dae3e6d5.webp",
+      "width": 192,
+      "height": 137,
+      "rotation": 0,
+      "sourceHash": "f0cefa70a4a3bc492add47265d2b444cbacf308e3b3329cd5f9253a577700527"
+    },
+    "restored_counter_mexico": {
+      "file": "restored_counter_mexico-d5da96cd3128.webp",
+      "width": 192,
+      "height": 138,
+      "rotation": 0,
+      "sourceHash": "fdc11a8c9583abe6ec4c6baadfa54752498dfd90dff0061b322b4685173fa407"
+    },
+    "restored_counter_olive_plate": {
+      "file": "restored_counter_olive_plate-e8f4c5fef229.webp",
+      "width": 192,
+      "height": 152,
+      "rotation": 0,
+      "sourceHash": "b662d05049b36f6b617fcc232b0dc2496a70813cac99aa268f3eb96ed52fd70e"
+    },
+    "restored_counter_pink_plate": {
+      "file": "restored_counter_pink_plate-0ba5dd06ec25.webp",
+      "width": 192,
+      "height": 149,
+      "rotation": 0,
+      "sourceHash": "79bf252c91fa62c05a8f365c7513f232f6d816438d1a11238c3a22cb2d57ed8c"
+    },
+    "restored_counter_pink_round": {
+      "file": "restored_counter_pink_round-bf5fd89ce6b7.webp",
+      "width": 192,
+      "height": 162,
+      "rotation": 0,
+      "sourceHash": "5f852ade10c2fa81a572cbdf31c019ad4e3dd41e267b523f2e0c1028faf40dd2"
+    },
+    "restored_counter_pirate": {
+      "file": "restored_counter_pirate-2fc983d5df0e.webp",
+      "width": 192,
+      "height": 159,
+      "rotation": 0,
+      "sourceHash": "2236e2a6adcf567a327395e1304e3d57379fc3534ec62ac46fdbef8429d0d8e9"
+    },
+    "restored_counter_red_capsule": {
+      "file": "restored_counter_red_capsule-e645af7841ec.webp",
+      "width": 192,
+      "height": 114,
+      "rotation": 0,
+      "sourceHash": "b44848466e5c317395376e102829e47a0576cb0b00f2f52454a76ecd82a3be8f"
+    },
+    "restored_counter_red_game": {
+      "file": "restored_counter_red_game-062140e9f811.webp",
+      "width": 192,
+      "height": 144,
+      "rotation": 0,
+      "sourceHash": "4f1ebdeedd84bc2e311028ca3f8019d0964b41ade1c936a130f27e1dba1f242d"
+    },
+    "restored_counter_star_round": {
+      "file": "restored_counter_star_round-abfb3c337764.webp",
+      "width": 192,
+      "height": 135,
+      "rotation": 0,
+      "sourceHash": "baaacee871d405e9ccecc684b836da743ec6a995af5ad84781f919aff9f25207"
+    },
+    "restored_counter_sun_disc": {
+      "file": "restored_counter_sun_disc-5ece6dc33125.webp",
+      "width": 192,
+      "height": 131,
+      "rotation": 0,
+      "sourceHash": "2c4e4292815c7dde64f80374b6599556cf5155148895a95ae17fd2f026e5d1b1"
+    },
+    "room_wall": {
+      "file": "room_wall-3f43ef7078cb.webp",
+      "width": 67,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "fe2e02e2882114121d6f7d7cdfde247d6ec8ae2cf3e43404c0ec108568a257ee"
+    },
+    "room_wall_corner": {
+      "file": "room_wall_corner-41bf2d4d485a.webp",
+      "width": 28,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "aef0ab0589e7cee8d928adfc881d9830d97dfe84ba5f0640694acfb51a71b5c7"
+    },
+    "starter_counter": {
+      "file": "starter_counter-ca2915281a62.webp",
+      "width": 192,
+      "height": 136,
+      "rotation": 0,
+      "sourceHash": "ca8ccd02218b2a05d55511aa5f8581e993d40d44cd16c4881c3242ed3d81cbe4"
+    },
+    "starter_stove": {
+      "file": "starter_stove-1df9706a718b.webp",
+      "width": 192,
+      "height": 136,
+      "rotation": 1,
+      "sourceHash": "6cef3956b90afd67113195e6b11c8b832ec6d252c285a997173a703acaeab325"
+    },
+    "supply_pantry_fridge": {
+      "file": "supply_pantry_fridge-0006394a24dd.webp",
+      "width": 154,
+      "height": 192,
+      "rotation": 1,
+      "sourceHash": "d20cb2dce306bf1855b56a8aea58b5f0f7a8c756f6ed44cc8eaad11e9fe7fba8"
+    },
+    "supply_pantry_large": {
+      "file": "supply_pantry_large-bb8cb1145d59.webp",
+      "width": 184,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "2d76cb71364016a9cff64a42db0deefac68bcc3c5e5f560d74471dd196cf9fd5"
+    },
+    "supply_pantry_metal": {
+      "file": "supply_pantry_metal-2c7ce6dd410b.webp",
+      "width": 154,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "da46abd0e53665a7d30a75b3e604c255828398f41ef16082799df17a1a27df5e"
+    },
+    "supply_pantry_small": {
+      "file": "supply_pantry_small-8312105db272.webp",
+      "width": 184,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "565dcca75534374c19fb619a0074da3536e38cf7b7910f3268447f717b44db79"
+    },
+    "support_stove_fundador": {
+      "file": "support_stove_fundador-84b0f56ce5f5.webp",
+      "width": 192,
+      "height": 142,
+      "rotation": 0,
+      "sourceHash": "110f73337054befa5381e8c9ceb3e865fd512a99888c462a9100fef56b8da28b"
+    },
+    "support_wall_cafe_apoiador": {
+      "file": "support_wall_cafe_apoiador-6e9ab14bae0d.webp",
+      "width": 91,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "b7a2cdba70e3a03b1f3c037914abd4c2d3b9934a482218314b5e4c273c0a6318"
+    },
+    "video_lote01_chair_golden_wood": {
+      "file": "video_lote01_chair_golden_wood-a7baac5e9ee2.webp",
+      "width": 133,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "61e60794a1a1efd55220ce0405c202cd87cacd81633ad53b132d5bb137a78f3c"
+    },
+    "video_lote01_chair_round_wood": {
+      "file": "video_lote01_chair_round_wood-737ed854e349.webp",
+      "width": 192,
+      "height": 179,
+      "rotation": 0,
+      "sourceHash": "bb4f99322f63251308bb107757803d426edfbe91672673701a31805a082df7c6"
+    },
+    "video_lote01_chair_teal": {
+      "file": "video_lote01_chair_teal-b7606c54dd29.webp",
+      "width": 136,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "281ed5822f1c68a79b065024b283878c695ddb149bcc737affce22b080bf4dd7"
+    },
+    "video_lote01_chair_tutti_frutti": {
+      "file": "video_lote01_chair_tutti_frutti-f7101ef1421a.webp",
+      "width": 141,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e36d161044c6a9915145b926fb7069f2493b4427ad8de2f4be4f5bc28481ac14"
+    },
+    "video_lote01_chair_wood_slats": {
+      "file": "video_lote01_chair_wood_slats-f804f8b87fb7.webp",
+      "width": 131,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "786e0771a04eafc0a712b1e6151670e6fb717d7f117d04a6afa61ef5563443c4"
+    },
+    "video_lote01_table_cream": {
+      "file": "video_lote01_table_cream-fe9d9d30b86c.webp",
+      "width": 192,
+      "height": 148,
+      "rotation": 0,
+      "sourceHash": "171bf396d896949ea6e1289ebbba317304cc222e3e325ddd72bcb24cbd899024"
+    },
+    "video_lote01_table_pink": {
+      "file": "video_lote01_table_pink-7a2de007a3a2.webp",
+      "width": 192,
+      "height": 155,
+      "rotation": 0,
+      "sourceHash": "9c6383526d2112d9c1d87c3a86928d94904cc6409aefb3f8d8dac0c4b943c433"
+    },
+    "video_lote01_table_round_glass": {
+      "file": "video_lote01_table_round_glass-0617ce467a23.webp",
+      "width": 192,
+      "height": 133,
+      "rotation": 0,
+      "sourceHash": "815eaca6ddb4a19f8ef69150c2283a6fac76f3716738e666e9ba09b9141eded1"
+    },
+    "video_lote01_table_square_glass": {
+      "file": "video_lote01_table_square_glass-2a60fbfb1fc3.webp",
+      "width": 192,
+      "height": 155,
+      "rotation": 0,
+      "sourceHash": "a6072df004911d034622d3c689b139097df234b68f7ee22987310c37b784ad55"
+    },
+    "video_lote02_chair_black_pink": {
+      "file": "video_lote02_chair_black_pink-1c2af8945eeb.webp",
+      "width": 131,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "373761833b79098237f0e35082fdcb70a5d19422a0f08fa3df54e84c9efcea54"
+    },
+    "video_lote02_chair_carved_wood": {
+      "file": "video_lote02_chair_carved_wood-4f32a4020e4b.webp",
+      "width": 135,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f13c6ed0144ba227b14c4b6f51a59dc0965be544ecf29b9b16a25527ed4bd9e2"
+    },
+    "video_lote02_chair_dark_red": {
+      "file": "video_lote02_chair_dark_red-db57e2c64ec5.webp",
+      "width": 115,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "1541cb7ad3c2e5d5ea86929a1943084929bc8e532a37b672fbc6ebb8f266bdba"
+    },
+    "video_lote02_chair_green": {
+      "file": "video_lote02_chair_green-abcc78f3d77e.webp",
+      "width": 139,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "40188a9f57d70718bea9d172a1679bf41c961ec5c9fe6ab32961666828b70f25"
+    },
+    "video_lote02_chair_purple": {
+      "file": "video_lote02_chair_purple-d1fbe982e0b3.webp",
+      "width": 135,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "56105b842a3f5be7ae7d36faf23049d07d47c4f5c5493abe54ab1d67cf16265c"
+    },
+    "video_lote02_chair_rainbow": {
+      "file": "video_lote02_chair_rainbow-fd0463b23a2e.webp",
+      "width": 133,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "e53cf0c4e1d6f48b905a08a73821a68545ca6aec41ed9eec5fc581b390934c33"
+    },
+    "video_lote02_chair_red_gold": {
+      "file": "video_lote02_chair_red_gold-8ac64d2656cf.webp",
+      "width": 126,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "63590d9cf2600a4b9ffc3b8a529548bb20210055ce5a53d9766a69daccf991e1"
+    },
+    "video_lote02_chair_red_modern": {
+      "file": "video_lote02_chair_red_modern-3db9b8341c80.webp",
+      "width": 161,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f62616f5ee6ed61d5fb3e0f52a009dc638d9aa488a96076d38a392fcd22d88c5"
+    },
+    "video_lote02_chair_red_round": {
+      "file": "video_lote02_chair_red_round-2ce86773f0fb.webp",
+      "width": 134,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "c320e5bbb9b280a98ab4eab251a1e11fdd87363aaaa535c09ca94017f7681065"
+    },
+    "video_lote02_chair_red_white": {
+      "file": "video_lote02_chair_red_white-44381a35df9a.webp",
+      "width": 123,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "44a40a146f25ad1090987094ddc54008b38feae762c715bebe653951a52a5ee4"
+    },
+    "video_lote02_table_glass_wood": {
+      "file": "video_lote02_table_glass_wood-677b53d74dc7.webp",
+      "width": 192,
+      "height": 150,
+      "rotation": 0,
+      "sourceHash": "c14b5cf52ae06916ed64b83c9675ac9da64cb9d37640064256158a106e46a20e"
+    },
+    "video_lote02_table_japan_round": {
+      "file": "video_lote02_table_japan_round-94bb5efd0be5.webp",
+      "width": 192,
+      "height": 181,
+      "rotation": 0,
+      "sourceHash": "b3dd38f39725d94cc6a7ba07216a03c3aa333e3adf524ea4a8a69ff919038662"
+    },
+    "video_lote02_table_octagonal_wood": {
+      "file": "video_lote02_table_octagonal_wood-a167b41675a1.webp",
+      "width": 192,
+      "height": 143,
+      "rotation": 0,
+      "sourceHash": "788916a9b8b6c9545d8c8601d54929d1de85ed01e1036eebbbccc1b7120f087a"
+    },
+    "video_lote02_table_purple_mosaic": {
+      "file": "video_lote02_table_purple_mosaic-e46bae18f901.webp",
+      "width": 192,
+      "height": 153,
+      "rotation": 0,
+      "sourceHash": "732790e174a59b515fa2236ba2ca9036ed2c3b29261453f1f10f9a451f9e14b1"
+    },
+    "video_lote02_table_record": {
+      "file": "video_lote02_table_record-cfe1f2128e1b.webp",
+      "width": 192,
+      "height": 139,
+      "rotation": 0,
+      "sourceHash": "7fff02dbce419fa152c418367ec2364851f914871ce933a1d1f4df303be0cea1"
+    },
+    "video_lote02_table_red_black": {
+      "file": "video_lote02_table_red_black-def364dc8730.webp",
+      "width": 192,
+      "height": 155,
+      "rotation": 0,
+      "sourceHash": "1456d66312a4e44740dec43477328ef994f2a9024f778c9bb2eec2af49b649b0"
+    },
+    "video_lote02_table_red_green_medallion": {
+      "file": "video_lote02_table_red_green_medallion-4b125e45192c.webp",
+      "width": 192,
+      "height": 155,
+      "rotation": 0,
+      "sourceHash": "0ab839ceee41babf8c7f46c7a47a71e75f57676d2266827e3b145266b246fed1"
+    },
+    "video_lote02_table_round_yellow": {
+      "file": "video_lote02_table_round_yellow-4ab43841e2b7.webp",
+      "width": 192,
+      "height": 165,
+      "rotation": 0,
+      "sourceHash": "8b1709f96341db5f03677afd428b9a31df5a6fe64f096b19d2fb47b10f391d7d"
+    },
+    "video_lote02_table_royal_red": {
+      "file": "video_lote02_table_royal_red-2056a2d48128.webp",
+      "width": 192,
+      "height": 143,
+      "rotation": 0,
+      "sourceHash": "46c8cda75e13f6f71f75d4d0e601a452ea903ab1a665bde746522201535139e8"
+    },
+    "video_lote02_table_wood_pattern": {
+      "file": "video_lote02_table_wood_pattern-091cce4d5e91.webp",
+      "width": 192,
+      "height": 138,
+      "rotation": 0,
+      "sourceHash": "6b97705477b27417839fa4304cbe9f318cedd49d0eec873c6a720cec381a534f"
+    },
+    "white_cloth_table": {
+      "file": "white_cloth_table-35640b905e06.webp",
+      "width": 192,
+      "height": 139,
+      "rotation": 0,
+      "sourceHash": "b9034e3afce210d470f8ae8c2b4f6a790a1ddf2fdd127a72f6e586cd02755265"
+    },
+    "wood_inlay_table": {
+      "file": "wood_inlay_table-7d71654aa9e4.webp",
+      "width": 192,
+      "height": 155,
+      "rotation": 0,
+      "sourceHash": "f9da1e16351dcf9f8df73f442f4a2a1eb672e6fd683f11f9e0093db6db84e428"
+    },
+    "young_wizard": {
+      "file": "young_wizard-c06feca0f6a4.webp",
+      "width": 96,
+      "height": 192,
+      "rotation": 0,
+      "sourceHash": "f3470229239d3ab7234213a49f50ba265a640720f56b9891f9501155947aa6c4"
+    }
+  }
+}

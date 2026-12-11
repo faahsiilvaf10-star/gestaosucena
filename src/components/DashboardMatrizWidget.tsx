@@ -319,7 +319,6 @@ export function DashboardMatrizWidget() {
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 font-bold text-gray-900">
-                    <span className="text-sm shrink-0">{c.icone}</span>
                     <span className="truncate">{c.nome}</span>
                   </div>
                   <div className="text-[11px] text-gray-600 font-medium truncate mt-0.5">

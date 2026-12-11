@@ -1,0 +1,22 @@
+{
+  "kind": "natal",
+  "edition": {
+    "id": "natal-2026",
+    "title": "Natal no Café",
+    "status": "active",
+    "enabled": true,
+    "startsAt": 1796094000000,
+    "endsAt": 1798772400000,
+    "exchangeEndsAt": 1799031600000,
+    "revision": 3,
+    "limits": {
+      "elfDaily": {
+        "blue": 32,
+        "green": 24,
+        "yellow": 18
+      },
+      "giftLightsDaily": 0
+    }
+  },
+  "now": 1796939553755
+}
