@@ -107,25 +107,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
       setIsSidebarCollapsed(true)
     }
   }, [location.pathname, isMobile])
-
-  // Café Mania: recolhe ao abrir o jogo (mais espaço p/ o iframe) e restaura
-  // o estado anterior ao sair. Não grava em hydro_sidebar_collapsed — é só
-  // um ajuste temporário da sessão, a preferência do usuário continua salva.
-  const cafeSidebarRestoreRef = useRef<boolean | null>(null)
-  useEffect(() => {
-    const onCafeMania = location.pathname.startsWith('/cafe-mania')
-    if (onCafeMania) {
-      if (cafeSidebarRestoreRef.current === null) {
-        cafeSidebarRestoreRef.current = isSidebarCollapsed
-      }
-      setIsSidebarCollapsed(true)
-    } else if (cafeSidebarRestoreRef.current !== null) {
-      setIsSidebarCollapsed(cafeSidebarRestoreRef.current)
-      cafeSidebarRestoreRef.current = null
-    }
-    // isSidebarCollapsed fica fora das deps de propósito: o efeito roda só na troca de rota.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname])
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/dashboard/'
   const isDesvios = location.pathname.startsWith('/seguranca/desvios')
   const [isIOS, setIsIOS] = useState(false)
