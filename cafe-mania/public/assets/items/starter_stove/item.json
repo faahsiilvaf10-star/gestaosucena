@@ -1,0 +1,331 @@
+{
+  "id": 3070000,
+  "classname": "starter_stove",
+  "name": "Fogão",
+  "type": 3,
+  "kind": "stove",
+  "thumbnailRotation": 1,
+  "priceGold": 1000,
+  "purchasable": true,
+  "legacyClassName": "Stove01",
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 32,
+  "parts": [
+    {
+      "file": "kitchen-art-0-iso.png",
+      "width": 158,
+      "height": 112,
+      "left": -79,
+      "top": -32,
+      "rotation": 0
+    },
+    {
+      "file": "kitchen-art-1-iso.png",
+      "width": 158,
+      "height": 112,
+      "left": -79,
+      "top": -32,
+      "rotation": 1
+    },
+    {
+      "file": "kitchen-art-2-iso.png",
+      "width": 158,
+      "height": 112,
+      "left": -79,
+      "top": -32,
+      "rotation": 2
+    },
+    {
+      "file": "kitchen-art-3-iso.png",
+      "width": 158,
+      "height": 111,
+      "left": -79,
+      "top": -32,
+      "rotation": 3
+    }
+  ],
+  "stoveCondition": {
+    "frames": [
+      {
+        "rotation": 0,
+        "file": "dirty-0-iso.png",
+        "dishAnchor": {
+          "x": 1,
+          "y": 5
+        }
+      },
+      {
+        "rotation": 1,
+        "file": "dirty-1-iso.png",
+        "dishAnchor": {
+          "x": -1,
+          "y": 5
+        }
+      },
+      {
+        "rotation": 2,
+        "file": "dirty-2-iso.png",
+        "dishAnchor": {
+          "x": 1,
+          "y": 6
+        }
+      },
+      {
+        "rotation": 3,
+        "file": "dirty-3-iso.png",
+        "dishAnchor": {
+          "x": -1,
+          "y": 6
+        }
+      }
+    ]
+  },
+  "source": {
+    "stoveGauge": {
+      "height": 32,
+      "projection": "2:1",
+      "footprint": "160×80",
+      "originalParts": [
+        {
+          "file": "rotation-0.png",
+          "width": 160,
+          "height": 110,
+          "left": -80,
+          "top": -30,
+          "rotation": 0
+        },
+        {
+          "file": "rotation-1.png",
+          "width": 160,
+          "height": 110,
+          "left": -80,
+          "top": -30,
+          "rotation": 1
+        },
+        {
+          "file": "rotation-2.png",
+          "width": 160,
+          "height": 111,
+          "left": -80,
+          "top": -31,
+          "rotation": 2
+        },
+        {
+          "file": "rotation-3.png",
+          "width": 160,
+          "height": 111,
+          "left": -80,
+          "top": -31,
+          "rotation": 3
+        }
+      ]
+    },
+    "tabletopFourthCorner": {
+      "method": "Reamostragem por faces do PNG calibrado; quarto canto do tampo fecha o paralelogramo. Apoio no chão, offsets e resolução preservados.",
+      "controls": [
+        {
+          "rotation": 0,
+          "from": {
+            "x": 81,
+            "y": 76
+          },
+          "to": {
+            "x": 80.97895053458491,
+            "y": 79.86623658446277
+          }
+        },
+        {
+          "rotation": 1,
+          "from": {
+            "x": 81,
+            "y": 76
+          },
+          "to": {
+            "x": 81.0141368714262,
+            "y": 79.85852785784923
+          }
+        },
+        {
+          "rotation": 2,
+          "from": {
+            "x": 81,
+            "y": 76
+          },
+          "to": {
+            "x": 80.98299862049797,
+            "y": 79.88153470473776
+          }
+        },
+        {
+          "rotation": 3,
+          "from": {
+            "x": 81,
+            "y": 76
+          },
+          "to": {
+            "x": 81.01807995913988,
+            "y": 79.88178577359906
+          }
+        }
+      ]
+    },
+    "footprintRegistration202611": {
+      "method": "Translação vertical por pose até o vértice dos pés caber no losango 160×80; forma e escala preservadas, âncora do prato acompanha.",
+      "tool": "tools/furniture-calibration/register-footprint.mjs",
+      "shifts": [
+        {
+          "rotation": 0,
+          "dy": -3
+        },
+        {
+          "rotation": 1,
+          "dy": -3
+        },
+        {
+          "rotation": 2,
+          "dy": -3
+        },
+        {
+          "rotation": 3,
+          "dy": -3
+        }
+      ],
+      "beforeParts": [
+        {
+          "file": "gauge-0.png",
+          "width": 162,
+          "height": 113,
+          "left": -81,
+          "top": -32,
+          "rotation": 0
+        },
+        {
+          "file": "gauge-1.png",
+          "width": 162,
+          "height": 113,
+          "left": -81,
+          "top": -32,
+          "rotation": 1
+        },
+        {
+          "file": "gauge-2.png",
+          "width": 162,
+          "height": 113,
+          "left": -81,
+          "top": -32,
+          "rotation": 2
+        },
+        {
+          "file": "gauge-3.png",
+          "width": 162,
+          "height": 113,
+          "left": -81,
+          "top": -32,
+          "rotation": 3
+        }
+      ]
+    },
+    "provisionalRules": {
+      "priceGold": {
+        "value": 1000,
+        "reason": "Preço mínimo dos fogões iniciais definido pelo responsável em 15/11/2026; não comprova preço histórico."
+      }
+    },
+    "kitchenArt": {
+      "method": "Reconstrução ImageGen com escala proporcional, limpeza alfa e registro da base em tile 160×80.",
+      "master": "artes-geradas/cozinha-inicial/fogao-branco-master.png",
+      "sha256": "a88c512ee680407ecc6657549daea8a6a7aa94b0ff6a79f3842760373c3dc6f8",
+      "references": [
+        "gauge-0-hd3.png",
+        "gauge-1-hd3.png",
+        "gauge-2-hd3.png",
+        "gauge-3-hd3.png"
+      ]
+    },
+    "isoAngle": {
+      "method": "Remapeamento só vertical até as arestas 2:1; larguras e verticais preservadas.",
+      "tool": "tools/furniture-calibration/iso-angle.py",
+      "correction": {
+        "kind": "box",
+        "top": 0.559,
+        "bottom": 0.532,
+        "height": 32
+      },
+      "before": {
+        "parts": [
+          {
+            "file": "kitchen-art-0.png",
+            "width": 158,
+            "height": 117,
+            "left": -79,
+            "top": -39,
+            "rotation": 0
+          },
+          {
+            "file": "kitchen-art-1.png",
+            "width": 158,
+            "height": 117,
+            "left": -79,
+            "top": -39,
+            "rotation": 1
+          },
+          {
+            "file": "kitchen-art-2.png",
+            "width": 158,
+            "height": 117,
+            "left": -79,
+            "top": -39,
+            "rotation": 2
+          },
+          {
+            "file": "kitchen-art-3.png",
+            "width": 158,
+            "height": 117,
+            "left": -79,
+            "top": -39,
+            "rotation": 3
+          }
+        ],
+        "itemHeight": 32,
+        "stoveCondition": {
+          "frames": [
+            {
+              "rotation": 0,
+              "file": "dirty-0.png",
+              "dishAnchor": {
+                "x": 1,
+                "y": 2
+              }
+            },
+            {
+              "rotation": 1,
+              "file": "dirty-1.png",
+              "dishAnchor": {
+                "x": -1,
+                "y": 2
+              }
+            },
+            {
+              "rotation": 2,
+              "file": "dirty-2.png",
+              "dishAnchor": {
+                "x": 1,
+                "y": 3
+              }
+            },
+            {
+              "rotation": 3,
+              "file": "dirty-3.png",
+              "dishAnchor": {
+                "x": -1,
+                "y": 3
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "textureResolution": 3
+}

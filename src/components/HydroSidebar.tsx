@@ -159,18 +159,6 @@ export const NAV_ITEMS: NavItemDef[] = [
       </svg>
     ),
   },
-  {
-    id: 'cafe-mania',
-    label: 'CAFÉ MANIA',
-    href: '/cafe-mania',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" />
-        <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" />
-        <path d="M7 3.5c0 1 .8 1 .8 2M11 3.5c0 1 .8 1 .8 2" />
-      </svg>
-    ),
-  },
 ]
 
 interface HydroSidebarProps {
@@ -385,6 +373,32 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
             <span className="games-text">
               <b>Jogos</b>
               <small>Palavras cruzadas</small>
+            </span>
+            <span className="games-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z"/>
+              </svg>
+            </span>
+          </button>
+          {/* Jogos: Café Mania (mesma origem, login único) */}
+          <button
+            className="games-item"
+            id="cafeManiaBtn"
+            type="button"
+            aria-label="Jogos: abrir Café Mania"
+            onClick={() => {
+              navigate({ to: '/cafe-mania' as any })
+              if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+                setIsSidebarCollapsed(true)
+              }
+            }}
+          >
+            <span className="game-icon" aria-hidden="true">
+              <i>C</i><i>M</i>
+            </span>
+            <span className="games-text">
+              <b>Café Mania</b>
+              <small>Gerencie seu café</small>
             </span>
             <span className="games-play" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

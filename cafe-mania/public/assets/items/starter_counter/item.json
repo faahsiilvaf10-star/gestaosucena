@@ -1,0 +1,124 @@
+{
+  "id": 3020069,
+  "classname": "starter_counter",
+  "name": "Balcão",
+  "type": 3,
+  "kind": "counter",
+  "priceGold": 1000,
+  "purchasable": true,
+  "legacyClassName": "StainlessSteelKitchenCounter",
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 32,
+  "parts": [
+    {
+      "file": "kitchen-art-0-iso.png",
+      "width": 158,
+      "height": 112,
+      "left": -79.0,
+      "top": -32,
+      "rotation": 0
+    },
+    {
+      "file": "kitchen-art-1-iso.png",
+      "width": 158,
+      "height": 112,
+      "left": -79.0,
+      "top": -32,
+      "rotation": 1
+    },
+    {
+      "file": "kitchen-art-2-iso.png",
+      "width": 158,
+      "height": 112,
+      "left": -79.0,
+      "top": -32,
+      "rotation": 2
+    },
+    {
+      "file": "kitchen-art-3-iso.png",
+      "width": 158,
+      "height": 112,
+      "left": -79.0,
+      "top": -32,
+      "rotation": 3
+    }
+  ],
+  "source": {
+    "storeReference": {
+      "print": 1,
+      "row": 1,
+      "column": 8,
+      "price": 1000,
+      "currency": "gold",
+      "collection": null
+    },
+    "kitchenArt": {
+      "method": "Reconstrução ImageGen com escala proporcional, limpeza alfa e registro da base em tile 160×80.",
+      "master": "artes-geradas/cozinha-inicial/balcao-master.png",
+      "sha256": "da5e3328bc671eff4a73ba3f2fa8c98c3fc5010c06c22d050a05f710d41089c8",
+      "references": [
+        "rotation-0-hd3.png",
+        "rotation-1-hd3.png",
+        "rotation-2-hd3.png",
+        "rotation-3-hd3.png"
+      ]
+    },
+    "isoAngle": {
+      "method": "Remapeamento só vertical até as arestas 2:1; larguras e verticais preservadas.",
+      "tool": "tools/furniture-calibration/iso-angle.py",
+      "correction": {
+        "kind": "box",
+        "top": 0.52,
+        "bottom": 0.504,
+        "height": 32
+      },
+      "before": {
+        "parts": [
+          {
+            "file": "kitchen-art-0.png",
+            "width": 158,
+            "height": 116,
+            "left": -79.0,
+            "top": -37,
+            "rotation": 0
+          },
+          {
+            "file": "kitchen-art-1.png",
+            "width": 158,
+            "height": 116,
+            "left": -79.0,
+            "top": -37,
+            "rotation": 1
+          },
+          {
+            "file": "kitchen-art-2.png",
+            "width": 158,
+            "height": 116,
+            "left": -79.0,
+            "top": -37,
+            "rotation": 2
+          },
+          {
+            "file": "kitchen-art-3.png",
+            "width": 158,
+            "height": 116,
+            "left": -79.0,
+            "top": -37,
+            "rotation": 3
+          }
+        ],
+        "mealAnchor": {
+          "x": 0,
+          "y": 6.44
+        },
+        "itemHeight": 32
+      }
+    }
+  },
+  "textureResolution": 3,
+  "mealAnchor": {
+    "x": 0,
+    "y": 10.66
+  }
+}

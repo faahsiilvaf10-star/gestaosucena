@@ -1,0 +1,58 @@
+{
+  "localObjectives": false,
+  "revision": 1,
+  "version": "papa-2014-lot1-local-v1",
+  "started": true,
+  "finished": false,
+  "ready": false,
+  "stage": 0,
+  "mission": {
+    "minimumLevel": 0,
+    "id": "estreando-panelas",
+    "title": "Estreando as Panelas",
+    "description": "No começo, serviço rápido é fundamental! Prepare comidas simples e conquiste seus primeiros clientes!",
+    "hint": "Clique em um fogão para abrir o Livro de Receitas e escolher Nachos de Queijo ou X-Tudo.",
+    "source": "https://cmaniaorkut.wordpress.com/missao-inicial/ (capturas de junho de 2011, artes-referencia/missoes-papa-critico-wordpress/)",
+    "goals": [
+      {
+        "key": "nachos",
+        "event": "serve",
+        "target": "nachos",
+        "text": "Sirva 3 Nachos de Queijo",
+        "total": 3,
+        "count": 0,
+        "completeOnStart": false,
+        "skipCost": 0
+      },
+      {
+        "key": "x_tudo",
+        "event": "serve",
+        "target": "x_tudo",
+        "text": "Sirva 3 X-Tudos",
+        "total": 3,
+        "count": 0,
+        "completeOnStart": false,
+        "skipCost": 0
+      }
+    ],
+    "prizes": [
+      {
+        "kind": "gold",
+        "quantity": 500,
+        "saleGold": 0,
+        "name": "caféOuros",
+        "provisional": false,
+        "source": "https://cmaniaorkut.wordpress.com/missao-inicial/ (capturas de junho de 2011, artes-referencia/missoes-papa-critico-wordpress/)"
+      },
+      {
+        "kind": "xp",
+        "quantity": 50,
+        "saleGold": 0,
+        "name": "Experiência",
+        "provisional": false,
+        "source": "https://cmaniaorkut.wordpress.com/missao-inicial/ (capturas de junho de 2011, artes-referencia/missoes-papa-critico-wordpress/)"
+      }
+    ]
+  },
+  "completed": []
+}

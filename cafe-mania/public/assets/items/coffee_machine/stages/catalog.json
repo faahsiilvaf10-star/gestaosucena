@@ -1,0 +1,317 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "frame": {
+        "file": "room-stage-1.png",
+        "width": 170,
+        "height": 234,
+        "left": -82,
+        "top": -150
+      },
+      "source": {
+        "mode": "uniform",
+        "image": "stage-1-room-aligned.png",
+        "scale": 0.33203125,
+        "contact": {
+          "x": 245.5,
+          "y": 693
+        },
+        "reason": "PNG proportions remain independent of the logical footprint. Rounded bodies and feet are not reliable diamond corners."
+      },
+      "poses": [
+        {
+          "rotation": 0,
+          "frame": {
+            "file": "stage-1-rotation-0.png",
+            "width": 170,
+            "height": 234,
+            "left": -82,
+            "top": -150
+          }
+        },
+        {
+          "rotation": 1,
+          "frame": {
+            "file": "stage-1-rotation-1.png",
+            "width": 170,
+            "height": 234,
+            "left": -88,
+            "top": -150
+          }
+        },
+        {
+          "rotation": 2,
+          "frame": {
+            "file": "stage-1-rotation-2-tile-fit.png",
+            "width": 161,
+            "height": 237,
+            "left": -81,
+            "top": -155
+          }
+        },
+        {
+          "rotation": 3,
+          "frame": {
+            "file": "stage-1-rotation-3-tile-fit.png",
+            "width": 161,
+            "height": 237,
+            "left": -80,
+            "top": -155
+          }
+        }
+      ],
+      "rearCalibration": {
+        "before": {
+          "file": "stage-1-rotation-2.png",
+          "width": 163,
+          "height": 238,
+          "left": -68,
+          "top": -155
+        },
+        "corners": {
+          "left": {
+            "x": -78,
+            "y": 40
+          },
+          "front": {
+            "x": 0,
+            "y": 79
+          },
+          "right": {
+            "x": 78,
+            "y": 40
+          },
+          "back": {
+            "x": 0,
+            "y": 1
+          }
+        },
+        "roof": {
+          "back": {
+            "x": 18.77,
+            "y": -152.78
+          },
+          "left": {
+            "x": -59.23,
+            "y": -113.78
+          },
+          "right": {
+            "x": 78,
+            "y": -123.16
+          },
+          "front": {
+            "x": 0,
+            "y": -84.16
+          }
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "frame": {
+        "file": "room-stage-2.png",
+        "width": 170,
+        "height": 231,
+        "left": -71,
+        "top": -148
+      },
+      "source": {
+        "mode": "uniform",
+        "image": "stage-2-room-aligned.png",
+        "scale": 0.33203125,
+        "contact": {
+          "x": 212.5,
+          "y": 688
+        },
+        "reason": "PNG proportions remain independent of the logical footprint. Rounded bodies and feet are not reliable diamond corners."
+      },
+      "poses": [
+        {
+          "rotation": 0,
+          "frame": {
+            "file": "stage-2-rotation-0.png",
+            "width": 170,
+            "height": 231,
+            "left": -71,
+            "top": -148
+          }
+        },
+        {
+          "rotation": 1,
+          "frame": {
+            "file": "stage-2-rotation-1.png",
+            "width": 170,
+            "height": 231,
+            "left": -99,
+            "top": -148
+          }
+        },
+        {
+          "rotation": 2,
+          "frame": {
+            "file": "stage-2-rotation-2-tile-fit.png",
+            "width": 158,
+            "height": 228,
+            "left": -79,
+            "top": -151
+          }
+        },
+        {
+          "rotation": 3,
+          "frame": {
+            "file": "stage-2-rotation-3-tile-fit.png",
+            "width": 158,
+            "height": 228,
+            "left": -79,
+            "top": -151
+          }
+        }
+      ],
+      "rearCalibration": {
+        "before": {
+          "file": "stage-2-rotation-2.png",
+          "width": 169,
+          "height": 231,
+          "left": -80,
+          "top": -150
+        },
+        "corners": {
+          "left": {
+            "x": -78,
+            "y": 40
+          },
+          "front": {
+            "x": 0,
+            "y": 79
+          },
+          "right": {
+            "x": 78,
+            "y": 40
+          },
+          "back": {
+            "x": 0,
+            "y": 1
+          }
+        },
+        "roof": {
+          "left": {
+            "x": -78,
+            "y": -100.8
+          },
+          "back": {
+            "x": 25.32,
+            "y": -152.46
+          },
+          "right": {
+            "x": 78,
+            "y": -126.12
+          }
+        }
+      }
+    },
+    {
+      "stage": 3,
+      "frame": {
+        "file": "room-stage-3.png",
+        "width": 170,
+        "height": 258,
+        "left": -68,
+        "top": -174
+      },
+      "source": {
+        "mode": "uniform",
+        "image": "stage-3-room-aligned.png",
+        "scale": 0.33203125,
+        "contact": {
+          "x": 205.5,
+          "y": 764
+        },
+        "reason": "PNG proportions remain independent of the logical footprint. Rounded bodies and feet are not reliable diamond corners."
+      },
+      "poses": [
+        {
+          "rotation": 0,
+          "frame": {
+            "file": "stage-3-rotation-0.png",
+            "width": 170,
+            "height": 258,
+            "left": -68,
+            "top": -174
+          }
+        },
+        {
+          "rotation": 1,
+          "frame": {
+            "file": "stage-3-rotation-1.png",
+            "width": 170,
+            "height": 258,
+            "left": -102,
+            "top": -174
+          }
+        },
+        {
+          "rotation": 2,
+          "frame": {
+            "file": "stage-3-rotation-2-tile-fit.png",
+            "width": 158,
+            "height": 253,
+            "left": -79,
+            "top": -178
+          }
+        },
+        {
+          "rotation": 3,
+          "frame": {
+            "file": "stage-3-rotation-3-tile-fit.png",
+            "width": 158,
+            "height": 253,
+            "left": -79,
+            "top": -178
+          }
+        }
+      ],
+      "rearCalibration": {
+        "before": {
+          "file": "stage-3-rotation-2.png",
+          "width": 171,
+          "height": 258,
+          "left": -77,
+          "top": -177
+        },
+        "corners": {
+          "left": {
+            "x": -78,
+            "y": 40
+          },
+          "front": {
+            "x": 0,
+            "y": 79
+          },
+          "right": {
+            "x": 78,
+            "y": 40
+          },
+          "back": {
+            "x": 0,
+            "y": 1
+          }
+        },
+        "roof": {
+          "left": {
+            "x": -78,
+            "y": -135.58
+          },
+          "back": {
+            "x": 19.21,
+            "y": -184.18
+          },
+          "right": {
+            "x": 78,
+            "y": -154.78
+          }
+        }
+      }
+    }
+  ]
+}

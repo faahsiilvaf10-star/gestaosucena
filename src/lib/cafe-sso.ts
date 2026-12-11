@@ -1,5 +1,4 @@
 import { createServerFn } from '@tanstack/react-start'
-import { createHmac, randomUUID } from 'node:crypto'
 
 /**
  * Login único do Café Mania (aba /cafe-mania):
@@ -16,6 +15,7 @@ import { createHmac, randomUUID } from 'node:crypto'
 export const getCafeSsoUrl = createServerFn({ method: 'POST' })
   .validator((data: { accessToken: string }) => data)
   .handler(async ({ data }) => {
+    const { createHmac, randomUUID } = await import('node:crypto')
     const secret = process.env.CAFE_SSO_SECRET
     if (!secret) {
       throw new Error('CAFE_SSO_SECRET não configurado no servidor. Defina a variável de ambiente.')
@@ -51,7 +51,10 @@ export const getCafeSsoUrl = createServerFn({ method: 'POST' })
     }
     const body = Buffer.from(JSON.stringify(payload)).toString('base64url')
     const sig = createHmac('sha256', secret).update(body).digest('hex')
-    const gameUrl = (process.env.CAFE_GAME_URL || 'http://127.0.0.1:3001').replace(/\/$/, '')
+    // Sem CAFE_GAME_URL, o jogo está embutido nesta mesma origem (proxy do
+    // src/server.ts): a URL é relativa e o iframe fica na mesma origem.
+    const gameUrl = (process.env.CAFE_GAME_URL || '').replace(/\/$/, '')
+    const base = gameUrl || '/cafe-mania'
 
-    return { url: `${gameUrl}/api/coffe/sso?token=${body}.${sig}` }
+    return { url: `${base}/api/coffe/sso?token=${body}.${sig}` }
   })

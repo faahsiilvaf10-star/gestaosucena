@@ -1,0 +1,1356 @@
+{
+  "goldRaisePercent": 20,
+  "boxes": [
+    {
+      "id": "ouro-basica",
+      "name": "Caixa Básica",
+      "currency": "gold",
+      "price": 3000,
+      "weights": [
+        520,
+        440,
+        38,
+        2
+      ],
+      "guarantee": -1,
+      "minLevel": 5,
+      "dailyLimit": 30,
+      "boughtToday": 0,
+      "liquidGold": 2015,
+      "chances": [
+        52,
+        44,
+        3.8,
+        0.2
+      ],
+      "odds": [
+        {
+          "key": "movel-lendario",
+          "kind": "item",
+          "name": "Móvel lendário da loja",
+          "rarity": 3,
+          "chance": 0.12,
+          "options": 5
+        },
+        {
+          "key": "ouro-50000",
+          "kind": "gold",
+          "name": "50.000 caféOuros",
+          "rarity": 3,
+          "chance": 0.05,
+          "options": 0
+        },
+        {
+          "key": "pecas-10",
+          "kind": "materials",
+          "name": "Kit de peças (10 de cada)",
+          "rarity": 3,
+          "chance": 0.03,
+          "options": 0
+        },
+        {
+          "key": "movel-raro",
+          "kind": "item",
+          "name": "Móvel raro da loja",
+          "rarity": 2,
+          "chance": 2.47,
+          "options": 18
+        },
+        {
+          "key": "ouro-10000",
+          "kind": "gold",
+          "name": "10.000 caféOuros",
+          "rarity": 2,
+          "chance": 0.57,
+          "options": 0
+        },
+        {
+          "key": "pecas-5",
+          "kind": "materials",
+          "name": "Kit de peças (5 de cada)",
+          "rarity": 2,
+          "chance": 0.76,
+          "options": 0
+        },
+        {
+          "key": "movel-incomum",
+          "kind": "item",
+          "name": "Móvel incomum da loja",
+          "rarity": 1,
+          "chance": 22,
+          "options": 96
+        },
+        {
+          "key": "ouro-2000",
+          "kind": "gold",
+          "name": "2.000 caféOuros",
+          "rarity": 1,
+          "chance": 6.6,
+          "options": 0
+        },
+        {
+          "key": "salvia-3",
+          "kind": "spice",
+          "target": "sage",
+          "name": "3 Sálvias Salvadoras",
+          "rarity": 1,
+          "chance": 3.52,
+          "options": 0
+        },
+        {
+          "key": "sal-3",
+          "kind": "spice",
+          "target": "salt",
+          "name": "3 Sais Turbinados",
+          "rarity": 1,
+          "chance": 1.76,
+          "options": 0
+        },
+        {
+          "key": "pimenta-2",
+          "kind": "spice",
+          "target": "pepper",
+          "name": "2 Pimentas Poderosas",
+          "rarity": 1,
+          "chance": 1.76,
+          "options": 0
+        },
+        {
+          "key": "tomilho-2",
+          "kind": "spice",
+          "target": "thyme",
+          "name": "2 Tomilhos Aceleradores",
+          "rarity": 1,
+          "chance": 1.76,
+          "options": 0
+        },
+        {
+          "key": "pecas-2",
+          "kind": "materials",
+          "name": "Kit de peças (2 de cada)",
+          "rarity": 1,
+          "chance": 4.4,
+          "options": 0
+        },
+        {
+          "key": "energia-50",
+          "kind": "energy",
+          "name": "50 de Energia",
+          "rarity": 1,
+          "chance": 2.2,
+          "options": 0
+        },
+        {
+          "key": "movel-comum",
+          "kind": "item",
+          "name": "Móvel comum da loja",
+          "rarity": 0,
+          "chance": 26,
+          "options": 81
+        },
+        {
+          "key": "ouro-500",
+          "kind": "gold",
+          "name": "500 caféOuros",
+          "rarity": 0,
+          "chance": 10.4,
+          "options": 0
+        },
+        {
+          "key": "salvia-1",
+          "kind": "spice",
+          "target": "sage",
+          "name": "Sálvia Salvadora",
+          "rarity": 0,
+          "chance": 7.8,
+          "options": 0
+        },
+        {
+          "key": "furadeira-3",
+          "kind": "machine_material",
+          "target": "drill",
+          "name": "3 Furadeiras",
+          "rarity": 0,
+          "chance": 2.6,
+          "options": 0
+        },
+        {
+          "key": "aerossol-3",
+          "kind": "machine_material",
+          "target": "spray",
+          "name": "3 Aerossóis",
+          "rarity": 0,
+          "chance": 2.6,
+          "options": 0
+        },
+        {
+          "key": "madeira-3",
+          "kind": "machine_material",
+          "target": "wood",
+          "name": "3 Madeiras",
+          "rarity": 0,
+          "chance": 2.6,
+          "options": 0
+        }
+      ],
+      "value": 2939
+    },
+    {
+      "id": "ouro-especial",
+      "name": "Caixa Especial",
+      "currency": "gold",
+      "price": 6000,
+      "weights": [
+        230,
+        650,
+        115,
+        5
+      ],
+      "guarantee": 1,
+      "minLevel": 10,
+      "dailyLimit": 20,
+      "boughtToday": 0,
+      "liquidGold": 3939,
+      "chances": [
+        23,
+        65,
+        11.5,
+        0.5
+      ],
+      "guaranteedChances": [
+        0,
+        84.42,
+        14.94,
+        0.65
+      ],
+      "odds": [
+        {
+          "key": "movel-lendario",
+          "kind": "item",
+          "name": "Móvel lendário da loja",
+          "rarity": 3,
+          "chance": 0.3,
+          "options": 5
+        },
+        {
+          "key": "ouro-50000",
+          "kind": "gold",
+          "name": "50.000 caféOuros",
+          "rarity": 3,
+          "chance": 0.13,
+          "options": 0
+        },
+        {
+          "key": "pecas-10",
+          "kind": "materials",
+          "name": "Kit de peças (10 de cada)",
+          "rarity": 3,
+          "chance": 0.08,
+          "options": 0
+        },
+        {
+          "key": "movel-raro",
+          "kind": "item",
+          "name": "Móvel raro da loja",
+          "rarity": 2,
+          "chance": 7.48,
+          "options": 18
+        },
+        {
+          "key": "ouro-10000",
+          "kind": "gold",
+          "name": "10.000 caféOuros",
+          "rarity": 2,
+          "chance": 1.73,
+          "options": 0
+        },
+        {
+          "key": "pecas-5",
+          "kind": "materials",
+          "name": "Kit de peças (5 de cada)",
+          "rarity": 2,
+          "chance": 2.3,
+          "options": 0
+        },
+        {
+          "key": "movel-incomum",
+          "kind": "item",
+          "name": "Móvel incomum da loja",
+          "rarity": 1,
+          "chance": 32.5,
+          "options": 96
+        },
+        {
+          "key": "ouro-2000",
+          "kind": "gold",
+          "name": "2.000 caféOuros",
+          "rarity": 1,
+          "chance": 9.75,
+          "options": 0
+        },
+        {
+          "key": "salvia-3",
+          "kind": "spice",
+          "target": "sage",
+          "name": "3 Sálvias Salvadoras",
+          "rarity": 1,
+          "chance": 5.2,
+          "options": 0
+        },
+        {
+          "key": "sal-3",
+          "kind": "spice",
+          "target": "salt",
+          "name": "3 Sais Turbinados",
+          "rarity": 1,
+          "chance": 2.6,
+          "options": 0
+        },
+        {
+          "key": "pimenta-2",
+          "kind": "spice",
+          "target": "pepper",
+          "name": "2 Pimentas Poderosas",
+          "rarity": 1,
+          "chance": 2.6,
+          "options": 0
+        },
+        {
+          "key": "tomilho-2",
+          "kind": "spice",
+          "target": "thyme",
+          "name": "2 Tomilhos Aceleradores",
+          "rarity": 1,
+          "chance": 2.6,
+          "options": 0
+        },
+        {
+          "key": "pecas-2",
+          "kind": "materials",
+          "name": "Kit de peças (2 de cada)",
+          "rarity": 1,
+          "chance": 6.5,
+          "options": 0
+        },
+        {
+          "key": "energia-50",
+          "kind": "energy",
+          "name": "50 de Energia",
+          "rarity": 1,
+          "chance": 3.25,
+          "options": 0
+        },
+        {
+          "key": "movel-comum",
+          "kind": "item",
+          "name": "Móvel comum da loja",
+          "rarity": 0,
+          "chance": 11.5,
+          "options": 81
+        },
+        {
+          "key": "ouro-500",
+          "kind": "gold",
+          "name": "500 caféOuros",
+          "rarity": 0,
+          "chance": 4.6,
+          "options": 0
+        },
+        {
+          "key": "salvia-1",
+          "kind": "spice",
+          "target": "sage",
+          "name": "Sálvia Salvadora",
+          "rarity": 0,
+          "chance": 3.45,
+          "options": 0
+        },
+        {
+          "key": "furadeira-3",
+          "kind": "machine_material",
+          "target": "drill",
+          "name": "3 Furadeiras",
+          "rarity": 0,
+          "chance": 1.15,
+          "options": 0
+        },
+        {
+          "key": "aerossol-3",
+          "kind": "machine_material",
+          "target": "spray",
+          "name": "3 Aerossóis",
+          "rarity": 0,
+          "chance": 1.15,
+          "options": 0
+        },
+        {
+          "key": "madeira-3",
+          "kind": "machine_material",
+          "target": "wood",
+          "name": "3 Madeiras",
+          "rarity": 0,
+          "chance": 1.15,
+          "options": 0
+        }
+      ],
+      "value": 5626
+    },
+    {
+      "id": "ouro-premium",
+      "name": "Caixa Premium",
+      "currency": "gold",
+      "price": 18000,
+      "weights": [
+        80,
+        600,
+        300,
+        20
+      ],
+      "guarantee": 2,
+      "minLevel": 15,
+      "dailyLimit": 10,
+      "boughtToday": 0,
+      "liquidGold": 11519,
+      "chances": [
+        8,
+        60,
+        30,
+        2
+      ],
+      "guaranteedChances": [
+        0,
+        0,
+        93.75,
+        6.25
+      ],
+      "odds": [
+        {
+          "key": "movel-lendario",
+          "kind": "item",
+          "name": "Móvel lendário da loja",
+          "rarity": 3,
+          "chance": 1.2,
+          "options": 5
+        },
+        {
+          "key": "ouro-50000",
+          "kind": "gold",
+          "name": "50.000 caféOuros",
+          "rarity": 3,
+          "chance": 0.5,
+          "options": 0
+        },
+        {
+          "key": "pecas-10",
+          "kind": "materials",
+          "name": "Kit de peças (10 de cada)",
+          "rarity": 3,
+          "chance": 0.3,
+          "options": 0
+        },
+        {
+          "key": "movel-raro",
+          "kind": "item",
+          "name": "Móvel raro da loja",
+          "rarity": 2,
+          "chance": 19.5,
+          "options": 18
+        },
+        {
+          "key": "ouro-10000",
+          "kind": "gold",
+          "name": "10.000 caféOuros",
+          "rarity": 2,
+          "chance": 4.5,
+          "options": 0
+        },
+        {
+          "key": "pecas-5",
+          "kind": "materials",
+          "name": "Kit de peças (5 de cada)",
+          "rarity": 2,
+          "chance": 6,
+          "options": 0
+        },
+        {
+          "key": "movel-incomum",
+          "kind": "item",
+          "name": "Móvel incomum da loja",
+          "rarity": 1,
+          "chance": 30,
+          "options": 96
+        },
+        {
+          "key": "ouro-2000",
+          "kind": "gold",
+          "name": "2.000 caféOuros",
+          "rarity": 1,
+          "chance": 9,
+          "options": 0
+        },
+        {
+          "key": "salvia-3",
+          "kind": "spice",
+          "target": "sage",
+          "name": "3 Sálvias Salvadoras",
+          "rarity": 1,
+          "chance": 4.8,
+          "options": 0
+        },
+        {
+          "key": "sal-3",
+          "kind": "spice",
+          "target": "salt",
+          "name": "3 Sais Turbinados",
+          "rarity": 1,
+          "chance": 2.4,
+          "options": 0
+        },
+        {
+          "key": "pimenta-2",
+          "kind": "spice",
+          "target": "pepper",
+          "name": "2 Pimentas Poderosas",
+          "rarity": 1,
+          "chance": 2.4,
+          "options": 0
+        },
+        {
+          "key": "tomilho-2",
+          "kind": "spice",
+          "target": "thyme",
+          "name": "2 Tomilhos Aceleradores",
+          "rarity": 1,
+          "chance": 2.4,
+          "options": 0
+        },
+        {
+          "key": "pecas-2",
+          "kind": "materials",
+          "name": "Kit de peças (2 de cada)",
+          "rarity": 1,
+          "chance": 6,
+          "options": 0
+        },
+        {
+          "key": "energia-50",
+          "kind": "energy",
+          "name": "50 de Energia",
+          "rarity": 1,
+          "chance": 3,
+          "options": 0
+        },
+        {
+          "key": "movel-comum",
+          "kind": "item",
+          "name": "Móvel comum da loja",
+          "rarity": 0,
+          "chance": 4,
+          "options": 81
+        },
+        {
+          "key": "ouro-500",
+          "kind": "gold",
+          "name": "500 caféOuros",
+          "rarity": 0,
+          "chance": 1.6,
+          "options": 0
+        },
+        {
+          "key": "salvia-1",
+          "kind": "spice",
+          "target": "sage",
+          "name": "Sálvia Salvadora",
+          "rarity": 0,
+          "chance": 1.2,
+          "options": 0
+        },
+        {
+          "key": "furadeira-3",
+          "kind": "machine_material",
+          "target": "drill",
+          "name": "3 Furadeiras",
+          "rarity": 0,
+          "chance": 0.4,
+          "options": 0
+        },
+        {
+          "key": "aerossol-3",
+          "kind": "machine_material",
+          "target": "spray",
+          "name": "3 Aerossóis",
+          "rarity": 0,
+          "chance": 0.4,
+          "options": 0
+        },
+        {
+          "key": "madeira-3",
+          "kind": "machine_material",
+          "target": "wood",
+          "name": "3 Madeiras",
+          "rarity": 0,
+          "chance": 0.4,
+          "options": 0
+        }
+      ],
+      "value": 15982
+    },
+    {
+      "id": "grana-basica",
+      "name": "Caixa Básica",
+      "currency": "cash",
+      "price": 15,
+      "weights": [
+        720,
+        220,
+        55,
+        5
+      ],
+      "guarantee": -1,
+      "minLevel": 5,
+      "dailyLimit": 0,
+      "boughtToday": 0,
+      "liquidGold": 0,
+      "chances": [
+        72,
+        22,
+        5.5,
+        0.5
+      ],
+      "odds": [
+        {
+          "key": "ouro-50000",
+          "kind": "gold",
+          "name": "50.000 caféOuros",
+          "rarity": 3,
+          "chance": 0.18,
+          "options": 0
+        },
+        {
+          "key": "grana-20",
+          "kind": "cash",
+          "name": "20 caféGranas",
+          "rarity": 3,
+          "chance": 0.11,
+          "options": 0
+        },
+        {
+          "key": "instantaneo-5",
+          "kind": "spice",
+          "target": "instant",
+          "name": "5 Condimentos Instantâneos",
+          "rarity": 3,
+          "chance": 0.11,
+          "options": 0
+        },
+        {
+          "key": "pecas-10",
+          "kind": "materials",
+          "name": "Kit de peças (10 de cada)",
+          "rarity": 3,
+          "chance": 0.11,
+          "options": 0
+        },
+        {
+          "key": "movel-raro",
+          "kind": "item",
+          "name": "Móvel raro da loja",
+          "rarity": 2,
+          "chance": 2.2,
+          "options": 5
+        },
+        {
+          "key": "ouro-10000",
+          "kind": "gold",
+          "name": "10.000 caféOuros",
+          "rarity": 2,
+          "chance": 0.83,
+          "options": 0
+        },
+        {
+          "key": "grana-5",
+          "kind": "cash",
+          "name": "5 caféGranas",
+          "rarity": 2,
+          "chance": 0.55,
+          "options": 0
+        },
+        {
+          "key": "tomilho-ultra-2",
+          "kind": "spice",
+          "target": "thyme_ultra",
+          "name": "2 Tomilhos Ultrarrápidos",
+          "rarity": 2,
+          "chance": 0.44,
+          "options": 0
+        },
+        {
+          "key": "instantaneo-1",
+          "kind": "spice",
+          "target": "instant",
+          "name": "Condimento Instantâneo",
+          "rarity": 2,
+          "chance": 0.39,
+          "options": 0
+        },
+        {
+          "key": "pecas-5",
+          "kind": "materials",
+          "name": "Kit de peças (5 de cada)",
+          "rarity": 2,
+          "chance": 1.1,
+          "options": 0
+        },
+        {
+          "key": "movel-incomum",
+          "kind": "item",
+          "name": "Móvel incomum da loja",
+          "rarity": 1,
+          "chance": 8.8,
+          "options": 11
+        },
+        {
+          "key": "ouro-2000",
+          "kind": "gold",
+          "name": "2.000 caféOuros",
+          "rarity": 1,
+          "chance": 3.3,
+          "options": 0
+        },
+        {
+          "key": "grana-2",
+          "kind": "cash",
+          "name": "2 caféGranas",
+          "rarity": 1,
+          "chance": 2.2,
+          "options": 0
+        },
+        {
+          "key": "salvia-3",
+          "kind": "spice",
+          "target": "sage",
+          "name": "3 Sálvias Salvadoras",
+          "rarity": 1,
+          "chance": 1.76,
+          "options": 0
+        },
+        {
+          "key": "sal-3",
+          "kind": "spice",
+          "target": "salt",
+          "name": "3 Sais Turbinados",
+          "rarity": 1,
+          "chance": 0.88,
+          "options": 0
+        },
+        {
+          "key": "pimenta-2",
+          "kind": "spice",
+          "target": "pepper",
+          "name": "2 Pimentas Poderosas",
+          "rarity": 1,
+          "chance": 0.88,
+          "options": 0
+        },
+        {
+          "key": "tomilho-2",
+          "kind": "spice",
+          "target": "thyme",
+          "name": "2 Tomilhos Aceleradores",
+          "rarity": 1,
+          "chance": 0.88,
+          "options": 0
+        },
+        {
+          "key": "pecas-2",
+          "kind": "materials",
+          "name": "Kit de peças (2 de cada)",
+          "rarity": 1,
+          "chance": 2.2,
+          "options": 0
+        },
+        {
+          "key": "energia-50",
+          "kind": "energy",
+          "name": "50 de Energia",
+          "rarity": 1,
+          "chance": 1.1,
+          "options": 0
+        },
+        {
+          "key": "movel-comum",
+          "kind": "item",
+          "name": "Móvel comum da loja",
+          "rarity": 0,
+          "chance": 36,
+          "options": 17
+        },
+        {
+          "key": "ouro-500",
+          "kind": "gold",
+          "name": "500 caféOuros",
+          "rarity": 0,
+          "chance": 14.4,
+          "options": 0
+        },
+        {
+          "key": "salvia-1",
+          "kind": "spice",
+          "target": "sage",
+          "name": "Sálvia Salvadora",
+          "rarity": 0,
+          "chance": 10.8,
+          "options": 0
+        },
+        {
+          "key": "furadeira-3",
+          "kind": "machine_material",
+          "target": "drill",
+          "name": "3 Furadeiras",
+          "rarity": 0,
+          "chance": 3.6,
+          "options": 0
+        },
+        {
+          "key": "aerossol-3",
+          "kind": "machine_material",
+          "target": "spray",
+          "name": "3 Aerossóis",
+          "rarity": 0,
+          "chance": 3.6,
+          "options": 0
+        },
+        {
+          "key": "madeira-3",
+          "kind": "machine_material",
+          "target": "wood",
+          "name": "3 Madeiras",
+          "rarity": 0,
+          "chance": 3.6,
+          "options": 0
+        }
+      ],
+      "value": 21
+    },
+    {
+      "id": "grana-especial",
+      "name": "Caixa Especial",
+      "currency": "cash",
+      "price": 25,
+      "weights": [
+        560,
+        330,
+        100,
+        10
+      ],
+      "guarantee": 1,
+      "minLevel": 10,
+      "dailyLimit": 0,
+      "boughtToday": 0,
+      "liquidGold": 0,
+      "chances": [
+        56,
+        33,
+        10,
+        1
+      ],
+      "guaranteedChances": [
+        0,
+        75,
+        22.73,
+        2.27
+      ],
+      "odds": [
+        {
+          "key": "ouro-50000",
+          "kind": "gold",
+          "name": "50.000 caféOuros",
+          "rarity": 3,
+          "chance": 0.36,
+          "options": 0
+        },
+        {
+          "key": "grana-20",
+          "kind": "cash",
+          "name": "20 caféGranas",
+          "rarity": 3,
+          "chance": 0.21,
+          "options": 0
+        },
+        {
+          "key": "instantaneo-5",
+          "kind": "spice",
+          "target": "instant",
+          "name": "5 Condimentos Instantâneos",
+          "rarity": 3,
+          "chance": 0.21,
+          "options": 0
+        },
+        {
+          "key": "pecas-10",
+          "kind": "materials",
+          "name": "Kit de peças (10 de cada)",
+          "rarity": 3,
+          "chance": 0.21,
+          "options": 0
+        },
+        {
+          "key": "movel-raro",
+          "kind": "item",
+          "name": "Móvel raro da loja",
+          "rarity": 2,
+          "chance": 4,
+          "options": 5
+        },
+        {
+          "key": "ouro-10000",
+          "kind": "gold",
+          "name": "10.000 caféOuros",
+          "rarity": 2,
+          "chance": 1.5,
+          "options": 0
+        },
+        {
+          "key": "grana-5",
+          "kind": "cash",
+          "name": "5 caféGranas",
+          "rarity": 2,
+          "chance": 1,
+          "options": 0
+        },
+        {
+          "key": "tomilho-ultra-2",
+          "kind": "spice",
+          "target": "thyme_ultra",
+          "name": "2 Tomilhos Ultrarrápidos",
+          "rarity": 2,
+          "chance": 0.8,
+          "options": 0
+        },
+        {
+          "key": "instantaneo-1",
+          "kind": "spice",
+          "target": "instant",
+          "name": "Condimento Instantâneo",
+          "rarity": 2,
+          "chance": 0.7,
+          "options": 0
+        },
+        {
+          "key": "pecas-5",
+          "kind": "materials",
+          "name": "Kit de peças (5 de cada)",
+          "rarity": 2,
+          "chance": 2,
+          "options": 0
+        },
+        {
+          "key": "movel-incomum",
+          "kind": "item",
+          "name": "Móvel incomum da loja",
+          "rarity": 1,
+          "chance": 13.2,
+          "options": 11
+        },
+        {
+          "key": "ouro-2000",
+          "kind": "gold",
+          "name": "2.000 caféOuros",
+          "rarity": 1,
+          "chance": 4.95,
+          "options": 0
+        },
+        {
+          "key": "grana-2",
+          "kind": "cash",
+          "name": "2 caféGranas",
+          "rarity": 1,
+          "chance": 3.3,
+          "options": 0
+        },
+        {
+          "key": "salvia-3",
+          "kind": "spice",
+          "target": "sage",
+          "name": "3 Sálvias Salvadoras",
+          "rarity": 1,
+          "chance": 2.64,
+          "options": 0
+        },
+        {
+          "key": "sal-3",
+          "kind": "spice",
+          "target": "salt",
+          "name": "3 Sais Turbinados",
+          "rarity": 1,
+          "chance": 1.32,
+          "options": 0
+        },
+        {
+          "key": "pimenta-2",
+          "kind": "spice",
+          "target": "pepper",
+          "name": "2 Pimentas Poderosas",
+          "rarity": 1,
+          "chance": 1.32,
+          "options": 0
+        },
+        {
+          "key": "tomilho-2",
+          "kind": "spice",
+          "target": "thyme",
+          "name": "2 Tomilhos Aceleradores",
+          "rarity": 1,
+          "chance": 1.32,
+          "options": 0
+        },
+        {
+          "key": "pecas-2",
+          "kind": "materials",
+          "name": "Kit de peças (2 de cada)",
+          "rarity": 1,
+          "chance": 3.3,
+          "options": 0
+        },
+        {
+          "key": "energia-50",
+          "kind": "energy",
+          "name": "50 de Energia",
+          "rarity": 1,
+          "chance": 1.65,
+          "options": 0
+        },
+        {
+          "key": "movel-comum",
+          "kind": "item",
+          "name": "Móvel comum da loja",
+          "rarity": 0,
+          "chance": 28,
+          "options": 17
+        },
+        {
+          "key": "ouro-500",
+          "kind": "gold",
+          "name": "500 caféOuros",
+          "rarity": 0,
+          "chance": 11.2,
+          "options": 0
+        },
+        {
+          "key": "salvia-1",
+          "kind": "spice",
+          "target": "sage",
+          "name": "Sálvia Salvadora",
+          "rarity": 0,
+          "chance": 8.4,
+          "options": 0
+        },
+        {
+          "key": "furadeira-3",
+          "kind": "machine_material",
+          "target": "drill",
+          "name": "3 Furadeiras",
+          "rarity": 0,
+          "chance": 2.8,
+          "options": 0
+        },
+        {
+          "key": "aerossol-3",
+          "kind": "machine_material",
+          "target": "spray",
+          "name": "3 Aerossóis",
+          "rarity": 0,
+          "chance": 2.8,
+          "options": 0
+        },
+        {
+          "key": "madeira-3",
+          "kind": "machine_material",
+          "target": "wood",
+          "name": "3 Madeiras",
+          "rarity": 0,
+          "chance": 2.8,
+          "options": 0
+        }
+      ],
+      "value": 36
+    },
+    {
+      "id": "grana-premium",
+      "name": "Caixa Premium",
+      "currency": "cash",
+      "price": 30,
+      "weights": [
+        450,
+        400,
+        140,
+        10
+      ],
+      "guarantee": 2,
+      "minLevel": 15,
+      "dailyLimit": 0,
+      "boughtToday": 0,
+      "liquidGold": 0,
+      "chances": [
+        45,
+        40,
+        14,
+        1
+      ],
+      "guaranteedChances": [
+        0,
+        0,
+        93.33,
+        6.67
+      ],
+      "odds": [
+        {
+          "key": "ouro-50000",
+          "kind": "gold",
+          "name": "50.000 caféOuros",
+          "rarity": 3,
+          "chance": 0.36,
+          "options": 0
+        },
+        {
+          "key": "grana-20",
+          "kind": "cash",
+          "name": "20 caféGranas",
+          "rarity": 3,
+          "chance": 0.21,
+          "options": 0
+        },
+        {
+          "key": "instantaneo-5",
+          "kind": "spice",
+          "target": "instant",
+          "name": "5 Condimentos Instantâneos",
+          "rarity": 3,
+          "chance": 0.21,
+          "options": 0
+        },
+        {
+          "key": "pecas-10",
+          "kind": "materials",
+          "name": "Kit de peças (10 de cada)",
+          "rarity": 3,
+          "chance": 0.21,
+          "options": 0
+        },
+        {
+          "key": "movel-raro",
+          "kind": "item",
+          "name": "Móvel raro da loja",
+          "rarity": 2,
+          "chance": 5.6,
+          "options": 5
+        },
+        {
+          "key": "ouro-10000",
+          "kind": "gold",
+          "name": "10.000 caféOuros",
+          "rarity": 2,
+          "chance": 2.1,
+          "options": 0
+        },
+        {
+          "key": "grana-5",
+          "kind": "cash",
+          "name": "5 caféGranas",
+          "rarity": 2,
+          "chance": 1.4,
+          "options": 0
+        },
+        {
+          "key": "tomilho-ultra-2",
+          "kind": "spice",
+          "target": "thyme_ultra",
+          "name": "2 Tomilhos Ultrarrápidos",
+          "rarity": 2,
+          "chance": 1.12,
+          "options": 0
+        },
+        {
+          "key": "instantaneo-1",
+          "kind": "spice",
+          "target": "instant",
+          "name": "Condimento Instantâneo",
+          "rarity": 2,
+          "chance": 0.98,
+          "options": 0
+        },
+        {
+          "key": "pecas-5",
+          "kind": "materials",
+          "name": "Kit de peças (5 de cada)",
+          "rarity": 2,
+          "chance": 2.8,
+          "options": 0
+        },
+        {
+          "key": "movel-incomum",
+          "kind": "item",
+          "name": "Móvel incomum da loja",
+          "rarity": 1,
+          "chance": 16,
+          "options": 11
+        },
+        {
+          "key": "ouro-2000",
+          "kind": "gold",
+          "name": "2.000 caféOuros",
+          "rarity": 1,
+          "chance": 6,
+          "options": 0
+        },
+        {
+          "key": "grana-2",
+          "kind": "cash",
+          "name": "2 caféGranas",
+          "rarity": 1,
+          "chance": 4,
+          "options": 0
+        },
+        {
+          "key": "salvia-3",
+          "kind": "spice",
+          "target": "sage",
+          "name": "3 Sálvias Salvadoras",
+          "rarity": 1,
+          "chance": 3.2,
+          "options": 0
+        },
+        {
+          "key": "sal-3",
+          "kind": "spice",
+          "target": "salt",
+          "name": "3 Sais Turbinados",
+          "rarity": 1,
+          "chance": 1.6,
+          "options": 0
+        },
+        {
+          "key": "pimenta-2",
+          "kind": "spice",
+          "target": "pepper",
+          "name": "2 Pimentas Poderosas",
+          "rarity": 1,
+          "chance": 1.6,
+          "options": 0
+        },
+        {
+          "key": "tomilho-2",
+          "kind": "spice",
+          "target": "thyme",
+          "name": "2 Tomilhos Aceleradores",
+          "rarity": 1,
+          "chance": 1.6,
+          "options": 0
+        },
+        {
+          "key": "pecas-2",
+          "kind": "materials",
+          "name": "Kit de peças (2 de cada)",
+          "rarity": 1,
+          "chance": 4,
+          "options": 0
+        },
+        {
+          "key": "energia-50",
+          "kind": "energy",
+          "name": "50 de Energia",
+          "rarity": 1,
+          "chance": 2,
+          "options": 0
+        },
+        {
+          "key": "movel-comum",
+          "kind": "item",
+          "name": "Móvel comum da loja",
+          "rarity": 0,
+          "chance": 22.5,
+          "options": 17
+        },
+        {
+          "key": "ouro-500",
+          "kind": "gold",
+          "name": "500 caféOuros",
+          "rarity": 0,
+          "chance": 9,
+          "options": 0
+        },
+        {
+          "key": "salvia-1",
+          "kind": "spice",
+          "target": "sage",
+          "name": "Sálvia Salvadora",
+          "rarity": 0,
+          "chance": 6.75,
+          "options": 0
+        },
+        {
+          "key": "furadeira-3",
+          "kind": "machine_material",
+          "target": "drill",
+          "name": "3 Furadeiras",
+          "rarity": 0,
+          "chance": 2.25,
+          "options": 0
+        },
+        {
+          "key": "aerossol-3",
+          "kind": "machine_material",
+          "target": "spray",
+          "name": "3 Aerossóis",
+          "rarity": 0,
+          "chance": 2.25,
+          "options": 0
+        },
+        {
+          "key": "madeira-3",
+          "kind": "machine_material",
+          "target": "wood",
+          "name": "3 Madeiras",
+          "rarity": 0,
+          "chance": 2.25,
+          "options": 0
+        }
+      ],
+      "value": 60
+    }
+  ],
+  "playerState": {
+    "levelUps": [],
+    "waiterSlots": 1,
+    "spiceInventory": {},
+    "appearance": "{\"version\":1,\"itemIds\":[1050022,1060025,1000021,1020056,1030000,1040016,1090000,1080000,1070012],\"skinColour\":15718301,\"hairColour\":4924943}",
+    "cafeName": "LE_RESTAUR",
+    "cafeNameChosen": true,
+    "tutorialDone": true,
+    "cash": 95,
+    "customerGold": 0,
+    "gold": 9012,
+    "level": 1,
+    "experience": {
+      "current": 0,
+      "maximum": 7,
+      "minimum": 0
+    },
+    "energy": {
+      "current": 50,
+      "maximum": 50,
+      "minimum": 0
+    },
+    "crates": {
+      "current": 4,
+      "maximum": 4,
+      "minimum": 0
+    },
+    "satisfaction": {
+      "current": 34.4,
+      "maximum": 105,
+      "minimum": 0
+    }
+  },
+  "goldFlatPurchases": 3
+}

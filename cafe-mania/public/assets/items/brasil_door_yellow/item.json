@@ -1,0 +1,63 @@
+{
+  "id": 9201004,
+  "classname": "brasil_door_yellow",
+  "name": "Porta Colonial Amarela",
+  "type": 2,
+  "kind": "door",
+  "priceGold": 2200,
+  "purchasable": true,
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 182,
+  "textureResolution": 3,
+  "parts": [
+    {
+      "file": "rotation-0.png",
+      "width": 92,
+      "height": 228,
+      "left": -80,
+      "top": -182,
+      "rotation": 0
+    }
+  ],
+  "collectionId": "brasil",
+  "collectionBadge": true,
+  "source": {
+    "theme": "Brasil",
+    "page": "https://jogandocafemania.blogspot.com/2010/07/meu-cafe-e-brasileiro.html",
+    "reference": "P113_02_brasileiro_1998df93.jpg",
+    "referenceCell": [
+      1,
+      5
+    ],
+    "method": "Reconstrução em ImageGen a partir da prancha histórica. Textura calibrada em 3×.",
+    "masterSha256": "c18d474d4a485e5f641df4cc5070d1bf2ae46a8816e9cad6faeebf9ddbf85c09",
+    "price": "Valor e moeda visíveis na prancha P113_02."
+  },
+  "wall_cutter_index": 0.95,
+  "door": {
+    "sourceRotation": 0,
+    "hinge": {
+      "x": 73,
+      "y": 185.5
+    },
+    "baseSlope": -0.5,
+    "leafSpan": {
+      "left": 7,
+      "right": 73
+    },
+    "layers": {
+      "leafFile": "leaf.png",
+      "frameFile": "frame.png",
+      "foreground": true
+    },
+    "motion": "swing",
+    "thickness": 6,
+    "leafHeight": 174,
+    "opening": {
+      "left": 7,
+      "right": 73,
+      "height": 174
+    }
+  }
+}

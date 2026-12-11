@@ -1,0 +1,187 @@
+{
+  "tilesX": 8,
+  "tilesY": 10,
+  "expansion": {
+    "floorX": 8,
+    "floorY": 10,
+    "level": 20,
+    "priceCash": 15,
+    "priceGold": 7000,
+    "step": 2,
+    "steps": 9
+  },
+  "expansions": [
+    {
+      "floorX": 7,
+      "floorY": 9,
+      "level": 15,
+      "priceCash": 5,
+      "priceGold": 500
+    },
+    {
+      "floorX": 8,
+      "floorY": 10,
+      "level": 20,
+      "priceCash": 15,
+      "priceGold": 7000
+    },
+    {
+      "floorX": 10,
+      "floorY": 11,
+      "level": 25,
+      "priceCash": 25,
+      "priceGold": 18000
+    },
+    {
+      "floorX": 11,
+      "floorY": 13,
+      "level": 32,
+      "priceCash": 30,
+      "priceGold": 53000
+    },
+    {
+      "floorX": 13,
+      "floorY": 14,
+      "level": 40,
+      "priceCash": 30,
+      "priceGold": 135000
+    },
+    {
+      "floorX": 15,
+      "floorY": 16,
+      "level": 50,
+      "priceCash": 35,
+      "priceGold": 1000000
+    },
+    {
+      "floorX": 16,
+      "floorY": 18,
+      "level": 60,
+      "priceCash": 40,
+      "priceGold": 1100000
+    },
+    {
+      "floorX": 16,
+      "floorY": 19,
+      "level": 70,
+      "priceCash": 45,
+      "priceGold": 1250000
+    },
+    {
+      "floorX": 17,
+      "floorY": 20,
+      "level": 80,
+      "priceCash": 45,
+      "priceGold": 2500000
+    }
+  ],
+  "kitchenLimits": {
+    "stove": [
+      {
+        "level": 1,
+        "limit": 3
+      },
+      {
+        "level": 6,
+        "limit": 4
+      },
+      {
+        "level": 17,
+        "limit": 5
+      },
+      {
+        "level": 26,
+        "limit": 6
+      },
+      {
+        "level": 33,
+        "limit": 7
+      },
+      {
+        "level": 37,
+        "limit": 8
+      },
+      {
+        "level": 41,
+        "limit": 9
+      },
+      {
+        "level": 46,
+        "limit": 10
+      },
+      {
+        "level": 50,
+        "limit": 11
+      },
+      {
+        "level": 53,
+        "limit": 12
+      },
+      {
+        "level": 67,
+        "limit": 13
+      },
+      {
+        "level": 85,
+        "limit": 14
+      }
+    ],
+    "counter": [
+      {
+        "level": 1,
+        "limit": 3
+      },
+      {
+        "level": 5,
+        "limit": 4
+      },
+      {
+        "level": 13,
+        "limit": 5
+      },
+      {
+        "level": 21,
+        "limit": 6
+      },
+      {
+        "level": 29,
+        "limit": 7
+      },
+      {
+        "level": 35,
+        "limit": 8
+      },
+      {
+        "level": 39,
+        "limit": 9
+      },
+      {
+        "level": 42,
+        "limit": 10
+      },
+      {
+        "level": 45,
+        "limit": 11
+      },
+      {
+        "level": 51,
+        "limit": 12
+      }
+    ]
+  },
+  "patio": {
+    "floorX": 4,
+    "floorY": 4,
+    "level": 15,
+    "priceCash": 10,
+    "priceGold": 40000,
+    "step": 1,
+    "steps": 2
+  },
+  "sellPercent": 30,
+  "supplyPlatform": {
+    "unlocked": false,
+    "expansions": 0,
+    "slots": 4
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": 9100001,
+  "classname": "juice_machine",
+  "name": "Máquina de Sucos",
+  "type": 3,
+  "kind": "juice_machine",
+  "priceGold": 0,
+  "purchasable": true,
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 158,
+  "parts": [
+    {
+      "file": "rotation-0-hd3.png",
+      "width": 162,
+      "height": 239,
+      "left": -81,
+      "top": -158,
+      "rotation": 0
+    },
+    {
+      "file": "rotation-1-hd3.png",
+      "width": 162,
+      "height": 239,
+      "left": -81,
+      "top": -158,
+      "rotation": 1
+    },
+    {
+      "file": "rotation-2-sign-fit-hd3.png",
+      "width": 162,
+      "height": 204,
+      "left": -81,
+      "top": -123,
+      "rotation": 2
+    },
+    {
+      "file": "rotation-3-sign-fit-hd3.png",
+      "width": 162,
+      "height": 204,
+      "left": -81,
+      "top": -123,
+      "rotation": 3
+    }
+  ],
+  "source": {
+    "art": "4432119/003.png, recorte 05.png fornecido pelo responsável.",
+    "calibration": {
+      "base": {
+        "left": {
+          "x": 2.8350785340314135,
+          "y": 265.89268605966436
+        },
+        "front": {
+          "x": 121.23724807390882,
+          "y": 324.3593643991147
+        },
+        "right": {
+          "x": 215.5,
+          "y": 274.1532011256599
+        },
+        "rms": 0.07146036675535077
+      },
+      "transform": {
+        "k": 121.23724807390882,
+        "aL": 0.6756632949454215,
+        "aR": 0.848691538973165,
+        "bL": -0.02884321336599166,
+        "bR": -0.028843213365991605,
+        "c": 0.7425614088587734,
+        "x": -81.9155585037327,
+        "y": -157.3598747906415
+      }
+    },
+    "priceGold": "Decisão do responsável (12/11/2026): a máquina é grátis e não exige chaveiro por caféGranas por enquanto; o preço de colocação era 500 caféOuros e o destravamento original, 20 caféGranas.",
+    "rotations": {
+      "prompts": "tools/furniture-rotations/prompts.json",
+      "export": "tools/furniture-rotations/machines-export.json",
+      "method": "Frentes atuais preservadas; traseiras reconstruídas com ImageGen. Vistas complementares espelhadas e calibradas em escala uniforme.",
+      "limitation": "Painéis traseiros sem fonte original recuperada; detalhes ocultos são reconstruções simples, não uma confirmação histórica."
+    },
+    "signRevision": {
+      "prompt": "tools/furniture-rotations/juice-rear-rebuilt.json",
+      "method": "Reconstrução Image Gen integral; suporte central único, reforçado; placa elevada. Calibração Asset Studio para base 160×80 e espelhamento da vista complementar.",
+      "limitation": "Costas reconstruídas, não sprite histórico recuperado."
+    },
+    "tileCalibration": {
+      "tool": "tools/furniture-calibration/fit-machine-poses.mjs",
+      "method": "Placa traseira do estágio 1 ampliada em torno do suporte. Estágios 2 e 3 reconstruídos com ImageGen e ajustados em escala uniforme por par."
+    },
+    "upscale": {
+      "interim": true,
+      "method": "Ampliação 3× da arte 1× (Lanczos, nitidez leve, borda do alfa firmada). Não é arte nova: aguarda a reconstrução com Image Gen.",
+      "tool": "tools/furniture-calibration/upscale-3x.py",
+      "from": [
+        "rotation-0.png",
+        "rotation-1.png",
+        "rotation-2-sign-fit.png",
+        "rotation-3-sign-fit.png"
+      ],
+      "date": "2026-11-14"
+    }
+  },
+  "textureResolution": 3
+}

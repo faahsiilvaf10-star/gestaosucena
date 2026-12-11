@@ -1,0 +1,196 @@
+{
+  "id": 9190223,
+  "classname": "behance_decor_wood_crate",
+  "name": "Caixote de Madeira",
+  "type": 3,
+  "kind": "decor",
+  "priceGold": 100,
+  "purchasable": true,
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 84,
+  "parts": [
+    {
+      "file": "base-calibrated-0-hd1-hd3.png",
+      "width": 100,
+      "height": 104,
+      "left": -50,
+      "top": -38,
+      "rotation": 0
+    },
+    {
+      "file": "base-calibrated-1-hd1-hd3.png",
+      "width": 100,
+      "height": 104,
+      "left": -50,
+      "top": -38,
+      "rotation": 1
+    }
+  ],
+  "source": {
+    "art": "artes/43063757/011.jpg",
+    "page": "https://www.behance.net/gallery/43063757/Vostu-Games",
+    "imageURL": "https://mir-s3-cdn-cf.behance.net/project_modules/source/db91fd43063757.57e206922397b.jpg",
+    "artist": "Manati P",
+    "archiveSha256": "5045ab07086eb171e70c9d14ce81be0728939dc2a2f887174d62bc1b7e2c908c",
+    "cutSha256": "3776fc79bb9e0f1ff57e084c8cdc1334bbf55225b3e22895926b22c0703ccfec",
+    "crop": [
+      410,
+      135,
+      520,
+      246
+    ],
+    "batch": "Behance D2 — decoração avulsa em fundo branco/cinza",
+    "method": "Recorte, matte do fundo e exclusão de vizinhos; sem geração ou ampliação. Escala uniforme, com reamostrador do Asset Studio. PNG processado de prancha; não é PNG original avulso recuperado.",
+    "calibration": {
+      "scale": 1,
+      "anchor": [
+        56,
+        86
+      ],
+      "target": {
+        "x": 0,
+        "y": 40
+      },
+      "support": "Centro do apoio desenhado → centro da pegada lógica; paredes suspensas 75 px.",
+      "mirrorDefault": false
+    },
+    "poses": "Vista extraída e seu espelho; não há criação de uma vista traseira.",
+    "names": "Nome descritivo do projeto, sem confirmação comercial histórica.",
+    "gameplay": "Ornamento estático, sem bônus ou função de atendimento/armazenamento.",
+    "provisionalRules": {
+      "priceGold": {
+        "value": 100,
+        "reason": "Balanceamento provisório do projeto; preço histórico não comprovado. Revisão catalogo-2026-10-27."
+      }
+    },
+    "balance": {
+      "revision": "catalogo-2026-10-27",
+      "provisional": true,
+      "review": "tools/catalog-collections/balance-review.json"
+    },
+    "baseRegistration202611": {
+      "method": "Base plana revisada: centro do apoio no centro da pegada, arestas a 26,565 graus. Largura e verticais preservadas; originais mantidos.",
+      "tool": "tools/furniture-calibration/calibrate-bases.mjs",
+      "beforeParts": [
+        {
+          "file": "rotation-0.png",
+          "width": 99,
+          "height": 103,
+          "left": -51,
+          "top": -44,
+          "rotation": 0
+        },
+        {
+          "file": "rotation-0.png",
+          "width": 99,
+          "height": 103,
+          "left": -48,
+          "top": -44,
+          "rotation": 1,
+          "flipX": true
+        }
+      ],
+      "parts": [
+        {
+          "index": 0,
+          "rotation": 0,
+          "before": {
+            "file": "rotation-0.png",
+            "width": 99,
+            "height": 103,
+            "left": -51,
+            "top": -44,
+            "rotation": 0
+          },
+          "frame": {
+            "file": "base-calibrated-0-hd1.png",
+            "width": 100,
+            "height": 104,
+            "left": -50,
+            "top": -38
+          },
+          "sourceBase": {
+            "left": {
+              "x": 1.0019607843137255,
+              "y": 77.61526628628043
+            },
+            "front": {
+              "x": 49.95880821229545,
+              "y": 101.71599502417999
+            },
+            "right": {
+              "x": 97.99803921568628,
+              "y": 78.85739580294347
+            }
+          },
+          "transform": {
+            "k": 49.95880821229545,
+            "aL": 1,
+            "aR": 1,
+            "bL": 0.007714854937236615,
+            "bR": -0.024168086295489333,
+            "c": 1,
+            "x": -49.5,
+            "y": -37.85240037453194
+          }
+        },
+        {
+          "index": 1,
+          "rotation": 1,
+          "before": {
+            "file": "rotation-0.png",
+            "width": 99,
+            "height": 103,
+            "left": -48,
+            "top": -44,
+            "rotation": 1,
+            "flipX": true
+          },
+          "frame": {
+            "file": "base-calibrated-1-hd1.png",
+            "width": 100,
+            "height": 104,
+            "left": -50,
+            "top": -38
+          },
+          "sourceBase": {
+            "left": {
+              "x": 1.0019607843137255,
+              "y": 78.8677633742499
+            },
+            "front": {
+              "x": 49.068541082484934,
+              "y": 101.70950379379693
+            },
+            "right": {
+              "x": 97.99803921568628,
+              "y": 77.61149860671762
+            }
+          },
+          "transform": {
+            "k": 49.068541082484934,
+            "aL": 1,
+            "aR": 1,
+            "bL": 0.02478956734901977,
+            "bR": -0.007495353386273662,
+            "c": 1,
+            "x": -49.5,
+            "y": -38.676872089836195
+          }
+        }
+      ]
+    },
+    "upscale": {
+      "interim": true,
+      "method": "Ampliação 3× da arte 1× (Lanczos, nitidez leve, borda do alfa firmada). Não é arte nova: aguarda a reconstrução com Image Gen.",
+      "tool": "tools/furniture-calibration/upscale-3x.py",
+      "from": [
+        "base-calibrated-0-hd1.png",
+        "base-calibrated-1-hd1.png"
+      ],
+      "date": "2026-11-14"
+    }
+  },
+  "textureResolution": 3
+}

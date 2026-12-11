@@ -43,3 +43,8 @@ dist-motorista/
 
 # Claude Code local config
 .claude/
+
+# Café Mania: banco local do jogo (nunca commitar dados/contas)
+cafe-mania/data/db.json
+cafe-mania/data/mailbox.json
+cafe-mania/data/*.bak

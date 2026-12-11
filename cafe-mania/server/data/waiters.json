@@ -1,0 +1,68 @@
+{
+  "employees": [
+    {
+      "id": "a",
+      "name": "André",
+      "appearance": "{\"version\":1,\"itemIds\":[1050013,1060003,1000021,1020056,1030000,1040004,1090000,1080000,1070003],\"skinColour\":10576187,\"hairColour\":13088935}"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "a",
+      "name": "André",
+      "appearance": "{\"version\":1,\"itemIds\":[1050013,1060003,1000021,1020056,1030000,1040004,1090000,1080000,1070003],\"skinColour\":10576187,\"hairColour\":13088935}"
+    },
+    {
+      "id": "b",
+      "name": "Bia",
+      "appearance": "{\"version\":1,\"itemIds\":[1050003,1060016,1000021,1020056,1030000,1040005,1090000,1080000,1070010],\"skinColour\":16767936,\"hairColour\":3684988}"
+    },
+    {
+      "id": "c",
+      "name": "Carlos",
+      "appearance": "{\"version\":1,\"itemIds\":[1050000,1060014,1000021,1020056,1030000,1040011,1090000,1080000,1070001],\"skinColour\":16770467,\"hairColour\":14901912}"
+    },
+    {
+      "id": "d",
+      "name": "Duda",
+      "appearance": "{\"version\":1,\"itemIds\":[1050003,1060008,1000021,1020056,1030000,1040015,1090000,1080000,1070005],\"skinColour\":12224348,\"hairColour\":8669473}"
+    },
+    {
+      "id": "e",
+      "name": "Edu",
+      "appearance": "{\"version\":1,\"itemIds\":[1050008,1060005,1000021,1020056,1030000,1040010,1090000,1080000,1070009],\"skinColour\":10019744,\"hairColour\":5026218}"
+    },
+    {
+      "id": "f",
+      "name": "Flávia",
+      "appearance": "{\"version\":1,\"itemIds\":[1050006,1060001,1000021,1020056,1030000,1040013,1090000,1080000,1070006],\"skinColour\":10792675,\"hairColour\":15789283}"
+    },
+    {
+      "id": "g",
+      "name": "Gustavo",
+      "appearance": "{\"version\":1,\"itemIds\":[1050018,1060006,1000021,1020056,1030000,1040007,1090000,1080000,1070011],\"skinColour\":11776947,\"hairColour\":13477211}"
+    },
+    {
+      "id": "h",
+      "name": "Helena",
+      "appearance": "{\"version\":1,\"itemIds\":[1050004,1060004,1000021,1020056,1030000,1040003,1090000,1080000,1070008],\"skinColour\":12224348,\"hairColour\":10524805}"
+    }
+  ],
+  "unlockLevels": [
+    1,
+    7,
+    15,
+    23,
+    37,
+    46,
+    50,
+    59
+  ],
+  "slots": 1,
+  "owner": {
+    "id": "owner:na3wrflkvyoy6ql",
+    "name": "FabricioSilva",
+    "appearance": "{\"version\":1,\"itemIds\":[1050022,1060025,1000021,1020056,1030000,1040016,1090000,1080000,1070012],\"skinColour\":15718301,\"hairColour\":4924943}"
+  },
+  "cafeName": "LE_RESTAUR"
+}

@@ -1,0 +1,34 @@
+{
+  "id": 3030010,
+  "classname": "white_cloth_table",
+  "name": "Mesa com Toalha Branca",
+  "type": 3,
+  "kind": "table",
+  "priceGold": 500,
+  "purchasable": true,
+  "legacyClassName": "WhiteTableCloth",
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 51.4,
+  "parts": [
+    {
+      "file": "white_cloth_table-hd3.png",
+      "width": 176,
+      "height": 127,
+      "left": -90,
+      "top": -49.2
+    }
+  ],
+  "textureResolution": 3,
+  "source": {
+    "upscale": {
+      "interim": true,
+      "method": "Ampliação 3× da arte 1× (Lanczos, nitidez leve, borda do alfa firmada). Não é arte nova: aguarda a reconstrução com Image Gen.",
+      "tool": "tools/furniture-calibration/upscale-3x.py",
+      "from": [
+        "white_cloth_table.png"
+      ],
+      "date": "2026-11-14"
+    }
+  }
+}

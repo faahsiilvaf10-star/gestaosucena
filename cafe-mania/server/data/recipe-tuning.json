@@ -1,0 +1,41 @@
+{
+  "buffs": [],
+  "overrides": {
+    "fondue": {
+      "xp": 485
+    },
+    "trouxinhas_frango": {
+      "durationSeconds": 480,
+      "portions": 90,
+      "profitGold": 40,
+      "costGold": 290,
+      "xp": 90
+    },
+    "cachorro_quente": {
+      "xp": 510
+    },
+    "file_mignon_vinho": {
+      "durationSeconds": 7200,
+      "xp": 280
+    },
+    "pizza": {
+      "xp": 200
+    },
+    "arroz_a_grega": {
+      "xp": 220
+    },
+    "nhoque_nona": {
+      "xp": 290
+    },
+    "tapioca": {
+      "level": 46,
+      "durationSeconds": 720,
+      "portions": 48,
+      "profitGold": 40,
+      "xp": 110
+    },
+    "pastel": {
+      "xp": 650
+    }
+  }
+}

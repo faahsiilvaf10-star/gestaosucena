@@ -1,0 +1,281 @@
+{
+  "id": 3040001,
+  "classname": "classic_chair",
+  "name": "Cadeira Clássica",
+  "type": 3,
+  "kind": "chair",
+  "priceGold": 200,
+  "purchasable": true,
+  "legacyClassName": "Chair02",
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 97.4,
+  "parts": [
+    {
+      "file": "rotation-0-hd3.png",
+      "width": 83,
+      "height": 143,
+      "left": -40,
+      "top": -80.2,
+      "rotation": 0
+    },
+    {
+      "file": "rotation-1-hd3.png",
+      "width": 83,
+      "height": 143,
+      "left": -40,
+      "top": -80.2,
+      "rotation": 1
+    },
+    {
+      "file": "rotation-2-hd3.png",
+      "width": 83,
+      "height": 143,
+      "left": -40,
+      "top": -80.2,
+      "rotation": 2
+    },
+    {
+      "file": "rotation-3-hd3.png",
+      "width": 83,
+      "height": 143,
+      "left": -40,
+      "top": -80.2,
+      "rotation": 3
+    }
+  ],
+  "seatingAnchors": [
+    {
+      "rotation": 0,
+      "x": -7.7,
+      "y": -1
+    },
+    {
+      "rotation": 1,
+      "x": 6.7,
+      "y": -1
+    },
+    {
+      "rotation": 2,
+      "x": 9,
+      "y": 11
+    },
+    {
+      "rotation": 3,
+      "x": -6,
+      "y": 11
+    }
+  ],
+  "seatingBackrests": [
+    {
+      "rotation": 2,
+      "polygons": [
+        [
+          34,
+          0,
+          83,
+          0,
+          83,
+          62,
+          34,
+          62
+        ],
+        [
+          49,
+          71,
+          54,
+          66,
+          59,
+          63,
+          64,
+          63,
+          69,
+          66,
+          72,
+          71,
+          73,
+          78,
+          69,
+          76,
+          65,
+          72,
+          61,
+          71,
+          57,
+          73,
+          53,
+          78,
+          49,
+          83
+        ],
+        [
+          38,
+          35,
+          43,
+          32,
+          49,
+          36,
+          49,
+          102,
+          47,
+          115,
+          47,
+          139,
+          40,
+          142,
+          38,
+          139,
+          39,
+          109,
+          42,
+          102,
+          39.75,
+          67,
+          39,
+          63,
+          38,
+          49
+        ],
+        [
+          73,
+          22,
+          78,
+          17,
+          82,
+          20,
+          82,
+          34,
+          80,
+          84,
+          80,
+          99,
+          82,
+          109,
+          83,
+          122,
+          77,
+          124,
+          72,
+          108,
+          70,
+          97,
+          72,
+          86
+        ]
+      ]
+    },
+    {
+      "rotation": 3,
+      "polygons": [
+        [
+          49,
+          0,
+          0,
+          0,
+          0,
+          62,
+          49,
+          62
+        ],
+        [
+          34,
+          71,
+          29,
+          66,
+          24,
+          63,
+          19,
+          63,
+          14,
+          66,
+          11,
+          71,
+          10,
+          78,
+          14,
+          76,
+          18,
+          72,
+          22,
+          71,
+          26,
+          73,
+          30,
+          78,
+          34,
+          83
+        ],
+        [
+          45,
+          35,
+          40,
+          32,
+          34,
+          36,
+          34,
+          102,
+          36,
+          115,
+          36,
+          139,
+          43,
+          142,
+          45,
+          139,
+          44,
+          109,
+          41,
+          102,
+          43.25,
+          67,
+          44,
+          63,
+          45,
+          49
+        ],
+        [
+          10,
+          22,
+          5,
+          17,
+          1,
+          20,
+          1,
+          34,
+          3,
+          84,
+          3,
+          99,
+          1,
+          109,
+          0,
+          122,
+          6,
+          124,
+          11,
+          108,
+          13,
+          97,
+          11,
+          86
+        ]
+      ]
+    }
+  ],
+  "source": {
+    "seatingCalibration": "Contato do quadril = centro do losango do tampo do assento medido na frente (R0) e nas costas (R2), deslocado 10×5 px em direção ao encosto, a mesma convenção dos lotes de vídeo; R1/R3 espelham R0/R2.",
+    "upscale": {
+      "interim": true,
+      "method": "Ampliação 3× da arte 1× (Lanczos, nitidez leve, borda do alfa firmada). Não é arte nova: aguarda a reconstrução com Image Gen.",
+      "tool": "tools/furniture-calibration/upscale-3x.py",
+      "from": [
+        "rotation-0.png",
+        "rotation-1.png",
+        "rotation-2.png",
+        "rotation-3.png"
+      ],
+      "date": "2026-11-14"
+    }
+  },
+  "textureResolution": 3
+}

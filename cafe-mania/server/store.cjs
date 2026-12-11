@@ -1,0 +1,148 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const ROOT = path.join(__dirname, '..');
+const DATA_DIR = process.env.CAFE_DATA_DIR ? path.resolve(process.env.CAFE_DATA_DIR) : path.join(ROOT, 'data');
+const DB_FILE = path.join(DATA_DIR, 'db.json');
+const MAILBOX_FILE = path.join(DATA_DIR, 'mailbox.json');
+
+function uid(prefix = '') {
+  return prefix + crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+}
+function now() { return Date.now(); }
+
+function emptyDb() {
+  return {
+    users: [],            // {id,email,name,handle,passHash,salt,role,createdAt,active,suspendedReason,legalVersion,termsAcceptedAt,ageConfirmed,cafeName,cafeNameChosen,tutorialDone,founder,referralCode,invitedBy,state}
+    sessions: [],         // {token,userId,createdAt}
+    waitlist: [],         // {id,name,email,how,status,token,createdAt,confirmedAt,wave}
+    invites: [],          // {id,code,email,status,wave,expiresAt,createdAt,usedBy}
+    passwordResets: [],   // {token,email,expiresAt}
+    signupPending: [],    // {token,email,name,handle,inviteCode,ageConfirmed,expiresAt}
+    chatMessages: [],     // {id,from,to(null=global),text,createdAt,reaction?}
+    notices: [],          // {id,userId,kind,text,read,createdAt}
+    telemetry: [],
+    feedback: [],
+    tickets: {},          // ws ticket -> {userId,roomId,expiresAt}
+    supportOrders: [],
+    mailbox: [],
+    config: { limits: null, xpCurve: null, support: null, celebration: null, events: null, missionsCatalog: null, mysteryBoxes: null, specialMissions: null, helpRewards: null },
+  };
+}
+
+class Store {
+  constructor() {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    this.db = emptyDb();
+    try {
+      if (fs.existsSync(DB_FILE)) this.db = { ...emptyDb(), ...JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) };
+    } catch (e) { console.error('[store] db ilegível, começando vazio:', e.message); }
+    this.normalize();
+    this.dirty = false;
+    this.timer = null;
+  }
+  /** Preenche `kind`/`tiles` dos itens salvos apenas com o id numérico do catálogo. */
+  normalize() {
+    let items = null;
+    try { items = require('./data/items.json'); } catch { return; }
+    const byId = new Map(items.map(i => [i.id, i]));
+    for (const u of this.db.users || []) {
+      if (!u || !u.state || !u.state.room) continue;
+      for (const it of u.state.room.items || []) {
+        const id = Number.isInteger(it.itemId) ? it.itemId : null;
+        const def = id != null ? byId.get(id) : null;
+        if (def) {
+          it.itemId = id;
+          if (!it.kind) it.kind = def.kind;
+          if (!it.sizeX) it.sizeX = def.sizeX;
+          if (!it.sizeY) it.sizeY = def.sizeY;
+        }
+      }
+      if (!u.state.stoves) u.state.stoves = {};
+      if (!u.state.counters) u.state.counters = {};
+      for (const it of u.state.room.items || []) {
+        if (it.kind === 'stove' && !u.state.stoves[it.unitId]) u.state.stoves[it.unitId] = { unitId: it.unitId, cooking: null, dirty: false };
+        if (it.kind === 'counter') {
+          const c = u.state.counters[it.unitId] || (u.state.counters[it.unitId] = {});
+          c.unitId = it.unitId;
+          if (typeof c.portionsLeft !== 'number') c.portionsLeft = 0;
+          if (c.foodId === undefined) c.foodId = null;
+          if (c.recipeId === undefined) c.recipeId = null;
+          if (typeof c.profitGold !== 'number') c.profitGold = 0;
+          if (typeof c.xpBuff !== 'number') c.xpBuff = 1;
+          delete c.dirty;
+        }
+      }
+    }
+  }
+  save() {
+    const tmp = DB_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(this.db));
+    fs.renameSync(tmp, DB_FILE);
+    try { fs.writeFileSync(MAILBOX_FILE, JSON.stringify(this.db.mailbox, null, 1)); } catch {}
+    this.dirty = false;
+    this.dirtyAt = 0;
+  }
+  touch() {
+    this.dirty = true;
+    const t = now();
+    if (!this.dirtyAt) this.dirtyAt = t;
+    clearTimeout(this.timer);
+    // debounce de 250ms com teto de ~700ms: pedidos contínuos não podem adiar o save para sempre
+    const wait = (t - this.dirtyAt > 700) ? 0 : 250;
+    this.timer = setTimeout(() => { this.dirtyAt = 0; try { this.save(); } catch (e) { console.error(e); } }, wait);
+    if (this.timer.unref) this.timer.unref();
+  }
+  flush() { try { this.save(); } catch (e) { console.error('[store] flush falhou:', e.message); } }
+  userByEmail(email) { return this.db.users.find(u => u.email === String(email || '').toLowerCase().trim()); }
+  userById(id) { return this.db.users.find(u => u.id === id); }
+  userByHandle(handle) { return this.db.users.find(u => u.handle === String(handle || '').toLowerCase().replace(/^@/, '')); }
+  userBySession(token) {
+    const s = this.db.sessions.find(x => x.token === token);
+    return s ? this.userById(s.userId) : null;
+  }
+  mail(to, subject, text) {
+    this.db.mailbox.push({ id: uid('mail_'), to, subject, text, createdAt: now() });
+    this.touch();
+  }
+  notice(userId, kind, text, extra = {}) {
+    const entry = { id: uid('ntc_'), userId, kind, text, read: false, createdAt: now() };
+    Object.assign(entry, extra);
+    this.db.notices.push(entry);
+    const user = this.userById(userId);
+    if (user) {
+      user.state.notices = user.state.notices || [];
+      const player = entry.player || (entry.playerId ? (() => {
+        const p = this.userById(entry.playerId);
+        return p ? { playerId: p.id, displayName: p.displayName || p.name, level: 1, photo: null } : null;
+      })() : null);
+      user.state.notices.push({
+        id: entry.id, kind, text, player, read: false,
+        pending: entry.pending !== undefined ? !!entry.pending : (kind === 'friend_invite' || kind === 'light_request' || kind === 'energy_request'),
+        answered: !!entry.answered,
+        requestId: entry.requestId || null,
+        label: entry.label || null,
+        amount: entry.amount || null,
+        stored: entry.stored !== false,
+        at: entry.createdAt, createdAt: entry.createdAt,
+      });
+    }
+    this.touch();
+  }
+}
+
+function hashPassword(password, salt) {
+  salt = salt || crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(String(password), salt, 64).toString('hex');
+  return { salt, hash };
+}
+function verifyPassword(password, user) {
+  if (!user || !user.passHash) return false;
+  const { hash } = hashPassword(password, user.salt);
+  const a = Buffer.from(hash), b = Buffer.from(user.passHash);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+module.exports = { Store, uid, now, hashPassword, verifyPassword, DATA_DIR };

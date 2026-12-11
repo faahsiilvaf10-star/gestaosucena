@@ -1,0 +1,50 @@
+{
+  "id": "critic",
+  "exclusiveToNPC": true,
+  "skinColour": 16767916,
+  "hairColour": 2368286,
+  "layers": [
+    {
+      "file": "shirt.png",
+      "x": 0,
+      "y": 125.7,
+      "width": 255,
+      "height": 130
+    },
+    {
+      "file": "eyes.png",
+      "x": 26,
+      "y": 43,
+      "width": 76,
+      "height": 19
+    },
+    {
+      "file": "eyebrows.png",
+      "x": 27,
+      "y": 31,
+      "width": 76,
+      "height": 11
+    },
+    {
+      "file": "mouth.png",
+      "x": 49,
+      "y": 72,
+      "width": 31,
+      "height": 11
+    },
+    {
+      "file": "moustache.png",
+      "x": 47,
+      "y": 65,
+      "width": 34,
+      "height": 5
+    },
+    {
+      "file": "glasses.png",
+      "x": 16,
+      "y": 50,
+      "width": 96,
+      "height": 17
+    }
+  ]
+}

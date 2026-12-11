@@ -1,0 +1,869 @@
+{
+  "items": [
+    {
+      "id": "served_dishes",
+      "name": "Serviço Eficiente",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 10,
+          "gold": 100,
+          "xp": 10,
+          "cash": 0
+        },
+        {
+          "target": 100,
+          "gold": 500,
+          "xp": 50,
+          "cash": 0
+        },
+        {
+          "target": 300,
+          "gold": 2000,
+          "xp": 75,
+          "cash": 0
+        },
+        {
+          "target": 1000,
+          "gold": 5000,
+          "xp": 225,
+          "cash": 0
+        },
+        {
+          "target": 3000,
+          "gold": 10000,
+          "xp": 350,
+          "cash": 0
+        }
+      ],
+      "next": 10,
+      "remaining": 10,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "unique_dishes",
+      "name": "Cardápio Variado",
+      "value": 1,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 5,
+          "gold": 100,
+          "xp": 10,
+          "cash": 0
+        },
+        {
+          "target": 10,
+          "gold": 200,
+          "xp": 25,
+          "cash": 0
+        },
+        {
+          "target": 25,
+          "gold": 2000,
+          "xp": 50,
+          "cash": 0
+        },
+        {
+          "target": 50,
+          "gold": 5000,
+          "xp": 250,
+          "cash": 0
+        },
+        {
+          "target": 100,
+          "gold": 7500,
+          "xp": 350,
+          "cash": 0
+        }
+      ],
+      "next": 5,
+      "remaining": 4,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "amount_neighbors",
+      "name": "Celebridade",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 1,
+          "gold": 1000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 5,
+          "gold": 5000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 10,
+          "gold": 10000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 25,
+          "gold": 20000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 50,
+          "gold": 50000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 1,
+      "remaining": 1,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "sent_gifts",
+      "name": "Chef Generoso",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 1,
+          "gold": 100,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 5,
+          "gold": 200,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 15,
+          "gold": 500,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 50,
+          "gold": 2000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 100,
+          "gold": 5000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 1,
+      "remaining": 1,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "spent_coins",
+      "name": "Grande Investidor",
+      "value": 980,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 5000,
+          "gold": 0,
+          "xp": 15,
+          "cash": 0
+        },
+        {
+          "target": 35000,
+          "gold": 0,
+          "xp": 30,
+          "cash": 0
+        },
+        {
+          "target": 125000,
+          "gold": 0,
+          "xp": 55,
+          "cash": 0
+        },
+        {
+          "target": 400000,
+          "gold": 0,
+          "xp": 200,
+          "cash": 0
+        },
+        {
+          "target": 1000000,
+          "gold": 0,
+          "xp": 350,
+          "cash": 0
+        }
+      ],
+      "next": 5000,
+      "remaining": 4020,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "paying_customers",
+      "name": "Casa Cheia",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 200,
+          "gold": 100,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 2000,
+          "gold": 300,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 10000,
+          "gold": 1000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 40000,
+          "gold": 3000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 150000,
+          "gold": 8000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 200,
+      "remaining": 200,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "happy_streak",
+      "name": "Atendimento 5 Estrelas",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 100,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 500,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 1500,
+          "gold": 0,
+          "xp": 0,
+          "cash": 2
+        },
+        {
+          "target": 4000,
+          "gold": 0,
+          "xp": 0,
+          "cash": 3
+        },
+        {
+          "target": 10000,
+          "gold": 0,
+          "xp": 0,
+          "cash": 5
+        }
+      ],
+      "next": 100,
+      "remaining": 100,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "coffees_served",
+      "name": "Barista da Casa",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 25,
+          "gold": 100,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 150,
+          "gold": 300,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 600,
+          "gold": 1000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 2500,
+          "gold": 3000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 8000,
+          "gold": 8000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 25,
+      "remaining": 25,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "juices_served",
+      "name": "Mestre dos Sucos",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 25,
+          "gold": 100,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 150,
+          "gold": 300,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 600,
+          "gold": 1000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 2500,
+          "gold": 3000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 8000,
+          "gold": 8000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 25,
+      "remaining": 25,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "hired_waiters",
+      "name": "Bom Patrão",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 1,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 2,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 3,
+          "gold": 0,
+          "xp": 0,
+          "cash": 2
+        },
+        {
+          "target": 5,
+          "gold": 0,
+          "xp": 0,
+          "cash": 3
+        },
+        {
+          "target": 7,
+          "gold": 0,
+          "xp": 0,
+          "cash": 5
+        }
+      ],
+      "next": 1,
+      "remaining": 1,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "stoves_cleaned",
+      "name": "Cozinha Impecável",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 20,
+          "gold": 100,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 120,
+          "gold": 300,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 500,
+          "gold": 1000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 2000,
+          "gold": 3000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 6000,
+          "gold": 8000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 20,
+      "remaining": 20,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "neighbor_helps",
+      "name": "Vizinho Prestativo",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 5,
+          "gold": 500,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 30,
+          "gold": 1500,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 120,
+          "gold": 5000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 400,
+          "gold": 15000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 1500,
+          "gold": 40000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 5,
+      "remaining": 5,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "energy_sent",
+      "name": "Energia Solidária",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 3,
+          "gold": 500,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 15,
+          "gold": 1500,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 60,
+          "gold": 5000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 250,
+          "gold": 15000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 1000,
+          "gold": 40000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 3,
+      "remaining": 3,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "spices_used",
+      "name": "Tempero Mágico",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 10,
+          "gold": 100,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 50,
+          "gold": 300,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 200,
+          "gold": 1000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 800,
+          "gold": 3000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 3000,
+          "gold": 8000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 10,
+      "remaining": 10,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "daily_days",
+      "name": "Cliente Fiel",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 7,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 21,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 60,
+          "gold": 0,
+          "xp": 0,
+          "cash": 2
+        },
+        {
+          "target": 150,
+          "gold": 0,
+          "xp": 0,
+          "cash": 3
+        },
+        {
+          "target": 365,
+          "gold": 0,
+          "xp": 0,
+          "cash": 5
+        }
+      ],
+      "next": 7,
+      "remaining": 7,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "papa_missions",
+      "name": "Braço Direito do Papa",
+      "value": 0,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 5,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 20,
+          "gold": 0,
+          "xp": 0,
+          "cash": 1
+        },
+        {
+          "target": 50,
+          "gold": 0,
+          "xp": 0,
+          "cash": 2
+        },
+        {
+          "target": 100,
+          "gold": 0,
+          "xp": 0,
+          "cash": 3
+        },
+        {
+          "target": 200,
+          "gold": 0,
+          "xp": 0,
+          "cash": 5
+        }
+      ],
+      "next": 5,
+      "remaining": 5,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "chef_level",
+      "name": "Chef Estrela",
+      "value": 1,
+      "stars": 0,
+      "goals": [
+        {
+          "target": 10,
+          "gold": 500,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 25,
+          "gold": 1500,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 50,
+          "gold": 5000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 100,
+          "gold": 15000,
+          "xp": 0,
+          "cash": 0
+        },
+        {
+          "target": 200,
+          "gold": 40000,
+          "xp": 0,
+          "cash": 0
+        }
+      ],
+      "next": 10,
+      "remaining": 9,
+      "completed": false,
+      "newStars": 0,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 0
+      }
+    },
+    {
+      "id": "cash_spent",
+      "name": "Investidor Premium",
+      "value": 5,
+      "stars": 1,
+      "goals": [
+        {
+          "target": 5,
+          "gold": 0,
+          "xp": 0,
+          "cash": 2
+        },
+        {
+          "target": 20,
+          "gold": 0,
+          "xp": 0,
+          "cash": 3
+        },
+        {
+          "target": 50,
+          "gold": 0,
+          "xp": 0,
+          "cash": 5
+        },
+        {
+          "target": 150,
+          "gold": 0,
+          "xp": 0,
+          "cash": 8
+        },
+        {
+          "target": 400,
+          "gold": 0,
+          "xp": 0,
+          "cash": 12
+        }
+      ],
+      "next": 20,
+      "remaining": 15,
+      "completed": false,
+      "newStars": 1,
+      "pending": {
+        "target": 0,
+        "gold": 0,
+        "xp": 0,
+        "cash": 2
+      }
+    }
+  ],
+  "unseen": 1
+}

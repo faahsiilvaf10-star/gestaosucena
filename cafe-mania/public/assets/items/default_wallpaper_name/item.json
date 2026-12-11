@@ -1,0 +1,31 @@
+{
+  "id": 3060016,
+  "classname": "default_wallpaper_name",
+  "name": "Parede Padrão",
+  "type": 1,
+  "kind": "wall",
+  "priceGold": 60,
+  "purchasable": true,
+  "legacyClassName": "Wall17",
+  "sizeX": 1,
+  "sizeY": 1,
+  "itemHeight": 192.4,
+  "parts": [
+    {
+      "file": "default_wallpaper_name.png",
+      "width": 80,
+      "height": 248,
+      "left": -80,
+      "top": -168
+    }
+  ],
+  "wallpaperRotation": 1,
+  "source": {
+    "provisionalRules": {
+      "priceGold": {
+        "value": 60,
+        "reason": "Era 1 (valor de teste). 60 é o menor preço dos papéis de parede em caféOuros da loja; com isso a parede guardada pode ser vendida (30%)."
+      }
+    }
+  }
+}

@@ -8,6 +8,42 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 import fs from "fs";
 import path from "path";
+import { spawn } from "child_process";
+
+// Café Mania embutido: em dev, sobe o servidor do jogo (cafe-mania/) na porta
+// interna logo que o Vite inicia; as rotas são proxiedadas na mesma origem.
+const cafeEmbeddedPlugin = () => ({
+  name: 'cafe-mania-embedded',
+  configureServer(server: any) {
+    const g: any = globalThis as any;
+    if (g.__cafeChild && g.__cafeChild.exitCode === null) return;
+    g.__cafeChild = null;
+    const cafeDir = path.join(process.cwd(), 'cafe-mania');
+    const entry = path.join(cafeDir, 'server', 'index.cjs');
+    if (!fs.existsSync(entry)) return;
+    const spawnGame = () => {
+      if (g.__cafeChild && g.__cafeChild.exitCode === null) return;
+      const child = spawn(process.execPath, [entry], {
+        cwd: cafeDir,
+        env: {
+          ...process.env,
+          PORT: process.env.CAFE_INTERNAL_PORT || '3001',
+          HOST: '127.0.0.1',
+          CAFE_SSO_SECRET: process.env.CAFE_SSO_SECRET || 'dev-cafe-sso-secret-change-me',
+        },
+        stdio: ['ignore', 'inherit', 'inherit'],
+      });
+      g.__cafeChild = child;
+      child.on('exit', () => {
+        if (g.__cafeChild === child) g.__cafeChild = null;
+        if (!g.__cafeShuttingDown) setTimeout(spawnGame, 2000).unref?.();
+      });
+      console.log('[cafe-mania] processo do jogo iniciado (porta interna 3001)');
+    };
+    spawnGame();
+    server.httpServer?.on('close', () => { try { g.__cafeChild?.kill(); } catch {} });
+  },
+});
 
 const appVersion = Math.random().toString(36).substring(2, 10);
 const timestamp = new Date().toISOString();
@@ -36,6 +72,30 @@ export default defineConfig({
     define: {
       __APP_VERSION__: JSON.stringify(appVersion)
     },
+    // Café Mania embutido (mesma origem): em dev o Vite faz o proxy para o
+    // processo interno do jogo (porta 3001, subido pelo src/server.ts).
+    // Em produção quem faz esse papel é o wrapper em src/server.ts.
+    server: {
+      proxy: {
+        // NOTA: /cafe-mania/* (prefixo) é tratado pelo wrapper em src/server.ts
+        // (em dev e em produção); aqui ficam só as rotas absolutas do bundle
+        // do jogo — principalmente o WebSocket, que não passa pelo fetch SSR.
+        '/api/coffe': { target: 'http://127.0.0.1:3001', changeOrigin: true },
+        '/game/ws': { target: 'http://127.0.0.1:3001', ws: true, changeOrigin: true },
+        '/play': { target: 'http://127.0.0.1:3001', changeOrigin: true },
+        '/assets': {
+          target: 'http://127.0.0.1:3001',
+          changeOrigin: true,
+          bypass: (req: any) => {
+            const p = (req.url || '').split('?')[0];
+            const inGestao = fs.existsSync(path.join(process.cwd(), 'public', p));
+            const inGame = fs.existsSync(path.join(process.cwd(), 'cafe-mania', 'public', p));
+            // undefined = proxia p/ o jogo; false = serve local (asset do GestãoSucena)
+            return inGame && !inGestao ? undefined : false;
+          },
+        },
+      },
+    },
     build: {
       chunkSizeWarningLimit: 1000,
       rollupOptions: {
@@ -55,6 +115,7 @@ export default defineConfig({
       }
     },
     plugins: [
+      cafeEmbeddedPlugin(),
       generateVersionPlugin(),
       VitePWA({
         registerType: 'autoUpdate',
@@ -79,6 +140,8 @@ export default defineConfig({
           ]
         },
         workbox: {
+          // O jogo (mesma origem) nunca deve cair no App Shell/PWA do sistema.
+          navigateFallbackDenylist: [/^\/api\/coffe/, /^\/game\/ws/, /^\/cafe-mania/, /^\/play$/],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
           runtimeCaching: [
             {

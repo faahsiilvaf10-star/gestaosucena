@@ -1,0 +1,95 @@
+{
+  "id": 9190201,
+  "classname": "behance_decor_christmas_tree",
+  "name": "Árvore de Natal com Presentes",
+  "type": 3,
+  "kind": "decor",
+  "priceGold": 0,
+  "purchasable": false,
+  "sizeX": 2,
+  "sizeY": 2,
+  "itemHeight": 276,
+  "parts": [
+    {
+      "file": "arvore-com-presentes-manual.png",
+      "width": 252,
+      "height": 347,
+      "left": -128,
+      "top": -197,
+      "rotation": 0
+    },
+    {
+      "file": "arvore-com-presentes-manual.png",
+      "width": 252,
+      "height": 347,
+      "left": -124,
+      "top": -197,
+      "rotation": 1,
+      "flipX": true
+    }
+  ],
+  "animationOverlays": [
+    {
+      "part": "arvore-com-presentes-manual.png",
+      "base": "arvore-com-presentes-manual.png",
+      "file": "pisca-pisca-atlas-manual.png",
+      "x": 13,
+      "y": 56,
+      "frameWidth": 210,
+      "frameHeight": 237,
+      "frames": 8,
+      "columns": 4,
+      "gutter": 2,
+      "resolution": 2,
+      "fps": 5
+    }
+  ],
+  "source": {
+    "art": "artes/9287765/014.png",
+    "page": "https://www.behance.net/gallery/9287765/CAFEMANIA",
+    "imageURL": "https://mir-s3-cdn-cf.behance.net/project_modules/source/88430a9287765.560cbd107285c.png",
+    "artist": "Walter Ávila e Andrés Guerrero",
+    "archiveSha256": "016fae825db35796cb6735a0306738b4f9cd1fcb88f5963e199c847226b32668",
+    "cutSha256": "d5d81bfa37e7d6e00b1868eb0ce451677f3f04f9ee26082fa703f2e293374e22",
+    "crop": [
+      1680,
+      2350,
+      2550,
+      3505
+    ],
+    "batch": "Behance D2 — decoração avulsa em fundo branco/cinza",
+    "method": "Upscale e retoques manuais fornecidos pelo responsável. O pisca-pisca usa uma camada própria alinhada às luzes da nova matriz.",
+    "calibration": {
+      "scale": 0.205,
+      "anchor": [
+        616,
+        1345
+      ],
+      "target": {
+        "x": 0,
+        "y": 80
+      },
+      "support": "Centro do apoio, por trás do presente azul da frente, no centro da pegada lógica 2×2.",
+      "mirrorDefault": false
+    },
+    "poses": "Vista em 2:1 e seu espelho, inclusive a camada de lâmpadas.",
+    "names": "Nome descritivo do projeto, sem confirmação comercial histórica.",
+    "gameplay": "Árvore do evento de Natal (30/11/2026): entregue pelo jogo e clicável no próprio café; fora do evento é um ornamento. Não é vendida nem revendida.",
+    "collection": "Agrupamento visual do projeto; rótulos descritivos, sem afirmar nome de expansão histórica.",
+    "balance": {
+      "revision": "catalogo-2026-10-27",
+      "provisional": true,
+      "review": "tools/catalog-collections/balance-review.json"
+    },
+    "revision20261206": {
+      "master": "artes-geradas/pn-natal/matrizes-06-12/arvore-com-presentes.png",
+      "previousSprite": "rotation-0-hd3.png",
+      "starMaster": "artes-geradas/pn-natal/matrizes-06-12/estrela-revisada.png",
+      "tool": "tools/furniture-calibration/natal-mobiliario.py",
+      "manualMaster": "artes-geradas/pn-natal/matrizes-06-12/arvore-ajuste-manual.png"
+    }
+  },
+  "collectionId": "christmas",
+  "collectionBadge": true,
+  "textureResolution": 3
+}
