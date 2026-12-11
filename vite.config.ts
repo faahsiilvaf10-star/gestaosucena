@@ -21,6 +21,17 @@ const cafeEmbeddedPlugin = () => ({
     const cafeDir = path.join(process.cwd(), 'cafe-mania');
     const entry = path.join(cafeDir, 'server', 'index.cjs');
     if (!fs.existsSync(entry)) return;
+    const resolveCafeSecret = () => {
+      let secret = process.env.CAFE_SSO_SECRET || '';
+      if (!secret) {
+        try {
+          const txt = fs.readFileSync(path.join(process.cwd(), '.env'), 'utf8');
+          const m = txt.match(/^CAFE_SSO_SECRET=(.+)$/m);
+          if (m) secret = m[1].trim().replace(/^["']|["']$/g, '');
+        } catch {}
+      }
+      return secret || 'dev-cafe-sso-secret-change-me';
+    };
     const spawnGame = () => {
       if (g.__cafeChild && g.__cafeChild.exitCode === null) return;
       const child = spawn(process.execPath, [entry], {
@@ -29,7 +40,7 @@ const cafeEmbeddedPlugin = () => ({
           ...process.env,
           PORT: process.env.CAFE_INTERNAL_PORT || '3001',
           HOST: '127.0.0.1',
-          CAFE_SSO_SECRET: process.env.CAFE_SSO_SECRET || 'dev-cafe-sso-secret-change-me',
+          CAFE_SSO_SECRET: resolveCafeSecret(),
         },
         stdio: ['ignore', 'inherit', 'inherit'],
       });
