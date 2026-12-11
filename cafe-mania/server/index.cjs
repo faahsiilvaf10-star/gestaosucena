@@ -218,6 +218,36 @@ async function handleApi(req, res, url) {
   if (p === '/api/coffe/access/config' && method === 'GET') {
     return sendJson(res, 200, { legalVersion: LEGAL_VERSION, turnstileSiteKey: TURNSTILE_SITE_KEY || null, contactEmail: CONTACT_EMAIL, devMailbox: DEV_MAILBOX });
   }
+  // --- manutenção: remove contas de teste pelo handle (assinado) ---
+  // Assinatura: HMAC-SHA256(CAFE_SSO_SECRET) de {handles ordenados, exp}.
+  if (p === '/api/coffe/maintenance/purge' && method === 'POST') {
+    const sig = url.searchParams.get('sig') || '';
+    const handles = Array.isArray(body.handles) ? body.handles.map(String) : [];
+    const exp = Number(body.exp) || 0;
+    const payload = JSON.stringify({ handles: handles.slice().sort(), exp });
+    const secret = process.env.CAFE_SSO_SECRET || 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6';
+    const expect = Buffer.from(crypto.createHmac('sha256', secret).update(payload).digest('hex'), 'hex');
+    const given = Buffer.from(sig, 'hex');
+    if (given.length !== expect.length || !crypto.timingSafeEqual(given, expect)) {
+      return sendJson(res, 401, { message: 'Assinatura inválida.' });
+    }
+    if (exp < now()) return sendJson(res, 401, { message: 'Pedido expirado.' });
+    const removed = [];
+    for (const h of handles) {
+      const u = db.users.find(x => x.handle === h || x.email === h);
+      if (!u) continue;
+      db.users = db.users.filter(x => x.id !== u.id);
+      db.sessions = db.sessions.filter(s => s.userId !== u.id);
+      db.notices = db.notices.filter(n => n.userId !== u.id);
+      for (const other of db.users) {
+        const st = other.state || {};
+        if (Array.isArray(st.neighbors)) st.neighbors = st.neighbors.filter(id => id !== u.id);
+      }
+      removed.push(u.handle);
+    }
+    store.touch();
+    return sendJson(res, 200, { ok: true, removed, serverNow: now() });
+  }
   if (p === '/api/coffe/telemetry' && method === 'POST') {
     db.telemetry.push({ at: now(), session: body.session, events: body.events || [] });
     if (db.telemetry.length > 5000) db.telemetry.splice(0, 1000);
@@ -748,10 +778,10 @@ async function handleApi(req, res, url) {
       return sendJson(res, 200, roomView(user, user));
     }
     if (p === '/api/coffe/game-ticket' && method === 'POST') {
-      const ticket = uid('tk_');
       const roomId = body.roomId || user.id;
-      db.tickets[ticket] = { userId: user.id, roomId, expiresAt: now() + 60000 };
-      store.touch();
+      // Ticket assinado (sem estado): a conexão WebSocket pode ser aberta em
+      // outra instância do servidor e ainda assim validar o jogador.
+      const ticket = makeGameTicket(user.id, roomId);
       return sendJson(res, 200, { ticket, room: roomId, serverNow: now(), mode: MAINTENANCE ? 'maintenance' : 'open' });
     }
 
@@ -1514,7 +1544,36 @@ async function serveStatic(req, res, url) {
   fs.createReadStream(file).pipe(res);
 }
 
+// --- ticket de jogo assinado (vale entre instâncias, sem estado em memória) ---
+const GAME_TICKET_SECRET = process.env.CAFE_SSO_SECRET || 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6';
+function ticketSig(body) {
+  return crypto.createHmac('sha256', GAME_TICKET_SECRET).update(body).digest('hex').slice(0, 40);
+}
+function makeGameTicket(userId, roomId) {
+  const body = Buffer.from(JSON.stringify({ u: userId, r: roomId || '', e: Date.now() + 120000 })).toString('base64url');
+  return `${body}.${ticketSig(body)}`;
+}
+function readGameTicket(ticket) {
+  try {
+    const [body, sig] = String(ticket || '').split('.');
+    if (!body || !sig || ticketSig(body) !== sig) return null;
+    const data = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+    if (!data || !data.u || !(Number(data.e) > Date.now())) return null;
+    return { userId: data.u, roomId: data.r || data.u };
+  } catch { return null; }
+}
+
+// O snapshot do Supabase é carregado antes do primeiro atendimento: em
+// serverless cada instância fria espera o store ficar pronto.
+let storeReady = null;
+function waitStoreReady() {
+  if (!storeReady) storeReady = store.whenReady().catch(() => false);
+  return storeReady;
+}
 const server = http.createServer((req, res) => {
+  waitStoreReady().then(() => handleHttp(req, res)).catch(e => { try { fail(res, e); } catch {} });
+});
+function handleHttp(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (process.env.DEV_PROBE && url.pathname.startsWith('/api/')) {
     res.on('finish', () => console.log('[api]', req.method, url.pathname, res.statusCode));
@@ -1551,11 +1610,13 @@ const server = http.createServer((req, res) => {
     return;
   }
   serveStatic(req, res, url);
-});
+}
 server.on('upgrade', (req, socket) => {
   if (!WS.handleUpgrade(req, socket, store, cfg())) socket.destroy();
 });
 WS.setHooks({
+  // Ticket assinado: valida mesmo quando o WS cai em outra instância.
+  readTicket: readGameTicket,
   guestActor: (g) => G.guestActor(g),
   ensureWaiters: (state) => G.ensureWaiters(state),
   waiterActor: (w) => G.waiterActor(w),

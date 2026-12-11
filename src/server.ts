@@ -80,7 +80,13 @@ function cafeInternalPort(): string {
 
 function cafeExternalBase(): string {
   const v = (typeof process !== 'undefined' && process.env?.CAFE_GAME_URL) || '';
-  return v.replace(/\/$/, '');
+  if (v) return v.replace(/\/$/, '');
+  // Produção: o jogo roda em container próprio (processo Node persistente com
+  // WebSocket) e o iframe vai direto para ele. Em dev, fica embutido aqui.
+  if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'production') {
+    return 'https://cafe-mania-nine.vercel.app';
+  }
+  return '';
 }
 
 async function resolveCafeDir(): Promise<string | null> {

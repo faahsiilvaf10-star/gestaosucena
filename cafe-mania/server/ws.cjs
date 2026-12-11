@@ -359,9 +359,11 @@ function handleUpgrade(req, socket, store, cfg) {
   function onMessage(msg) {
     if (process.env.DEV_PROBE) console.log('[ws] recv', msg && msg.type, msg && msg.requestId ? 'req' : '');
     if (msg.type === 'join') {
-      const ticket = store.db.tickets[msg.ticket];
-      if (!ticket || ticket.expiresAt < now()) return rejectJoin('Ticket inválido.');
-      delete store.db.tickets[msg.ticket];
+      let ticket = store.db.tickets[msg.ticket];
+      if (ticket) { delete store.db.tickets[msg.ticket]; if (ticket.expiresAt < now()) ticket = null; }
+      // Ticket assinado (serverless): não depende do estado desta instância.
+      if (!ticket && hooks.readTicket) ticket = hooks.readTicket(msg.ticket);
+      if (!ticket) return rejectJoin('Ticket inválido.');
       const user = store.userById(ticket.userId);
       if (!user) return rejectJoin('Sessão expirada.');
       conn.userId = user.id;

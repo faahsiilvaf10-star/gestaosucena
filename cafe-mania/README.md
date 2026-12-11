@@ -384,22 +384,38 @@ O servidor do jogo salva todo o estado num snapshot JSONB na tabela
 ele cai pro arquivo local `data/db.json` (dev). Com `CAFE_DATA_DIR` definido
 (modo de teste), o Supabase fica desligado de propósito.
 
-Pra deixar o jogo no ar de verdade:
+### Como está publicado (produção atual)
 
-1. Publique este servidor (`cafe-mania/Dockerfile`, porta `PORT`) em qualquer
-   host Node/HTTPS (VPS, Render, Fly, Railway…) — o WebSocket do jogo exige
-   upgrade de conexão no host.
-2. No host do jogo, configure `CAFE_SSO_SECRET` (segredo longo) e
-   `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
-3. No GestãoSucena em produção (Vercel `gestaosucena.vercel.app` ou
-   Cloudflare), configure `CAFE_GAME_URL` com a URL pública do jogo.
-   O `CAFE_SSO_SECRET` tem padrão embutido igual nos dois lados — definir a
-   variável de ambiente (mesmo valor nos dois) tem precedência sobre ele.
-4. O spawn local do jogo (`src/server.ts`) só vale em servidor Node próprio;
-   na Vercel/Workers quem entrega o jogo é o `CAFE_GAME_URL` externo.
-5. Caminho rápido (Render): `render.yaml` na raiz deste repo é o blueprint
-   do jogo (Docker, `cafe-mania/Dockerfile`). Conecte o repo no Render,
-   preencha `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` quando ele pedir e
-   use a URL gerada no passo 3. O plano free dorme após inatividade — a
-   primeira abertura depois disso demora ~1 min, mas nada se perde (o
-   estado vive no Supabase).
+O jogo roda como **container** na Vercel (projeto `cafe-mania`), com processo
+Node persistente e WebSocket nativo:
+
+- URL pública: `https://cafe-mania-nine.vercel.app`
+- build: `cafe-mania/Dockerfile` (o `render.yaml` na raiz continua valendo
+  como alternativa em qualquer host Docker/Node com HTTPS)
+- variáveis no projeto `cafe-mania` da Vercel: `SUPABASE_URL`,
+  `SUPABASE_SERVICE_ROLE_KEY` (o `CAFE_SSO_SECRET` cai no padrão embutido)
+- republicar: `cd cafe-mania && vercel deploy --prod`
+
+No GestãoSucena, o build de produção já aponta para essa URL por padrão
+(`src/lib/cafe-sso.ts` e `src/server.ts`); em dev o jogo fica embutido na mesma
+origem. Para trocar de host sem alterar código, defina `CAFE_GAME_URL` no
+ambiente do site (tem precedência) — e o mesmo `CAFE_SSO_SECRET` nos dois lados
+se quiser substituir o segredo embutido.
+
+### Opção: host Node/Docker próprio (Render, Fly, Railway, VPS…)
+
+1. Publique `cafe-mania/Dockerfile` (porta `PORT`) num host que aceite upgrade
+   de WebSocket.
+2. Configure `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (e, se quiser trocar
+   o segredo padrão, `CAFE_SSO_SECRET`).
+3. Aponte `CAFE_GAME_URL` no GestãoSucena para a URL pública do jogo.
+4. `render.yaml` na raiz do repo é o blueprint pronto para o Render; o plano
+   free dorme após inatividade — a primeira abertura demora ~1 min, mas nada
+   se perde (o estado vive no Supabase).
+
+### Manutenção: remover contas de teste
+
+`POST /api/coffe/maintenance/purge?sig=...` remove jogadores por handle. A
+assinatura é `HMAC-SHA256(CAFE_SSO_SECRET)` de
+`{"handles":[...ordenados],"exp":<epoch ms>}` enviado no corpo. Sem
+assinatura válida, responde 401.

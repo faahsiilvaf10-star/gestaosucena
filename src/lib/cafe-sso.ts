@@ -68,8 +68,11 @@ export const getCafeSsoUrl = createServerFn({ method: 'POST' })
     const sig = createHmac('sha256', secret).update(body).digest('hex')
     // Sem CAFE_GAME_URL, o jogo está embutido nesta mesma origem (proxy do
     // src/server.ts): a URL é relativa e o iframe fica na mesma origem.
-    const gameUrl = (process.env.CAFE_GAME_URL || '').replace(/\/$/, '')
-    const base = gameUrl || '/cafe-mania'
+    const configured = (process.env.CAFE_GAME_URL || '').replace(/\/$/, '')
+    // Em dev o jogo fica embutido nesta origem (proxy local); no build de
+    // produção o iframe aponta para o container do jogo.
+    const isDev = (import.meta as any).env?.DEV === true
+    const base = configured || (isDev ? '/cafe-mania' : 'https://cafe-mania-nine.vercel.app')
 
     return { url: `${base}/api/coffe/sso?token=${body}.${sig}` }
   })
