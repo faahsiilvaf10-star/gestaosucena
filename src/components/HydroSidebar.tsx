@@ -364,31 +364,29 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
               }
             }}
             style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-              width: '100%', padding: '10px 12px', borderRadius: 999,
-              background: 'linear-gradient(180deg,#0f8496,#075e6e)',
-              border: '3px solid #f7b731',
-              boxShadow: 'inset 0 2px 0 rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.35)',
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+              width: '100%', padding: '6px 10px', borderRadius: 999,
+              background: '#17171B',
+              border: '1.5px solid #2C2C33',
               cursor: 'pointer',
             }}
           >
             <img
               src="/cafe-mania-logo.png"
               alt="Café Mania"
-              style={{ height: 46, width: 'auto', maxWidth: '46%', objectFit: 'contain', display: 'block' }}
+              style={{ height: 28, width: 'auto', maxWidth: '46%', objectFit: 'contain', display: 'block', opacity: 0.85 }}
             />
-            <span aria-hidden="true" style={{ width: 3, alignSelf: 'stretch', borderRadius: 99, background: '#f7b731', boxShadow: '0 0 8px #f7b731' }} />
+            <span aria-hidden="true" style={{ width: 2, alignSelf: 'stretch', borderRadius: 99, background: '#2C2C33' }} />
             <span style={{
-              display: 'flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap',
-              background: 'linear-gradient(180deg,#ffb703,#fb8500)', color: '#fff',
-              fontWeight: 900, fontSize: 13, letterSpacing: '.02em',
-              padding: '8px 10px 8px 12px', borderRadius: 999, border: '2px solid #ffe29a',
-              textShadow: '0 1px 2px rgba(0,0,0,.35)',
+              display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap',
+              background: 'rgba(255,255,255,.08)', color: '#E8E8EE',
+              fontWeight: 700, fontSize: 11, letterSpacing: '.02em',
+              padding: '5px 8px 5px 10px', borderRadius: 999, border: '1px solid rgba(255,255,255,.18)',
             }}>
               🎮 JOGAR AGORA
               <span style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                width: 22, height: 22, borderRadius: '50%', background: '#ffdf6b', color: '#7c4a00', fontSize: 11,
+                width: 18, height: 18, borderRadius: '50%', background: 'rgba(255,255,255,.16)', color: '#E8E8EE', fontSize: 9,
               }}>▶</span>
             </span>
           </button>
