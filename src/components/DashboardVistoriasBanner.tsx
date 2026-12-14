@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from '@tanstack/react-router'
 import { supabase } from '../lib/supabase'
+import { getEquipmentMobilizationMap, isEquipmentDemobilized } from '../lib/equipamentos/mobilizacao'
 import { useTheme } from '../contexts/ThemeContext'
 import { ShieldAlert, AlertTriangle, ArrowRight, Clock, CheckCircle2 } from 'lucide-react'
 
@@ -17,6 +18,8 @@ interface Equipment {
   name: string
   plate_tag: string
   category?: string
+  status?: string | null
+  last_exit_reason?: string | null
   equipment_inspections?: EquipmentInspection | EquipmentInspection[] | null
 }
 
@@ -56,7 +59,7 @@ export function DashboardVistoriasBanner() {
       const { data, error } = await supabase
         .from('eq_equipments')
         .select(`
-          id, name, plate_tag, category,
+          id, name, plate_tag, category, status, last_exit_reason,
           equipment_inspections (
             id, opacity_report_expiry, mechanical_report_expiry, maintenance_plan_expiry, tachograph_expiry
           )
@@ -65,7 +68,9 @@ export function DashboardVistoriasBanner() {
         .or('category.neq.Jardinagem,category.is.null')
 
       if (!error && data) {
-        setEquipments(data)
+        // Desmobilizado fora do banner, inclusive das pendências vencidas.
+        const mobMap = await getEquipmentMobilizationMap()
+        setEquipments(data.filter((eq: Equipment) => !isEquipmentDemobilized(eq, mobMap)))
       }
     } catch (err) {
       console.warn('[DashboardVistoriasBanner] Erro ao carregar vistorias:', err)
@@ -80,6 +85,9 @@ export function DashboardVistoriasBanner() {
     const sub = supabase
       .channel('dash_vistorias_banner')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'equipment_inspections' }, () => {
+        carregar()
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'eq_equipments' }, () => {
         carregar()
       })
       .subscribe()

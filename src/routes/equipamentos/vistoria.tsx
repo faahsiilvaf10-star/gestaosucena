@@ -32,6 +32,10 @@ import {
   type InspectionDocFile,
   type DocFieldKey
 } from '../../lib/inspectionFileUpload'
+import {
+  getEquipmentMobilizationMap,
+  isEquipmentDemobilized
+} from '../../lib/equipamentos/mobilizacao'
 
 export const Route = createFileRoute('/equipamentos/vistoria')({
   component: VistoriaPage,
@@ -50,6 +54,8 @@ interface Equipment {
   id: string
   name: string
   plate_tag: string
+  status?: string | null
+  last_exit_reason?: string | null
   equipment_inspections?: EquipmentInspection | EquipmentInspection[] | null
 }
 
@@ -212,7 +218,7 @@ function VistoriaPage() {
       let query = supabase
         .from('eq_equipments')
         .select(`
-          id, name, plate_tag, category,
+          id, name, plate_tag, category, status, last_exit_reason,
           equipment_inspections (
             id, opacity_report_expiry, mechanical_report_expiry, maintenance_plan_expiry, tachograph_expiry, updated_at
           )
@@ -229,7 +235,10 @@ function VistoriaPage() {
       const { data, error: sbError } = await query
 
       if (sbError) throw sbError
-      setEquipments(data || [])
+      // Desmobilizado não entra no controle de vistorias: sem linha na lista,
+      // sem contagem nas métricas e sem vistoria vencida/atrasada cobrada.
+      const mobMap = await getEquipmentMobilizationMap()
+      setEquipments((data || []).filter((eq: Equipment) => !isEquipmentDemobilized(eq, mobMap)))
       await loadFiles()
     } catch (err: any) {
       console.error('Erro ao buscar equipamentos:', err)
@@ -243,10 +252,15 @@ function VistoriaPage() {
   useEffect(() => {
     fetchEquipments()
     
-    // Subscribe to eq_equipments and equipment_inspections
+    // Subscribe to eq_equipments and equipment_inspections.
+    // eq_equipments cobre a desmobilização com esta tela aberta: a linha some
+    // na hora, sem esperar recarregar.
     const subInspections = supabase
       .channel('equipment_inspections_changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'equipment_inspections' }, payload => {
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'equipment_inspections' }, (payload: any) => {
+        fetchEquipments()
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'eq_equipments' }, (payload: any) => {
         fetchEquipments()
       })
       .subscribe()

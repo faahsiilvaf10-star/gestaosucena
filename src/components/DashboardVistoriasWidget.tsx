@@ -9,6 +9,7 @@ import { supabase } from '../lib/supabase'
 import { useTheme } from '../contexts/ThemeContext'
 import { Link } from '@tanstack/react-router'
 import { Card, CardHeader, CardTitle, CardContent } from './ui/card'
+import { getEquipmentMobilizationMap, isEquipmentDemobilized } from '../lib/equipamentos/mobilizacao'
 
 interface EquipmentInspection {
   id: string
@@ -22,6 +23,8 @@ interface Equipment {
   id: string
   name: string
   plate_tag: string
+  status?: string | null
+  last_exit_reason?: string | null
   equipment_inspections?: EquipmentInspection | EquipmentInspection[] | null
 }
 
@@ -56,7 +59,7 @@ export function DashboardVistoriasWidget() {
       const env = typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') || 'barcarena' : 'barcarena'
       const { data, error } = await supabase
         .from('eq_equipments').select(`
-          id, name, plate_tag, category,
+          id, name, plate_tag, category, status, last_exit_reason,
           equipment_inspections (
             id, opacity_report_expiry, mechanical_report_expiry, maintenance_plan_expiry, tachograph_expiry
           )
@@ -64,7 +67,9 @@ export function DashboardVistoriasWidget() {
         .or(`environment.eq.${env},environment.is.null`)
         .or('category.neq.Jardinagem,category.is.null')
       if (!error && data) {
-        setEquipments(data)
+        // Desmobilizado fora dos alertas do sistema, inclusive dos vencidos.
+        const mobMap = await getEquipmentMobilizationMap()
+        setEquipments(data.filter((eq: Equipment) => !isEquipmentDemobilized(eq, mobMap)))
       }
     } catch (err) {
       console.error('Erro ao buscar vistorias para o dashboard:', err)

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
 import { getWhatsappSettings } from '../lib/settings'
 import { notificarVistoriaEquipamento20Dias, notificarVistoriaEquipamento1Dia, fmtDataBr } from '../lib/equipamentosVistoriaWhatsapp'
+import { getEquipmentMobilizationMap, isEquipmentDemobilized } from '../lib/equipamentos/mobilizacao'
 import { format } from 'date-fns'
 
 interface EquipmentInspection {
@@ -16,6 +17,8 @@ interface Equipment {
   id: string
   name: string
   plate_tag: string
+  status?: string | null
+  last_exit_reason?: string | null
   equipment_inspections?: EquipmentInspection | EquipmentInspection[] | null
 }
 
@@ -67,7 +70,7 @@ export function VistoriaEquipamentoAlertManager() {
         const { data: equipments, error } = await supabase
           .from('eq_equipments')
           .select(`
-            id, name, plate_tag, category,
+            id, name, plate_tag, category, status, last_exit_reason,
             equipment_inspections (
               id, opacity_report_expiry, mechanical_report_expiry, maintenance_plan_expiry, tachograph_expiry
             )
@@ -76,6 +79,11 @@ export function VistoriaEquipamentoAlertManager() {
 
         if (error || !equipments) return
 
+        // Desmobilizado fora de tudo: sem alerta no grupo, sem comunicado na
+        // tela e sem vistoria vencida/atrasada cobrada.
+        const mobMap = await getEquipmentMobilizationMap()
+        const equipamentosAtivos = equipments.filter((eq: Equipment) => !isEquipmentDemobilized(eq, mobMap))
+
         const alertasEncontrados: VistoriaAlerta[] = []
         const agora = new Date()
         const hojeStr = format(agora, 'yyyy-MM-dd')
@@ -83,7 +91,7 @@ export function VistoriaEquipamentoAlertManager() {
         // Nunca dispara quando o usuário atualiza dados, recarrega o sistema ou em outros horários do dia
         const isHorarioAutomaticoWa = permitirDisparoWa && agora.getHours() >= 6 && agora.getHours() < 8
 
-        for (const eq of equipments) {
+        for (const eq of equipamentosAtivos) {
           const ins = Array.isArray(eq.equipment_inspections)
             ? eq.equipment_inspections[0]
             : eq.equipment_inspections
@@ -141,6 +149,7 @@ export function VistoriaEquipamentoAlertManager() {
                       docType: doc.type,
                       expiryDate: doc.expiry,
                       daysRemaining: dias,
+                      equipmentId: eq.id,
                     })
                   }
                 }
@@ -169,6 +178,7 @@ export function VistoriaEquipamentoAlertManager() {
                       docType: doc.type,
                       expiryDate: doc.expiry,
                       daysRemaining: dias,
+                      equipmentId: eq.id,
                     })
                   }
                 }
@@ -200,10 +210,15 @@ export function VistoriaEquipamentoAlertManager() {
     verificar(true)
     const timer = setInterval(() => verificar(true), INTERVALO_MS)
 
-    // Ao atualizar equipamentos/inspeções em tempo real: NÃO dispara WhatsApp, apenas atualiza comunicado visual se necessário
+    // Ao atualizar equipamentos/inspeções em tempo real: NÃO dispara WhatsApp, apenas atualiza comunicado visual se necessário.
+    // Mudança em eq_equipments cobre o ato de desmobilizar com a tela aberta:
+    // o equipamento sai da lista e o próximo ciclo nem verifica as vistorias dele.
     const sub = supabase
       .channel('vistorias_alert_manager')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'equipment_inspections' }, () => {
+        verificar(false)
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'eq_equipments' }, () => {
         verificar(false)
       })
       .subscribe()

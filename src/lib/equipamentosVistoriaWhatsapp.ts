@@ -1,12 +1,36 @@
 import { getWhatsappSettings } from './settings'
 import { sendWhatsappTextOnServer } from './whatsapp-api'
 import { supabase } from './supabase'
+import { getEquipmentMobilizationMap, isEquipmentDemobilized } from './equipamentos/mobilizacao'
 
 export function fmtDataBr(dateStr: string | null | undefined): string {
   if (!dateStr) return '-'
   const [y, m, d] = dateStr.split('-')
   if (!y || !m || !d) return dateStr
   return `${d}/${m}/${y}`
+}
+
+/**
+ * Equipamento desmobilizado não gera mais nenhuma informação no grupo nem
+ * alerta de vistoria/laudo — nem vencendo, nem vencido/atrasado. A guarda
+ * fica aqui (última linha) além do filtro de quem chama: confere o status
+ * atual no banco + o mapa de mobilização, sem depender do estado da tela.
+ */
+async function equipamentoEstaDesmobilizado(equipmentId?: string): Promise<boolean> {
+  if (!equipmentId) return false
+  try {
+    const [{ data: row }, mobMap] = await Promise.all([
+      supabase
+        .from('eq_equipments')
+        .select('id, status, last_exit_reason')
+        .eq('id', equipmentId)
+        .maybeSingle(),
+      getEquipmentMobilizationMap(),
+    ])
+    return isEquipmentDemobilized(row || { id: equipmentId }, mobMap)
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -18,8 +42,14 @@ export async function notificarVistoriaEquipamento20Dias(params: {
   docType: string
   expiryDate: string
   daysRemaining: number
+  equipmentId?: string
 }): Promise<boolean> {
   try {
+    if (await equipamentoEstaDesmobilizado(params.equipmentId)) {
+      console.info('[Vistoria WhatsApp] Equipamento desmobilizado — alerta de 20 dias suprimido:', params.eqName)
+      return false
+    }
+
     const settings = await getWhatsappSettings()
 
     if (settings.vistoriasEquipamentos?.enabled_20_dias === false) {
@@ -82,8 +112,14 @@ export async function notificarVistoriaEquipamento1Dia(params: {
   docType: string
   expiryDate: string
   daysRemaining: number
+  equipmentId?: string
 }): Promise<boolean> {
   try {
+    if (await equipamentoEstaDesmobilizado(params.equipmentId)) {
+      console.info('[Vistoria WhatsApp] Equipamento desmobilizado — alerta de 1 dia suprimido:', params.eqName)
+      return false
+    }
+
     const settings = await getWhatsappSettings()
 
     if (settings.vistoriasEquipamentos?.enabled_1_dia === false) {
