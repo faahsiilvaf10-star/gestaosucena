@@ -96,8 +96,11 @@ export function DashboardVistoriasWidget() {
       })
       .subscribe()
 
-    // Polling de fallback a cada 30 segundos
-    const interval = setInterval(fetchInspections, 30000)
+    // Polling de fallback a cada 30 segundos (pausa com a aba oculta)
+    const interval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return
+      fetchInspections()
+    }, 30000)
 
     return () => {
       sub.unsubscribe()

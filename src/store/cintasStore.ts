@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
+import { fetchGlobalSetting, invalidateGlobalSetting } from '../lib/globalSettings'
 
 export type Cinta = {
   id: string
@@ -139,23 +140,17 @@ export const useCintasStore = create<CintasState>()((set, get) => ({
     const histKey = getHistStorageKey()
 
     try {
-      // 1. Tentar ler do global_settings (sincronização na nuvem por ambiente)
-      const [cintasRes, histRes] = await Promise.all([
-        supabase
-          .from('global_settings')
-          .select('value')
-          .eq('key', storageKey)
-          .maybeSingle(),
-        supabase
-          .from('global_settings')
-          .select('value')
-          .eq('key', histKey)
-          .maybeSingle(),
+      // 1. Tentar ler do global_settings (sincronização na nuvem por ambiente).
+      // Cache compartilhado: são dois blobs de ~5 MB e o banner do dashboard
+      // chama fetchCintas() em todo mount/update.
+      const [cintasValue, histValue] = await Promise.all([
+        fetchGlobalSetting(storageKey),
+        fetchGlobalSetting(histKey),
       ])
 
-      if (cintasRes.data?.value && Array.isArray(cintasRes.data.value)) {
-        let cloudCintas = cintasRes.data.value as Cinta[]
-        let cloudHist = (histRes.data?.value && Array.isArray(histRes.data.value) ? histRes.data.value : []) as HistoricoInspecao[]
+      if (cintasValue && Array.isArray(cintasValue)) {
+        let cloudCintas = cintasValue as Cinta[]
+        let cloudHist = (histValue && Array.isArray(histValue) ? histValue : []) as HistoricoInspecao[]
 
         if (env === 'hydro-civil') {
           cloudCintas = cloudCintas.filter((c: any) => !c.tag?.startsWith('E-SUC-'))
@@ -189,6 +184,7 @@ export const useCintasStore = create<CintasState>()((set, get) => ({
         }
       } else if (env === 'barcarena' && localCintas.length > 0) {
         supabase.from('global_settings').upsert({ key: storageKey, value: localCintas }).catch(() => {})
+        invalidateGlobalSetting(storageKey)
       }
 
       set({
@@ -242,6 +238,7 @@ export const useCintasStore = create<CintasState>()((set, get) => ({
       await supabase
         .from('global_settings')
         .upsert({ key: storageKey, value: updatedCintas })
+      invalidateGlobalSetting(storageKey)
     } catch (err) {
       console.warn('Erro ao sincronizar nova cinta com global_settings:', err)
     }
@@ -277,6 +274,8 @@ export const useCintasStore = create<CintasState>()((set, get) => ({
         supabase.from('global_settings').upsert({ key: storageKey, value: updatedCintas }),
         supabase.from('global_settings').upsert({ key: histKey, value: updatedHistorico }),
       ])
+      invalidateGlobalSetting(storageKey)
+      invalidateGlobalSetting(histKey)
     } catch (err) {
       console.warn('Erro ao sincronizar remoção com global_settings:', err)
     }
@@ -358,6 +357,8 @@ export const useCintasStore = create<CintasState>()((set, get) => ({
         supabase.from('global_settings').upsert({ key: storageKey, value: updatedCintas }),
         supabase.from('global_settings').upsert({ key: histKey, value: updatedHistorico }),
       ])
+      invalidateGlobalSetting(storageKey)
+      invalidateGlobalSetting(histKey)
     } catch (error) {
       console.warn('Erro ao sincronizar histórico e cinta com global_settings:', error)
     }

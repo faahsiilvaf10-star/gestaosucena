@@ -56,6 +56,8 @@ export function VistoriaEquipamentoAlertManager() {
   useEffect(() => {
     const verificar = async (permitirDisparoWa: boolean = true) => {
       if (executando.current) return
+      // Aba em segundo plano não precisa refazer as consultas a cada minuto.
+      if (typeof document !== 'undefined' && document.hidden) return
 
       const env =
         typeof window !== 'undefined'

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
+import { fetchGlobalSetting, parseGlobalSettingValue } from '../lib/globalSettings'
 import { getWhatsappSettings } from '../lib/settings'
 import { notificarDiaInspecao, type InspecaoRegistroData } from '../lib/inspecaoCanteiroWhatsapp'
 
@@ -19,6 +20,8 @@ export function CanteiroAlertManager() {
   useEffect(() => {
     const verificar = async () => {
       if (executando.current) return
+      // Aba em segundo plano não precisa martelar o banco a cada minuto.
+      if (typeof document !== 'undefined' && document.hidden) return
 
       const agora = new Date()
       // Disparo programado para as 07:00 da manhã em diante (durante o dia de inspeção)
@@ -38,20 +41,13 @@ export function CanteiroAlertManager() {
           return
         }
 
-        // Buscar inspeções salvas no banco
-        const { data: dbData } = await supabase
-          .from('global_settings')
-          .select('value')
-          .eq('key', `canteiro_inspecoes_${env}`)
-          .maybeSingle()
+        // Buscar inspeções salvas no banco (cache compartilhado com o dashboard)
+        const rawValue = await fetchGlobalSetting(`canteiro_inspecoes_${env}`)
 
         let lista: InspecaoRegistroData[] = []
-        if (dbData?.value) {
-          try {
-            lista = typeof dbData.value === 'string' ? JSON.parse(dbData.value) : dbData.value
-          } catch (_) {
-            lista = []
-          }
+        if (rawValue) {
+          const parsed = parseGlobalSettingValue(rawValue)
+          lista = Array.isArray(parsed) ? parsed : []
         }
 
         // Encontrar inspeções marcadas para a data de hoje

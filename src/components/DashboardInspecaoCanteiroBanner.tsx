@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
 import { supabase } from '../lib/supabase'
+import { fetchGlobalSetting, parseGlobalSettingValue } from '../lib/globalSettings'
 import { HardHat, Calendar, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react'
 import type { InspecaoRegistro } from './DashboardInspecaoCanteiroWidget'
 
@@ -38,14 +39,10 @@ export function DashboardInspecaoCanteiroBanner() {
     const carregar = async () => {
       try {
         const env = typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') || 'barcarena' : 'barcarena'
-        const { data } = await supabase
-          .from('global_settings')
-          .select('value')
-          .eq('key', `canteiro_inspecoes_${env}`)
-          .maybeSingle()
+        const rawValue = await fetchGlobalSetting(`canteiro_inspecoes_${env}`)
 
-        if (data?.value) {
-          const parsed = typeof data.value === 'string' ? JSON.parse(data.value) : data.value
+        if (rawValue) {
+          const parsed = parseGlobalSettingValue(rawValue)
           if (Array.isArray(parsed) && parsed.length > 0) {
             setInspecao(parsed[0])
             return

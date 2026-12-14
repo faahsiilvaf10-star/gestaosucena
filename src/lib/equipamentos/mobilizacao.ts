@@ -1,4 +1,5 @@
 import { supabase } from '../supabase'
+import { fetchGlobalSetting, invalidateGlobalSetting, parseGlobalSettingValue } from '../globalSettings'
 
 export interface EquipmentMobilizationRecord {
   equipment_id: string
@@ -13,14 +14,10 @@ export const SETTINGS_KEY = 'equipment_mobilization_records'
 
 export async function getEquipmentMobilizationMap(): Promise<Record<string, EquipmentMobilizationRecord>> {
   try {
-    const { data, error } = await supabase
-      .from('global_settings')
-      .select('value')
-      .eq('key', SETTINGS_KEY)
-      .maybeSingle()
-
-    if (error || !data?.value) return {}
-    return typeof data.value === 'string' ? JSON.parse(data.value) : data.value
+    const value = await fetchGlobalSetting(SETTINGS_KEY)
+    if (!value) return {}
+    const parsed = parseGlobalSettingValue(value)
+    return parsed && typeof parsed === 'object' ? parsed : {}
   } catch (err) {
     console.warn('[Mobilizacao] Falha ao carregar registros de mobilização:', err)
     return {}
@@ -49,6 +46,7 @@ export async function saveEquipmentMobilization(
       },
       { onConflict: 'key' }
     )
+    invalidateGlobalSetting(SETTINGS_KEY)
   } catch (err) {
     console.error('[Mobilizacao] Erro ao salvar registro de mobilização:', err)
     throw err
@@ -166,6 +164,7 @@ export async function remobilizarEquipamento(params: {
     },
     { onConflict: 'key' }
   )
+  invalidateGlobalSetting(SETTINGS_KEY)
 
   // 2. Atualiza eq_equipments
   await supabase

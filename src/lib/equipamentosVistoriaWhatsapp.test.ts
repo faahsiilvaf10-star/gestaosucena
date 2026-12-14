@@ -4,6 +4,7 @@ import {
   notificarVistoriaEquipamento20Dias,
   notificarVistoriaEquipamento1Dia,
 } from './equipamentosVistoriaWhatsapp'
+import { invalidateGlobalSetting } from './globalSettings'
 
 const WHATSAPP_OK = {
   url: 'https://api.whatsapp.test',
@@ -61,6 +62,7 @@ import { sendWhatsappTextOnServer } from './whatsapp-api'
 describe('equipamentosVistoriaWhatsapp', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    invalidateGlobalSetting()
     ;(globalThis as any).__eqRow = null
     ;(globalThis as any).__mobMap = {}
   })

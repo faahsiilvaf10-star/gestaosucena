@@ -697,7 +697,37 @@ export function sanitizeJsonObject<T>(val: any, fallback: T): T {
   return fallback;
 }
 
+// Cache em memória (30 s) + dedupe: os alert managers chamam
+// getWhatsappSettings() a cada minuto e vários componentes ao mesmo tempo no
+// mount do dashboard. Sem isso cada chamada é um round-trip ao Supabase.
+const whatsappSettingsCache = new Map<string, { at: number; value: WhatsappSettings }>()
+const whatsappSettingsInflight = new Map<string, Promise<WhatsappSettings>>()
+
 export async function getWhatsappSettings(env?: string): Promise<WhatsappSettings> {
+  const targetEnv =
+    env ||
+    (typeof window !== "undefined" ? localStorage.getItem("sucena_environment") || "barcarena" : "barcarena")
+
+  const hit = whatsappSettingsCache.get(targetEnv)
+  if (hit && Date.now() - hit.at < 30_000) {
+    return JSON.parse(JSON.stringify(hit.value))
+  }
+
+  const pending = whatsappSettingsInflight.get(targetEnv)
+  if (pending) return pending.then((v) => JSON.parse(JSON.stringify(v)))
+
+  const job = loadWhatsappSettings(targetEnv)
+  whatsappSettingsInflight.set(targetEnv, job)
+  try {
+    const loaded = await job
+    whatsappSettingsCache.set(targetEnv, { at: Date.now(), value: loaded })
+    return JSON.parse(JSON.stringify(loaded))
+  } finally {
+    whatsappSettingsInflight.delete(targetEnv)
+  }
+}
+
+async function loadWhatsappSettings(env?: string): Promise<WhatsappSettings> {
   const targetEnv = env || (typeof window !== "undefined" ? localStorage.getItem("sucena_environment") || "barcarena" : "barcarena");
 
   let baseSettings = defaultWhatsappSettings;
@@ -818,6 +848,8 @@ export async function saveWhatsappSettings(
   settings: WhatsappSettings,
   env?: string,
 ): Promise<{ success: boolean; error?: string }> {
+  whatsappSettingsCache.clear()
+  whatsappSettingsInflight.clear()
   const targetEnv = env || (typeof window !== "undefined" ? localStorage.getItem("sucena_environment") || "barcarena" : "barcarena");
 
   try {

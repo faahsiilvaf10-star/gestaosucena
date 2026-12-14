@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from '@tanstack/react-router'
 import { supabase } from '../lib/supabase'
+import { fetchGlobalSetting, parseGlobalSettingValue } from '../lib/globalSettings'
 import { AlertTriangle, Clock, ArrowRight, ShieldAlert, MapPin, User, ChevronRight } from 'lucide-react'
 
 export interface DesvioItem {
@@ -90,14 +91,11 @@ export function DashboardDesviosBanner({ currentEnv }: { currentEnv?: string }) 
         const env = currentEnv || (typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') || 'barcarena' : 'barcarena')
         const storageKey = `desvios_seguranca_${env}`
 
-        const { data } = await supabase
-          .from('global_settings')
-          .select('value')
-          .eq('key', storageKey)
-          .maybeSingle()
+        // Cache compartilhado com o Widget (ver DashboardDesviosWidget).
+        const rawValue = await fetchGlobalSetting(storageKey)
 
-        if (data?.value) {
-          const parsed = typeof data.value === 'string' ? JSON.parse(data.value) : data.value
+        if (rawValue) {
+          const parsed = parseGlobalSettingValue(rawValue)
           if (Array.isArray(parsed)) {
             setDesvios(parsed)
             try {

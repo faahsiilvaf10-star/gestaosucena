@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from '@tanstack/react-router'
 import { supabase } from '../lib/supabase'
+import { fetchGlobalSetting, parseGlobalSettingValue } from '../lib/globalSettings'
 import { CheckCircle2, Clock, AlertTriangle, HardHat, Calendar, MapPin, User, ChevronRight, ExternalLink } from 'lucide-react'
 
 export interface PontoInspecao {
@@ -62,14 +63,10 @@ export function DashboardInspecaoCanteiroWidget() {
   const carregar = async () => {
     try {
       const env = typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') || 'barcarena' : 'barcarena'
-      const { data } = await supabase
-        .from('global_settings')
-        .select('value')
-        .eq('key', `canteiro_inspecoes_${env}`)
-        .maybeSingle()
+      const rawValue = await fetchGlobalSetting(`canteiro_inspecoes_${env}`)
 
-      if (data?.value) {
-        const parsed = typeof data.value === 'string' ? JSON.parse(data.value) : data.value
+      if (rawValue) {
+        const parsed = parseGlobalSettingValue(rawValue)
         if (Array.isArray(parsed)) {
           setInspecoes(parsed)
         }
