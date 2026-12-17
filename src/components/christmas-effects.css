@@ -1,0 +1,98 @@
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -6px;
+  left: var(--snow-x);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: top, transform, opacity;
+}
+
+.christmas-snow--logo {
+  inset: -12px -12px -20px;
+  overflow: visible;
+  z-index: 3;
+}
+
+.christmas-snow--logo .christmas-snowflake {
+  box-shadow: 0 0 5px rgba(123, 174, 214, 0.95), 0 0 2px #fff;
+}
+
+.christmas-snow--banner .christmas-snowflake {
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
+
+.christmas-snow--sidebar {
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.christmas-snow--sidebar .christmas-snowflake {
+  box-shadow: 0 0 6px rgba(220, 240, 255, 0.95), 0 0 2px #fff;
+  animation-duration: calc(var(--snow-duration) + 7s);
+}
+
+.christmas-snow--icon {
+  inset: -10px;
+  z-index: 1;
+  overflow: visible;
+}
+
+.christmas-snow--icon .christmas-snowflake {
+  box-shadow: 0 0 6px rgba(220, 240, 255, 0.95), 0 0 3px #fff;
+}
+
+.christmas-lights {
+  position: absolute;
+  inset: 4px 10px auto;
+  height: 8px;
+  z-index: 4;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #ed3448 0 2px, transparent 2.8px),
+    radial-gradient(circle, #32b46e 0 2px, transparent 2.8px),
+    radial-gradient(circle, #ffd343 0 2px, transparent 2.8px),
+    radial-gradient(circle, #ed3448 0 2px, transparent 2.8px),
+    radial-gradient(circle, #32b46e 0 2px, transparent 2.8px);
+  background-position: 8% 5px, 29% 1px, 51% 5px, 73% 1px, 94% 5px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+}
+
+@keyframes christmas-snow-fall {
+  0% {
+    top: -6px;
+    transform: translateX(0) scale(0.65);
+    opacity: 0;
+  }
+  12% { opacity: 0.95; }
+  85% { opacity: 0.85; }
+  100% {
+    top: calc(100% + 6px);
+    transform: translateX(var(--snow-drift)) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowflake {
+    animation: none;
+    opacity: 0.7;
+    top: 20%;
+  }
+
+  .christmas-snowflake:nth-child(3n) { top: 45%; }
+  .christmas-snowflake:nth-child(3n + 1) { top: 70%; }
+}

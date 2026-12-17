@@ -1046,7 +1046,7 @@ body {
 
 
 /* =========================================
-   LOGO SUCENA PRATEADA COM EFEITO REFLEXO DE FACA (BARRA SUPERIOR)
+   LOGO NATALINA SUCENA COM EFEITO DE NEVE (BARRA SUPERIOR)
 ========================================= */
 
 .electron-titlebar {
@@ -1068,6 +1068,8 @@ body {
 }
 
 .sucena-topbar-logo-img {
+  position: relative !important;
+  z-index: 0 !important;
   height: 27px !important;
   width: auto !important;
   max-width: 180px !important;
@@ -1082,6 +1084,7 @@ body {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
+  z-index: 1 !important;
   pointer-events: none !important;
   transform: translateZ(0) !important;
   -webkit-backface-visibility: hidden !important;
@@ -1098,8 +1101,8 @@ body {
     transparent 65%,
     transparent 100%
   ) !important;
-  -webkit-mask-image: url('/logo-sucena-silver.png') !important;
-  mask-image: url('/logo-sucena-silver.png') !important;
+  -webkit-mask-image: url('/logo-sucena-natal.png') !important;
+  mask-image: url('/logo-sucena-natal.png') !important;
   -webkit-mask-size: contain !important;
   mask-size: contain !important;
   -webkit-mask-repeat: no-repeat !important;

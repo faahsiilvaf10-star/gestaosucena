@@ -5,6 +5,8 @@ import User from 'lucide-react/dist/esm/icons/user.js'
 import Users from 'lucide-react/dist/esm/icons/users.js'
 import Trash2 from 'lucide-react/dist/esm/icons/trash-2.js'
 import Clock from 'lucide-react/dist/esm/icons/clock.js'
+import chatNatalIcon from '../../assets/chat-sucena-natal.png'
+import { ChristmasSnow } from '../ChristmasSnow'
 import { format, isToday, isYesterday } from 'date-fns'
 import { ptBR } from 'date-fns/locale/pt-BR'
 import { useChat } from '../../contexts/ChatContext'
@@ -604,18 +606,21 @@ export function FloatingChatWidget({ currentUserId }: { currentUserId: string })
       <div className="fixed bottom-6 right-6 max-md:bottom-[74px] max-md:right-3.5 z-[120]">
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="relative w-14 h-14 max-md:w-12 max-md:h-12 rounded-full bg-gradient-to-tr from-[#0062ff] via-[#0084ff] to-[#00c6ff] border-2 border-black/80 shadow-[0_8px_25px_rgba(0,100,255,0.45)] flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none"
+          className="relative w-14 h-14 max-md:w-12 max-md:h-12 rounded-full bg-transparent border-0 p-0 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
           aria-label="Chat — Equipe Sucena"
           title="Chat — Equipe Sucena"
         >
-          {/* Logo do Messenger com o raio vazado */}
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7 text-white drop-shadow-sm">
-            <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.455 5.513 3.735 7.158V21.5a.75.75 0 0 0 1.157.632l2.67-1.602c.78.217 1.601.328 2.438.328 5.523 0 10-4.145 10-9.258C22 6.145 17.523 2 12 2zm1.09 12.385l-2.545-2.715-4.966 2.715 5.46-5.8 2.592 2.715 4.919-2.715-5.46 5.8z" />
-          </svg>
+          <img
+            src={chatNatalIcon}
+            alt=""
+            aria-hidden="true"
+            className="relative z-0 w-full h-full object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.4)]"
+          />
+          <ChristmasSnow variant="icon" count={12} />
 
           {/* Badge vermelha: SO APARECE SE HOUVER MENSAGENS RECEBIDAS DE OUTRAS PESSOAS */}
           {unreadCountGlobally > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#fa3e3e] border-2 border-white text-white text-[11px] font-extrabold flex items-center justify-center shadow-md animate-in zoom-in-75">
+            <span className="absolute -top-1 -right-1 z-[2] min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#fa3e3e] border-2 border-white text-white text-[11px] font-extrabold flex items-center justify-center shadow-md animate-in zoom-in-75">
               {unreadCountGlobally > 99 ? '99+' : unreadCountGlobally}
             </span>
           )}
