@@ -5,6 +5,8 @@ import User from 'lucide-react/dist/esm/icons/user.js'
 import Users from 'lucide-react/dist/esm/icons/users.js'
 import Trash2 from 'lucide-react/dist/esm/icons/trash-2.js'
 import Clock from 'lucide-react/dist/esm/icons/clock.js'
+import chatNatalIcon from '../../assets/chat-sucena-natal.png'
+import { ChristmasSnow } from '../ChristmasSnow'
 import { format, isToday, isYesterday } from 'date-fns'
 import { ptBR } from 'date-fns/locale/pt-BR'
 import { useChat } from '../../contexts/ChatContext'
@@ -609,15 +611,16 @@ export function FloatingChatWidget({ currentUserId }: { currentUserId: string })
           title="Chat — Equipe Sucena"
         >
           <img
-            src="/chat-sucena-natal.png"
+            src={chatNatalIcon}
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.4)]"
+            className="relative z-0 w-full h-full object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.4)]"
           />
+          <ChristmasSnow variant="icon" count={12} />
 
           {/* Badge vermelha: SO APARECE SE HOUVER MENSAGENS RECEBIDAS DE OUTRAS PESSOAS */}
           {unreadCountGlobally > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#fa3e3e] border-2 border-white text-white text-[11px] font-extrabold flex items-center justify-center shadow-md animate-in zoom-in-75">
+            <span className="absolute -top-1 -right-1 z-[2] min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#fa3e3e] border-2 border-white text-white text-[11px] font-extrabold flex items-center justify-center shadow-md animate-in zoom-in-75">
               {unreadCountGlobally > 99 ? '99+' : unreadCountGlobally}
             </span>
           )}

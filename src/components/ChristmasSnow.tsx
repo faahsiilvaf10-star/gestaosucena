@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import './christmas-effects.css'
 
 interface ChristmasSnowProps {
-  variant: 'logo' | 'banner'
+  variant: 'logo' | 'banner' | 'sidebar' | 'icon'
   count?: number
 }
 

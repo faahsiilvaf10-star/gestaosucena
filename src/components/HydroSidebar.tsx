@@ -304,6 +304,7 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
       )}
 
       <aside className="sidebar" id="sidebar">
+        <ChristmasSnow variant="sidebar" count={36} />
         {/* Marca dinâmica conforme o ambiente selecionado */}
         <div className="brand cursor-pointer" onClick={() => navigate({ to: '/dashboard' as any })}>
           <div className="brand-name">

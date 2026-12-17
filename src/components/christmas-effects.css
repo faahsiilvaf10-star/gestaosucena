@@ -34,6 +34,26 @@
   box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
 }
 
+.christmas-snow--sidebar {
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.christmas-snow--sidebar .christmas-snowflake {
+  box-shadow: 0 0 6px rgba(220, 240, 255, 0.95), 0 0 2px #fff;
+  animation-duration: calc(var(--snow-duration) + 7s);
+}
+
+.christmas-snow--icon {
+  inset: -10px;
+  z-index: 1;
+  overflow: visible;
+}
+
+.christmas-snow--icon .christmas-snowflake {
+  box-shadow: 0 0 6px rgba(220, 240, 255, 0.95), 0 0 3px #fff;
+}
+
 .christmas-lights {
   position: absolute;
   inset: 4px 10px auto;
