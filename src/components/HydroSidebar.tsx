@@ -3,6 +3,7 @@ import { useNavigate, useLocation, useRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { AVAILABLE_ENVIRONMENTS } from '../lib/environmentAccess'
 import '../hydro-panel.css'
+import { ChristmasSnow } from './ChristmasSnow'
 
 export interface NavItemDef {
   id: string
@@ -399,6 +400,8 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
             className="sidebar-foot-img"
             loading="eager"
           />
+          <span className="christmas-lights" aria-hidden="true" />
+          <ChristmasSnow variant="banner" count={18} />
         </div>
       </aside>
 

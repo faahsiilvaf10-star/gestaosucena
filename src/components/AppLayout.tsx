@@ -37,6 +37,7 @@ import { BackButton } from './BackButton'
 import { AppUpdateNotification } from './AppUpdateNotification'
 import { clearDailySessionExpiry } from '../lib/sessionManager'
 import { useNotifications } from '../context/NotificationContext'
+import { ChristmasSnow } from './ChristmasSnow'
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const mesInspecao = getMesInspecaoAtual()
@@ -512,14 +513,15 @@ export function AppLayout({ children }: { children: ReactNode }) {
           justifyContent: 'center',
         }} 
       >
-        {/* Logo Sucena prateada com efeito reflexo de faca */}
+        {/* Logo natalina transparente com neve ao redor */}
         <div className="sucena-topbar-logo-wrapper" title="Sucena Empreendimentos">
           <img
-            src="/logo-sucena-silver.png"
-            alt="Sucena"
+            src="/logo-sucena-natal.png"
+            alt="Logo natalina da Sucena Empreendimentos"
             className="sucena-topbar-logo-img"
           />
           <div className="sucena-topbar-logo-reflex" aria-hidden="true" />
+          <ChristmasSnow variant="logo" count={12} />
         </div>
       </div>
 

@@ -2053,3 +2053,30 @@ body.is-ios .btn-requisicao-rapida-mobile {
     z-index: 59 !important;
   }
 }
+
+/* Mantém a barra lateral inteira visível em telas desktop mais baixas.
+   Se a altura ainda não comportar todos os itens, ela rola por dentro. */
+@media (min-width: 901px) and (max-height: 900px) {
+  .sidebar {
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    scrollbar-width: none;
+    overscroll-behavior-y: contain;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar #mainNav,
+  .sidebar-games,
+  .sidebar-foot {
+    flex-shrink: 0 !important;
+  }
+
+  .sidebar .sidebar-foot-img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
