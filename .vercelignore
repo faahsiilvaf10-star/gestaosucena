@@ -1,0 +1,26 @@
+# Não enviar para deploy Vercel (reduz upload e "Deployment Storage" por deploy).
+# node_modules/.output/dist/.vercel já são ignorados pelo Vercel.
+
+# Apps/artefatos locais (não fazem parte do deploy web)
+launcher/
+electron-wrapper/
+electron/
+android/
+docs/
+scripts/
+supabase/
+assets/
+.agents/
+
+# Café Mania roda como projeto/container separado na Vercel.
+# O GestãoSucena em produção aponta para CAFE_GAME_URL externo.
+cafe-mania/
+
+# Artefatos locais grandes (não usados no runtime web)
+*.sql
+planejamento-*.txt
+plano-*.txt
+.bak
+*.bak
+CALENDARIO_HYDRO.pdf
+public/documentos_transporte/
