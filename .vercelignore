@@ -9,7 +9,7 @@ android/
 docs/
 scripts/
 supabase/
-assets/
+/assets/
 .agents/
 
 # Café Mania roda como projeto/container separado na Vercel.
