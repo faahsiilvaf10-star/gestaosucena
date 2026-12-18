@@ -351,7 +351,17 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
           })}
         </nav>
 
-        {/* Rodapé da sidebar: cartão amarelo com cantos arredondados */}
+        {/* Rodap? da sidebar: cart?o amarelo com cantos arredondados */}
+        <div className="sidebar-foot">
+          <img
+            src="/layout/sidebar-seguranca-card.jpg"
+            alt="Juntos por um ambiente mais seguro ? Seguran?a ? responsabilidade de todos!"
+            className="sidebar-foot-img"
+            loading="eager"
+          />
+          <span className="christmas-lights" aria-hidden="true" />
+          <ChristmasSnow variant="banner" count={18} />
+        </div>
       </aside>
 
 
