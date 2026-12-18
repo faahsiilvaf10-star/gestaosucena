@@ -399,7 +399,7 @@ export function GlobalSearch() {
               subtitle: `Realizado em: ${dt || 'Data não informada'}`,
               category: 'seguranca',
               href: `/seguranca/dds?data=${d.date || ''}`,
-              icon: <Coffee size={16} className="text-amber-400" />,
+              icon: <FileText size={16} className="text-amber-400" />,
               badge: 'DDS',
             })
           })
