@@ -84,16 +84,48 @@ export default defineConfig({
       __APP_VERSION__: JSON.stringify(appVersion)
     },
     // Café Mania embutido (mesma origem): em dev o Vite faz o proxy para o
-    // processo interno do jogo (porta 3001, subido pelo src/server.ts).
+    // processo interno do jogo (porta 3001, subido pelo plugin acima).
     // Em produção quem faz esse papel é o wrapper em src/server.ts.
     server: {
       proxy: {
         // NOTA: /cafe-mania/* (prefixo) é tratado pelo wrapper em src/server.ts
-        // (em dev e em produção); aqui ficam só as rotas absolutas do bundle
-        // do jogo — principalmente o WebSocket, que não passa pelo fetch SSR.
+        // (em dev e em produção); aqui ficam as rotas absolutas que o jogo
+        // carrega por caminho próprio (HTML/WS/assets raiz).
         '/api/coffe': { target: 'http://127.0.0.1:3001', changeOrigin: true },
         '/game/ws': { target: 'http://127.0.0.1:3001', ws: true, changeOrigin: true },
         '/play': { target: 'http://127.0.0.1:3001', changeOrigin: true },
+        // Raiz exclusiva do jogo (carregada pelo /play). Não existe no GestãoSucena.
+        '/session-bridge.js': { target: 'http://127.0.0.1:3001', changeOrigin: true },
+        '/boot-watchdog.js': { target: 'http://127.0.0.1:3001', changeOrigin: true },
+        '/cafe-close.js': { target: 'http://127.0.0.1:3001', changeOrigin: true },
+        '/foods': { target: 'http://127.0.0.1:3001', changeOrigin: true },
+        // Manifest/favicon existem nos dois apps: proxy só quando vier do jogo.
+        '/manifest.json': {
+          target: 'http://127.0.0.1:3001',
+          changeOrigin: true,
+          bypass: (req: any) => {
+            const ref = String(req.headers?.referer || '');
+            const fromGame = /\/play(\?|#|$)|\/cafe-mania(\/|\?|#|$)/.test(ref);
+            if (fromGame) return undefined;
+            const p = (req.url || '').split('?')[0];
+            const inGestao = fs.existsSync(path.join(process.cwd(), 'public', p));
+            const inGame = fs.existsSync(path.join(process.cwd(), 'cafe-mania', 'public', p));
+            return inGame && !inGestao ? undefined : false;
+          },
+        },
+        '/favicon.ico': {
+          target: 'http://127.0.0.1:3001',
+          changeOrigin: true,
+          bypass: (req: any) => {
+            const ref = String(req.headers?.referer || '');
+            const fromGame = /\/play(\?|#|$)|\/cafe-mania(\/|\?|#|$)/.test(ref);
+            if (fromGame) return undefined;
+            const p = (req.url || '').split('?')[0];
+            const inGestao = fs.existsSync(path.join(process.cwd(), 'public', p));
+            const inGame = fs.existsSync(path.join(process.cwd(), 'cafe-mania', 'public', p));
+            return inGame && !inGestao ? undefined : false;
+          },
+        },
         '/assets': {
           target: 'http://127.0.0.1:3001',
           changeOrigin: true,

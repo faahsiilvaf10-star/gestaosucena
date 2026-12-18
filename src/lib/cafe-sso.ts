@@ -1,4 +1,4 @@
-import { createServerFn } from '@tanstack/react-start'
+﻿import { createServerFn } from '@tanstack/react-start'
 
 /**
  * Login único do Café Mania (aba /cafe-mania):

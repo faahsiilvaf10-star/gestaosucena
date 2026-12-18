@@ -281,6 +281,16 @@ async function syncSystemUsers() {
     systemSyncRunning = false;
   }
 }
+function cookieFlags(req) {
+  const host = String((req && req.headers && req.headers.host) || '');
+  const forwarded = String((req && req.headers && (req.headers['x-forwarded-proto'] || req.headers['x-forwarded-protocol'])) || '').toLowerCase();
+  const encrypted = !!(req && req.socket && req.socket.encrypted);
+  const isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\])(:|$)/i.test(host);
+  const isHttps = encrypted || forwarded === 'https' || forwarded.includes('https');
+  // Em localhost HTTP o cookie Secure é rejeitado; SameSite=None também exige Secure.
+  if (isLocalHost && !isHttps) return 'Path=/; HttpOnly; SameSite=Lax';
+  return 'Path=/; HttpOnly; Secure; SameSite=None';
+}
 function setSession(res, user) {
   const token = makeSessionToken(user);
   // Registro local só para métricas/logout legado; quem autentica é a
@@ -288,12 +298,13 @@ function setSession(res, user) {
   db.sessions = db.sessions.filter(s => s.createdAt > now() - SESSION_TTL);
   db.sessions.push({ token, userId: user.id, createdAt: now() });
   store.touch();
-  res.setHeader('Set-Cookie', `coffe_session=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=${Math.floor(SESSION_TTL / 1000)}`);
+  res.setHeader('Set-Cookie', `coffe_session=${token}; ${cookieFlags(res.req)}; Max-Age=${Math.floor(SESSION_TTL / 1000)}`);
   return token;
 }
 function clearSessionCookie(res) {
-  res.setHeader('Set-Cookie', 'coffe_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; HttpOnly; Secure; SameSite=None');
+  res.setHeader('Set-Cookie', `coffe_session=; ${cookieFlags(res.req)}; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0`);
 }
+
 async function turnstileOk(token) {
   if (!TURNSTILE_SECRET) return { ok: true };
   if (!token) return { ok: false };
@@ -369,7 +380,7 @@ async function handleApi(req, res, url) {
   if (p === '/api/coffe/status' && method === 'GET') {
     return sendJson(res, 200, {
       mode: MAINTENANCE ? 'maintenance' : 'open',
-      message: MAINTENANCE ? (process.env.MAINTENANCE_MESSAGE || 'O Café Mania está em manutenção. Voltamos em breve!') : 'O Café Mania está em manutenção. Voltamos em breve!',
+      message: MAINTENANCE ? (process.env.MAINTENANCE_MESSAGE || 'O Café Mania está em manutenção. Voltamos em breve!') : 'Jogo online.',
       startsAt: 0, endsAt: 0, active: MAINTENANCE, serverNow: now(), version: VERSION,
     });
   }
