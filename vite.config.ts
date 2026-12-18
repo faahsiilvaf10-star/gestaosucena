@@ -1,4 +1,4 @@
-// @lovable.dev/vite-tanstack-config already includes the following ? do NOT add them manually
+// @lovable.dev/vite-tanstack-config already includes the following - do NOT add them manually
 // or the app will break with duplicate plugins:
 //   - tanstackStart, viteReact, tailwindcss, tsConfigPaths, nitro (build-only using cloudflare as a default target),
 //     componentTagger (dev-only), VITE_* env injection, @ path alias, React/TanStack dedupe,
@@ -72,7 +72,7 @@ export default defineConfig({
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
           runtimeCaching: [
             {
-              urlPattern: /^https://.*.supabase.co/.*/i,
+              urlPattern: /^https:\/\/.*\.supabase\.co\/.*$/i,
               handler: 'NetworkFirst',
               options: {
                 cacheName: 'supabase-cache',
