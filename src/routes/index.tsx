@@ -297,7 +297,7 @@ function Index() {
         
         {/* Logo */}
         <div className="flex items-center justify-center mb-8">
-          <img src="/logo-sucena-natal.png" alt="Logo natalina da Sucena Empreendimentos" className="h-16 object-contain drop-shadow-md transition-all duration-300" />
+          <img src="/logo-sucena-natalina.png" alt="Logo da Sucena Empreendimentos" className="h-16 object-contain drop-shadow-md transition-all duration-300" />
         </div>
 
         {/* Forms & States */}

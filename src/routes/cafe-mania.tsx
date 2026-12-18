@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+﻿import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { getCafeSsoUrl } from '../lib/cafe-sso'
@@ -141,7 +141,7 @@ function CafeManiaComponent() {
 
   return (
     <div style={{ position: 'relative', height: 'calc(100dvh - 104px)', minHeight: 520 }}>
-      {/* Sem ✕ aqui: com o jogo aberto quem mostra o botão é o próprio jogo
+      {/* Sem X aqui: com o jogo aberto quem mostra o botão é o próprio jogo
           (cafe-close.js dentro do iframe); este wrapper só cobre loading/erro. */}
       <iframe
         src={src}

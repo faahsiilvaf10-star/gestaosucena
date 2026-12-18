@@ -146,8 +146,8 @@ function AmbientesComponent() {
 
       <div className="text-center mb-12 z-10">
         <img
-          src="/logo-sucena-natal.png"
-          alt="Logo natalina da Sucena Empreendimentos"
+          src="/logo-sucena-natalina.png"
+          alt="Logo da Sucena Empreendimentos"
           className="h-14 mx-auto mb-8 object-contain drop-shadow-md transition-all duration-300"
         />
         <h1 className={`text-3xl font-light tracking-tight mb-3 transition-colors ${

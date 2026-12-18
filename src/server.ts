@@ -174,13 +174,47 @@ async function ensureCafeChild(): Promise<string | null> {
 }
 
 /** Caminho do jogo no upstream (sem o prefixo /cafe-mania), ou null se não é do jogo. */
-async function cafeUpstreamPath(url: URL): Promise<string | null> {
+async function cafeUpstreamPath(url: URL, request?: Request): Promise<string | null> {
   const p = url.pathname;
   // Só subcaminhos: o caminho exato /cafe-mania é a rota do GestãoSucena.
   if (p.startsWith('/cafe-mania/')) return p.slice('/cafe-mania'.length) || '/';
   if (p === '/api/coffe' || p.startsWith('/api/coffe/')) return p;
   if (p === '/game/ws') return p;
   if (p === '/play') return p;
+  // Arquivos de raiz que o HTML do jogo carrega por caminho absoluto.
+  // Exclusivos do jogo: sempre proxy. Compartilhados (manifest/favicon) existem nos
+  // dois apps — só proxy quando o referer é do jogo. /sw.js NÃO é proxied para evitar
+  // conflito com o PWA do GestãoSucena na mesma origem.
+  const gameOnlyRoot = new Set(['/session-bridge.js', '/boot-watchdog.js', '/cafe-close.js', '/foods/catalog.json']);
+  const sharedRoot = new Set(['/manifest.json', '/favicon.ico']);
+  if (gameOnlyRoot.has(p)) return p;
+  if (sharedRoot.has(p)) {
+    const ref = request?.headers.get('referer') || '';
+    const fromGame = /\/play(\?|#|$)|\/cafe-mania(\/|\?|#|$)/.test(ref);
+    if (fromGame) return p;
+    const node = await loadNode();
+    if (node && typeof process !== 'undefined' && process.cwd) {
+      try {
+        const cafeDir = await resolveCafeDir();
+        if (cafeDir) {
+          const rel = decodeURIComponent(p);
+          const inGame = node.fs.existsSync(node.path.join(cafeDir, 'public', rel));
+          const inGestao = node.fs.existsSync(node.path.join(process.cwd(), 'public', rel));
+          if (inGame && !inGestao) return p;
+        }
+      } catch {}
+    }
+    return null;
+  }
+  // Páginas SPA do jogo. As sem conflito com o GestãoSucena vão direto.
+  // /admin conflita com o admin do GestãoSucena: só proxy em contexto do jogo.
+  const gameOnlyPages = ['/conta', '/convite', '/cadastro/confirmar', '/lista/confirmar', '/senha', '/termos', '/privacidade', '/conduta'];
+  if (gameOnlyPages.some((r) => p === r || p.startsWith(r + '/'))) return p;
+  if (p === '/admin' || p.startsWith('/admin/')) {
+    const ref = request?.headers.get('referer') || '';
+    const fromGame = /\/play(\?|#|$)|\/cafe-mania(\/|\?|#|$)|\/conta(\/|\?|#|$)/.test(ref);
+    if (fromGame) return p;
+  }
   if (p.startsWith('/assets/')) {
     const node = await loadNode();
     if (!node || typeof process === 'undefined' || !process.cwd) return null;
@@ -237,7 +271,7 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
-      const upstreamPath = await cafeUpstreamPath(url);
+      const upstreamPath = await cafeUpstreamPath(url, request);
       if (upstreamPath !== null) {
         return await proxyToCafe(request, url, upstreamPath);
       }
