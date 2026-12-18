@@ -285,14 +285,7 @@ export function WindowsNavbar({ currentUser, onLogoutRequest }: WindowsNavbarPro
           <span className="sucena-mobile-title">{currentPageLabel}</span>
 
           <div className="sucena-mobile-actions">
-            <button
-              className="sucena-mobile-action-btn relative"
-              onClick={() => navigate({ to: '/cafe-mania' as any })}
-              aria-label="Jogar Café Mania"
-              title="Café Mania"
-            >
-              <span style={{ fontSize: 17, lineHeight: 1 }}>☕</span>
-            </button>
+            
             <button
               className="sucena-mobile-action-btn"
               onClick={() => setIsSearchOpen(true)}
@@ -399,14 +392,7 @@ export function WindowsNavbar({ currentUser, onLogoutRequest }: WindowsNavbarPro
           {/* AÇÕES */}
           <div className="nav-actions">
             {/* Botão Café Mania (substitui o antigo Caça Palavras) */}
-            <button
-              className="nav-action-btn relative"
-              aria-label="Jogar Café Mania"
-              title="Café Mania"
-              onClick={() => navigate({ to: '/cafe-mania' as any })}
-            >
-              <span style={{ fontSize: 15, lineHeight: 1 }}>☕</span>
-            </button>
+            
             <button
               className="nav-action-btn"
               aria-label="Pesquisar"

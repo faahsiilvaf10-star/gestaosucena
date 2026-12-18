@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AlmoxarifadoRouteImport } from './routes/almoxarifado'
 import { Route as AmbientesRouteImport } from './routes/ambientes'
-import { Route as CafeManiaRouteImport } from './routes/cafe-mania'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EmergenciaRouteImport } from './routes/emergencia'
@@ -102,11 +101,6 @@ const AlmoxarifadoRoute = AlmoxarifadoRouteImport.update({
 const AmbientesRoute = AmbientesRouteImport.update({
   id: '/ambientes',
   path: '/ambientes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CafeManiaRoute = CafeManiaRouteImport.update({
-  id: '/cafe-mania',
-  path: '/cafe-mania',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
@@ -475,7 +469,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/almoxarifado': typeof AlmoxarifadoRouteWithChildren
   '/ambientes': typeof AmbientesRoute
-  '/cafe-mania': typeof CafeManiaRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/dashboard': typeof DashboardRoute
   '/emergencia': typeof EmergenciaRoute
@@ -550,7 +543,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ambientes': typeof AmbientesRoute
-  '/cafe-mania': typeof CafeManiaRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/dashboard': typeof DashboardRoute
   '/emergencia': typeof EmergenciaRoute
@@ -622,7 +614,6 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/almoxarifado': typeof AlmoxarifadoRouteWithChildren
   '/ambientes': typeof AmbientesRoute
-  '/cafe-mania': typeof CafeManiaRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/dashboard': typeof DashboardRoute
   '/emergencia': typeof EmergenciaRoute
@@ -700,7 +691,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/almoxarifado'
     | '/ambientes'
-    | '/cafe-mania'
     | '/configuracoes'
     | '/dashboard'
     | '/emergencia'
@@ -775,7 +765,6 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/ambientes'
-    | '/cafe-mania'
     | '/configuracoes'
     | '/dashboard'
     | '/emergencia'
@@ -846,7 +835,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/almoxarifado'
     | '/ambientes'
-    | '/cafe-mania'
     | '/configuracoes'
     | '/dashboard'
     | '/emergencia'
@@ -923,7 +911,6 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AlmoxarifadoRoute: typeof AlmoxarifadoRouteWithChildren
   AmbientesRoute: typeof AmbientesRoute
-  CafeManiaRoute: typeof CafeManiaRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
   DashboardRoute: typeof DashboardRoute
   EmergenciaRoute: typeof EmergenciaRoute
@@ -970,13 +957,6 @@ declare module '@tanstack/react-router' {
       path: '/ambientes'
       fullPath: '/ambientes'
       preLoaderRoute: typeof AmbientesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cafe-mania': {
-      id: '/cafe-mania'
-      path: '/cafe-mania'
-      fullPath: '/cafe-mania'
-      preLoaderRoute: typeof CafeManiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/configuracoes': {
@@ -1634,7 +1614,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AlmoxarifadoRoute: AlmoxarifadoRouteWithChildren,
   AmbientesRoute: AmbientesRoute,
-  CafeManiaRoute: CafeManiaRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
   DashboardRoute: DashboardRoute,
   EmergenciaRoute: EmergenciaRoute,

@@ -10,71 +10,6 @@ import fs from "fs";
 import path from "path";
 import { spawn } from "child_process";
 
-// Café Mania embutido: em dev, sobe o servidor do jogo (cafe-mania/) na porta
-// interna logo que o Vite inicia; as rotas são proxiedadas na mesma origem.
-const cafeEmbeddedPlugin = () => ({
-  name: 'cafe-mania-embedded',
-  configureServer(server: any) {
-    const g: any = globalThis as any;
-    if (g.__cafeChild && g.__cafeChild.exitCode === null) return;
-    g.__cafeChild = null;
-    const cafeDir = path.join(process.cwd(), 'cafe-mania');
-    const entry = path.join(cafeDir, 'server', 'index.cjs');
-    if (!fs.existsSync(entry)) return;
-    const resolveCafeSecret = () => {
-      let secret = process.env.CAFE_SSO_SECRET || '';
-      if (!secret) {
-        try {
-          const txt = fs.readFileSync(path.join(process.cwd(), '.env'), 'utf8');
-          const m = txt.match(/^CAFE_SSO_SECRET=(.+)$/m);
-          if (m) secret = m[1].trim().replace(/^["']|["']$/g, '');
-        } catch {}
-      }
-      return secret || 'e94a6f3e738188ed98b6a79f2e92ea87c557687c987981ddff2586e1a499cde6';
-    };
-    const spawnGame = () => {
-      if (g.__cafeChild && g.__cafeChild.exitCode === null) return;
-      const child = spawn(process.execPath, [entry], {
-        cwd: cafeDir,
-        env: {
-          ...process.env,
-          PORT: process.env.CAFE_INTERNAL_PORT || '3001',
-          HOST: '127.0.0.1',
-          CAFE_SSO_SECRET: resolveCafeSecret(),
-        },
-        stdio: ['ignore', 'inherit', 'inherit'],
-      });
-      g.__cafeChild = child;
-      child.on('exit', () => {
-        if (g.__cafeChild === child) g.__cafeChild = null;
-        if (!g.__cafeShuttingDown) setTimeout(spawnGame, 2000).unref?.();
-      });
-      console.log('[cafe-mania] processo do jogo iniciado (porta interna 3001)');
-    };
-    spawnGame();
-    server.httpServer?.on('close', () => { try { g.__cafeChild?.kill(); } catch {} });
-  },
-});
-
-const appVersion = Math.random().toString(36).substring(2, 10);
-const timestamp = new Date().toISOString();
-
-// Plugin para gerar version.json automaticamente apenas no build de produção
-const generateVersionPlugin = () => {
-  return {
-    name: 'generate-version-json',
-    apply: 'build' as const,
-    buildStart() {
-      const content = JSON.stringify({ version: appVersion, updatedAt: timestamp });
-      const publicDir = path.resolve(process.cwd(), 'public');
-      if (!fs.existsSync(publicDir)) {
-        fs.mkdirSync(publicDir, { recursive: true });
-      }
-      fs.writeFileSync(path.join(publicDir, 'version.json'), content);
-    }
-  };
-};
-
 export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
@@ -158,8 +93,7 @@ export default defineConfig({
       }
     },
     plugins: [
-      cafeEmbeddedPlugin(),
-      generateVersionPlugin(),
+        generateVersionPlugin(),
       VitePWA({
         registerType: 'autoUpdate',
         manifest: {

@@ -12,10 +12,6 @@ supabase/
 /assets/
 .agents/
 
-# Café Mania roda como projeto/container separado na Vercel.
-# O GestãoSucena em produção aponta para CAFE_GAME_URL externo.
-cafe-mania/
-
 # Artefatos locais grandes (não usados no runtime web)
 *.sql
 planejamento-*.txt

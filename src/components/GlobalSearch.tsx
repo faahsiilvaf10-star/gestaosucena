@@ -20,7 +20,6 @@ import {
   FolderOpen,
   Settings,
   Flame,
-  Coffee,
   CheckCircle2,
   HardHat,
   Bookmark,
@@ -112,14 +111,7 @@ const SYSTEM_MODULES: SystemModule[] = [
     icon: <Shield size={16} className="text-emerald-500" />,
     badge: 'Módulo',
   },
-  {
-    title: 'Diálogo Diário de Segurança (DDS)',
-    subtitle: 'Temas, agendamentos, palestrantes e listas de DDS',
-    href: '/seguranca/dds',
-    keywords: ['dds', 'dialogo diario de seguranca', 'palestra', 'tema dds', 'palestrante'],
-    icon: <Coffee size={16} className="text-yellow-500" />,
-    badge: 'Módulo',
-  },
+
   {
     title: 'Relato de Desvios de Segurança',
     subtitle: 'Registro de desvios comportamentais e estruturais',

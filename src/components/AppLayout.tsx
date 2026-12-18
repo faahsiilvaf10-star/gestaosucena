@@ -112,21 +112,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
   // Café Mania: recolhe ao abrir o jogo (mais espaço p/ o iframe) e restaura
   // o estado anterior ao sair. Não grava em hydro_sidebar_collapsed — é só
   // um ajuste temporário da sessão, a preferência do usuário continua salva.
-  const cafeSidebarRestoreRef = useRef<boolean | null>(null)
-  useEffect(() => {
-    const onCafeMania = location.pathname.startsWith('/cafe-mania')
-    if (onCafeMania) {
-      if (cafeSidebarRestoreRef.current === null) {
-        cafeSidebarRestoreRef.current = isSidebarCollapsed
-      }
-      setIsSidebarCollapsed(true)
-    } else if (cafeSidebarRestoreRef.current !== null) {
-      setIsSidebarCollapsed(cafeSidebarRestoreRef.current)
-      cafeSidebarRestoreRef.current = null
-    }
-    // isSidebarCollapsed fica fora das deps de propósito: o efeito roda só na troca de rota.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname])
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/dashboard/'
   const isDesvios = location.pathname.startsWith('/seguranca/desvios')
   const [isIOS, setIsIOS] = useState(false)
@@ -771,13 +756,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
       </main>
 
       {/* Chat Sidebar Overlay (oculto enquanto o Café Mania está aberto) */}
-      {currentUser.id && !location.pathname.startsWith('/cafe-mania') && <ChatSidebar currentUserId={currentUser.id} />}
+      {currentUser.id && <ChatSidebar currentUserId={currentUser.id} />}
 
             {/* Floating Chat Windows */}
       <div 
         className={`fixed bottom-6 z-[105] flex items-end gap-3 pointer-events-none transition-all duration-300 ${ isSidebarOpen ? 'right-[392px]' : 'right-[92px]' } max-md:right-2 max-md:bottom-[74px]`}
       >
-        {currentUser.id && !location.pathname.startsWith('/cafe-mania') && activeChats.length > 0 && (
+        {currentUser.id && activeChats.length > 0 && (
           <Suspense fallback={null}>
             {activeChats.map(chatId => (
               <ChatWindow key={chatId} currentUserId={currentUser.id} conversationId={chatId} />

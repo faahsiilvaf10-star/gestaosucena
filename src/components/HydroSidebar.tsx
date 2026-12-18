@@ -352,58 +352,6 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
         </nav>
 
         {/* Rodapé da sidebar: cartão amarelo com cantos arredondados */}
-        {/* Jogos: Café Mania (mesmo tamanho do antigo card de palavras cruzadas) */}
-        <div className="sidebar-games">
-          <button
-            className="games-item"
-            id="cafeManiaBtn"
-            type="button"
-            aria-label="Jogos: abrir Café Mania"
-            onClick={() => {
-              navigate({ to: '/cafe-mania' as any })
-              if (typeof window !== 'undefined' && window.innerWidth <= 900) {
-                setIsSidebarCollapsed(true)
-              }
-            }}
-            style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
-              width: '100%', padding: '6px 10px', borderRadius: 999,
-              background: '#17171B',
-              border: '1.5px solid #2C2C33',
-              cursor: 'pointer',
-            }}
-          >
-            <img
-              src="/cafe-mania-logo.png"
-              alt="Café Mania"
-              style={{ height: 28, width: 'auto', maxWidth: '46%', objectFit: 'contain', display: 'block', opacity: 0.85 }}
-            />
-            <span aria-hidden="true" style={{ width: 2, alignSelf: 'stretch', borderRadius: 99, background: '#2C2C33' }} />
-            <span style={{
-              display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap',
-              background: 'rgba(255,255,255,.08)', color: '#E8E8EE',
-              fontWeight: 700, fontSize: 11, letterSpacing: '.02em',
-              padding: '5px 8px 5px 10px', borderRadius: 999, border: '1px solid rgba(255,255,255,.18)',
-            }}>
-              🎮 JOGAR AGORA
-              <span style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                width: 18, height: 18, borderRadius: '50%', background: 'rgba(255,255,255,.16)', color: '#E8E8EE', fontSize: 9,
-              }}>▶</span>
-            </span>
-          </button>
-        </div>
-
-        <div className="sidebar-foot">
-          <img
-            src="/layout/sidebar-seguranca-card.jpg"
-            alt="Juntos por um ambiente mais seguro — Segurança é responsabilidade de todos!"
-            className="sidebar-foot-img"
-            loading="eager"
-          />
-          <span className="christmas-lights" aria-hidden="true" />
-          <ChristmasSnow variant="banner" count={18} />
-        </div>
       </aside>
 
 
