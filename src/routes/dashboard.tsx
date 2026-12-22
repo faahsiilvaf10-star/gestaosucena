@@ -86,18 +86,20 @@ function DashboardComponent() {
   const queryClient = useQueryClient()
   const hojeDay = new Date().getDate()
 
-  // Ambiente selecionado
-  const [currentEnv, setCurrentEnv] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sucena_environment') || 'barcarena'
-    }
-    return 'barcarena'
-  })
+  // Ambiente selecionado (default estável para SSR/hydration; sincroniza no mount)
+  const [currentEnv, setCurrentEnv] = useState<string>('barcarena')
 
   useEffect(() => {
-    const handleEnvChange = (e: any) => {
+    const syncEnv = (e?: any) => {
       const newEnv = e?.detail || localStorage.getItem('sucena_environment') || 'barcarena'
-      setCurrentEnv(newEnv)
+      setCurrentEnv((prev) => (prev === newEnv ? prev : newEnv))
+    }
+
+    // Sincroniza no mount (corrige estado inicial após SSR/hydration)
+    syncEnv()
+
+    const handleEnvChange = (e: any) => {
+      syncEnv(e)
       queryClient.invalidateQueries()
     }
 
@@ -911,13 +913,14 @@ function DashboardComponent() {
   const datePillString = `${dayNumber} de ${monthName} de ${yearNumber}`
 
   // Nome do ambiente ativo (o seletor de ambiente fica no topo, no AppLayout)
+  const isCivilEnv = String(currentEnv).toLowerCase().includes('civil')
   const environmentLabel =
-    currentEnv === 'hydro-civil'
-      ? 'Hydro Civil · PA'
-      : 'Barcarena · PA'
+    isCivilEnv
+      ? 'Hydro Civil – PA'
+      : 'Barcarena – PA'
 
   const envDisplayName =
-    currentEnv === 'hydro-civil' ? 'HYDRO CIVIL' : 'HYDRO REABILITAÇÃO'
+    isCivilEnv ? 'HYDRO CIVIL' : 'HYDRO REABILITAÇÃO'
 
   const rawName = currentUser?.user_metadata?.full_name || currentUser?.name || 'Fabrício'
   const firstName = rawName.split(' ')[0]

@@ -81,10 +81,12 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
 
     const targetEnv =
       currentEnv ||
+      liveEnv ||
       (typeof window !== 'undefined'
         ? localStorage.getItem('sucena_environment') || 'barcarena'
         : 'barcarena')
-    const key = `gerador_horimetro_${targetEnv}`
+    const normalizedEnv = String(targetEnv).toLowerCase().includes('civil') ? 'hydro-civil' : 'barcarena'
+    const key = `gerador_horimetro_${normalizedEnv}`
 
     const channel = supabase
       .channel(`rt_gerador_horimetro_${targetEnv}`)
@@ -103,13 +105,29 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
     }
   }, [currentEnv])
 
-  // Calculations
-  const resolvedEnv =
-    currentEnv ||
-    (typeof window !== 'undefined'
-      ? localStorage.getItem('sucena_environment') || 'barcarena'
-      : 'barcarena')
-  const isCivilEnv = resolvedEnv === 'hydro-civil'
+  // Ambiente: prop + fallback localStorage + listener próprio (blindagem contra prop stale/SSR)
+  const [liveEnv, setLiveEnv] = useState<string>('barcarena')
+
+  useEffect(() => {
+    const sync = (e?: any) => {
+      const next = e?.detail || (typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') : null) || 'barcarena'
+      setLiveEnv(String(next))
+    }
+    sync()
+    window.addEventListener('sucena_environment_change', sync)
+    window.addEventListener('storage', sync)
+    return () => {
+      window.removeEventListener('sucena_environment_change', sync)
+      window.removeEventListener('storage', sync)
+    }
+  }, [])
+
+  // Calculations (prioriza ambiente vivo do navegador para evitar prop stale no dashboard)
+  const resolvedEnv = liveEnv || currentEnv || 'barcarena'
+  const envFromStorage = typeof window !== 'undefined' ? (localStorage.getItem('sucena_environment') || '') : ''
+  const isCivilEnv =
+    String(resolvedEnv).toLowerCase().includes('civil') ||
+    envFromStorage.toLowerCase().includes('civil')
   const current = data?.currentHorimeter ?? 4296
   const next = data?.nextMaintenanceHorimeter ?? 4418
   const interval = data?.preventiveInterval || 500

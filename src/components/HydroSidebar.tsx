@@ -282,10 +282,11 @@ export function HydroSidebar({ isSidebarCollapsed, setIsSidebarCollapsed }: Hydr
 
   const { brandTitle, brandSubtitle } = useMemo(() => {
     const envObj = AVAILABLE_ENVIRONMENTS.find((e) => e.id === currentEnv)
-    const envName = envObj?.name || (currentEnv === 'hydro-civil' ? 'HYDRO CIVIL' : 'HYDRO REABILITAÇÃO')
+    const isCivil = String(currentEnv).toLowerCase().includes('civil')
+    const envName = envObj?.name || (isCivil ? 'HYDRO CIVIL' : 'HYDRO REABILITAÇÃO')
     const parts = envName.split(' ')
     const title = parts[0] || 'HYDRO'
-    const subtitle = parts.slice(1).join(' ') || (currentEnv === 'hydro-civil' ? 'CIVIL' : 'REABILITAÇÃO')
+    const subtitle = parts.slice(1).join(' ') || (isCivil ? 'CIVIL' : 'REABILITAÇÃO')
     return { brandTitle: title, brandSubtitle: subtitle }
   }, [currentEnv])
 

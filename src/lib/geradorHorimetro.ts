@@ -58,7 +58,8 @@ function getStorageKey(env?: string): string {
     (typeof window !== 'undefined'
       ? localStorage.getItem('sucena_environment') || 'barcarena'
       : 'barcarena')
-  return `gerador_horimetro_${targetEnv}`
+  const normalizedEnv = String(targetEnv).toLowerCase().includes('civil') ? 'hydro-civil' : 'barcarena'
+  return `gerador_horimetro_${normalizedEnv}`
 }
 
 export const GERADOR_HORIMETRO_UPDATED_EVENT = 'gerador_horimetro_updated'
