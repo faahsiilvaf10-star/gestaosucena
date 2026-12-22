@@ -1,49 +1,25 @@
-// Sucena Empreendimentos - PWA Service Worker
-const CACHE_NAME = 'sucena-pwa-v2';
-
-self.addEventListener('install', (event) => {
+// Sucena - Service Worker neutro (sem cache persistente)
+// Mantido apenas para limpar registros antigos em clientes que ainda o tenham.
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      );
-    })
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    } catch (_) {}
+    try {
+      await self.registration.unregister();
+    } catch (_) {}
+    try {
+      const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      clients.forEach((client) => {
+        try { client.navigate(client.url); } catch (_) {}
+      });
+    } catch (_) {}
+  })());
 });
 
-// Network-first strategy with cache fallback for offline resilience
-self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
-  if (event.request.method !== 'GET') return;
-
-  const url = new URL(event.request.url);
-
-  // Bypass API / Supabase calls
-  if (url.pathname.includes('/rest/v1/') || url.pathname.includes('/auth/v1/')) {
-    return;
-  }
-
-  // Network first, fallback to cache
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        // Clone response to cache valid standard static resources
-        if (response && response.status === 200 && (url.pathname.match(/\.(png|jpg|jpeg|svg|webp|ico|woff2?|ttf|css|js)$/i))) {
-          const responseToCache = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return response;
-      })
-      .catch(() => {
-        return caches.match(event.request);
-      })
-  );
-});
-
+// Sem interceptação de fetch: sempre rede direta.

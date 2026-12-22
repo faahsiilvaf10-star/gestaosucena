@@ -62,7 +62,20 @@ function createWindow() {
   }
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  // Garante que a versão web carregada pelo launcher esteja sempre atualizada
+  try {
+    await session.defaultSession.clearCache();
+    await session.defaultSession.clearStorageData({ storages: ['appcache', 'cachestorage', 'serviceworkers'] });
+  } catch { /* ignora */ }
+
+  // Força no-cache em todas as requisições da janela do app
+  session.defaultSession.webRequest.onBeforeSendHeaders((details, callback) => {
+    details.requestHeaders['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+    details.requestHeaders['Pragma'] = 'no-cache';
+    callback({ requestHeaders: details.requestHeaders });
+  });
+
   createWindow();
 
   app.on('activate', () => {
@@ -176,12 +189,18 @@ ipcMain.handle('check-main-app', async () => {
 const APP_URL = 'https://gestaosucena.vercel.app/';
 let appWindow: BrowserWindow | null = null;
 
-ipcMain.handle('launch-main-app', () => {
+ipcMain.handle('launch-main-app', async () => {
   // If already open, focus it
   if (appWindow && !appWindow.isDestroyed()) {
     appWindow.focus();
     return { success: true };
   }
+
+  // Limpa cache/SW antigos para garantir que o web app carregue a versão mais nova
+  try {
+    await session.defaultSession.clearCache();
+    await session.defaultSession.clearStorageData({ storages: ['appcache', 'cachestorage', 'serviceworkers'] });
+  } catch { /* ignora */ }
 
   const theme = resolveAppTheme();
   const isDark = theme === 'dark';
@@ -210,6 +229,14 @@ ipcMain.handle('launch-main-app', () => {
 
   appWindow.setMenu(null);
   appWindow.maximize();
+
+  // Desabilita cache HTTP para sempre buscar a versão mais nova do servidor
+  appWindow.webContents.session.webRequest.onBeforeSendHeaders((details, callback) => {
+    details.requestHeaders['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+    details.requestHeaders['Pragma'] = 'no-cache';
+    callback({ requestHeaders: details.requestHeaders });
+  });
+
   const buildUrl = `${APP_URL}?t=${Date.now()}`;
   appWindow.loadURL(buildUrl);
 

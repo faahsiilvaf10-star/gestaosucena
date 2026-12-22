@@ -115,7 +115,7 @@ app.whenReady().then(() => {
   // Desabilita cache HTTP para garantir que o EXE sempre carregue
   // a versão mais recente do site (sem CSS/JS antigo do Vercel)
   session.defaultSession.clearCache()
-  session.defaultSession.clearStorageData({ storages: ['appcache'] })
+  session.defaultSession.clearStorageData({ storages: ['appcache', 'cachestorage', 'serviceworkers'] })
 
   // Configura cache para revalidar sempre
   session.defaultSession.webRequest.onBeforeSendHeaders((details, callback) => {

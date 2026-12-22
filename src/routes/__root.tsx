@@ -27,12 +27,15 @@ import { CampanhaComunicadoModal } from "../components/seguranca/CampanhaComunic
 import { BirthdayAnnouncementModal } from "../components/BirthdayAnnouncementModal";
 
 function RootContent() {
-  // Registra Service Worker para suporte PWA Standalone
+  // Limpa Service Workers antigos para evitar cache desatualizado no EXE/web
   useEffect(() => {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch((err) => {
-        console.warn('PWA ServiceWorker registration error:', err);
-      });
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister().catch(() => {}));
+      }).catch(() => {});
+      if ('caches' in window) {
+        caches.keys().then((keys) => keys.forEach((k) => caches.delete(k).catch(() => {}))).catch(() => {});
+      }
     }
   }, []);
   const { isDark } = useTheme()
