@@ -104,7 +104,12 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
   }, [currentEnv])
 
   // Calculations
-  const isCivilEnv = currentEnv === 'hydro-civil'
+  const resolvedEnv =
+    currentEnv ||
+    (typeof window !== 'undefined'
+      ? localStorage.getItem('sucena_environment') || 'barcarena'
+      : 'barcarena')
+  const isCivilEnv = resolvedEnv === 'hydro-civil'
   const current = data?.currentHorimeter ?? 4296
   const next = data?.nextMaintenanceHorimeter ?? 4418
   const interval = data?.preventiveInterval || 500
