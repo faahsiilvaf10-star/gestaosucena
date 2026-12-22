@@ -1276,8 +1276,8 @@ function DashboardComponent() {
       {/* PLACAR DE SEGURANÇA — DIAS SEM ACIDENTES & META COMEMORATIVA */}
       <DashboardPlacarSeguranca currentEnv={currentEnv} />
 
-      {/* MÓDULO GERADOR LOKCENTER FIEL AO DESIGN DE REFERÊNCIA */}
-      <DashboardGeradorLokCenter currentEnv={currentEnv} />
+      {/* MÓDULO GERADOR LOKCENTER (oculto no ambiente civil) */}
+      {!isCivilEnv && <DashboardGeradorLokCenter currentEnv={currentEnv} />}
 
       {/* 2. CARDS DE KPIS COM DONUTS */}
       <section className="kpis" aria-label="Indicadores de hoje">

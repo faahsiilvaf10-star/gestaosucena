@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import Zap from 'lucide-react/dist/esm/icons/zap.js'
 import Clock from 'lucide-react/dist/esm/icons/clock.js'
@@ -106,11 +106,16 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
   }, [currentEnv])
 
   // Ambiente: prop + fallback localStorage + listener próprio (blindagem contra prop stale/SSR)
+  // Estado inicial estável (SSR/hydration). O valor real é sincronizado antes da pintura.
   const [liveEnv, setLiveEnv] = useState<string>('barcarena')
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const sync = (e?: any) => {
-      const next = e?.detail || (typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') : null) || 'barcarena'
+      const next =
+        e?.detail ||
+        (typeof window !== 'undefined' ? localStorage.getItem('sucena_environment') : null) ||
+        currentEnv ||
+        'barcarena'
       setLiveEnv(String(next))
     }
     sync()
@@ -120,14 +125,12 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
       window.removeEventListener('sucena_environment_change', sync)
       window.removeEventListener('storage', sync)
     }
-  }, [])
+  }, [currentEnv])
 
   // Calculations (prioriza ambiente vivo do navegador para evitar prop stale no dashboard)
+  // Não lê localStorage durante render para evitar mismatch de hidratação SSR/cliente.
   const resolvedEnv = liveEnv || currentEnv || 'barcarena'
-  const envFromStorage = typeof window !== 'undefined' ? (localStorage.getItem('sucena_environment') || '') : ''
-  const isCivilEnv =
-    String(resolvedEnv).toLowerCase().includes('civil') ||
-    envFromStorage.toLowerCase().includes('civil')
+  const isCivilEnv = String(resolvedEnv).toLowerCase().includes('civil')
   const current = data?.currentHorimeter ?? 4296
   const next = data?.nextMaintenanceHorimeter ?? 4418
   const interval = data?.preventiveInterval || 500
@@ -264,6 +267,9 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
       setSavingMaint(false)
     }
   }
+
+  // No ambiente civil este módulo não deve ser exibido.
+  if (isCivilEnv) return null
 
   return (
     <>
