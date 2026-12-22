@@ -104,6 +104,7 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
   }, [currentEnv])
 
   // Calculations
+  const isCivilEnv = currentEnv === 'hydro-civil'
   const current = data?.currentHorimeter ?? 4296
   const next = data?.nextMaintenanceHorimeter ?? 4418
   const interval = data?.preventiveInterval || 500
@@ -246,7 +247,7 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
       {/* ==========================================================
           MÓDULO GERADOR LOKCENTER — REPRODUÇÃO FIEL
           ========================================================== */}
-      <section className="generator-card generator-dashboard" aria-label="Módulo Gerador LokCenter">
+      <section className="generator-card generator-dashboard" aria-label="Módulo Gerador">
         {/* Cabeçalho */}
         <div className="gen-head generator-header">
           <div className="gen-ident">
@@ -257,7 +258,9 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
               <div className="gen-name">{data?.name || 'Gerador Sucena'}</div>
               <div className="gen-meta">
                 <span className="tag">TAG: {data?.plate_tag || 'E9A4808'}</span>
-                <span className="tag">FORNECEDOR: {data?.supplier || 'LOKCENTER'}</span>
+                {!isCivilEnv && (
+                  <span className="tag">FORNECEDOR: {data?.supplier || 'LOKCENTER'}</span>
+                )}
                 {status === 'vencido' ? (
                   <span className="danger-status" id="status">
                     ● MANUTENÇÃO PENDENTE ({Math.abs(remainingHours)}h)
@@ -377,15 +380,16 @@ export function DashboardGeradorLokCenter({ currentEnv }: DashboardGeradorLokCen
               </div>
               <div className="gen-foot">
                 <span id="lastService">Início do ciclo: {formatNumber(lastService)} h</span>
-                <span>
-                  Fornecedor: <b>{data?.supplier || 'LokCenter'}</b>
-                </span>
+                {!isCivilEnv && (
+                  <span>
+                    Fornecedor: <b>{data?.supplier || 'LokCenter'}</b>
+                  </span>
+                )}
               </div>
             </div>
           </div>
         </div>
       </section>
-
       {/* ==========================================================
           MODAL 1: ALTERAR HORÍMETRO
           ========================================================== */}
