@@ -230,14 +230,40 @@ ipcMain.handle('launch-main-app', async () => {
   appWindow.setMenu(null);
   appWindow.maximize();
 
-  // Desabilita cache HTTP para sempre buscar a versão mais nova do servidor
+  // Limpa cache e desabilita cache HTTP para sempre buscar a versão mais nova
+  (async () => {
+    try {
+      await appWindow?.webContents.session.clearCache();
+      await appWindow?.webContents.session.clearStorageData({ storages: ['cachestorage', 'serviceworkers'] });
+    } catch { /* ignora */ }
+  })();
+
   appWindow.webContents.session.webRequest.onBeforeSendHeaders((details, callback) => {
     details.requestHeaders['Cache-Control'] = 'no-cache, no-store, must-revalidate';
     details.requestHeaders['Pragma'] = 'no-cache';
     callback({ requestHeaders: details.requestHeaders });
   });
 
-  const buildUrl = `${APP_URL}?t=${Date.now()}`;
+  // Desregistra SW e limpa Cache Storage dentro da própria página antes de navegar
+  appWindow.webContents.on('dom-ready', () => {
+    appWindow?.webContents.executeJavaScript(`
+      (async () => {
+        try {
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(r => r.unregister().catch(() => false)));
+          }
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k).catch(() => false)));
+          }
+        } catch (_) {}
+      })();
+    `).catch(() => {});
+  });
+
+  // URL fixa + timestamp para invalidar cache sem quebrar origens
+  const buildUrl = `${APP_URL}?v=${Date.now()}`;
   appWindow.loadURL(buildUrl);
 
   // Fecha o launcher quando o app principal abre
